@@ -41,12 +41,16 @@
   body::before{
     content:"";
     position:fixed;inset:0;z-index:0;pointer-events:none;
+    opacity:var(--bg-grid,.6);transition:opacity .25s;
     background-image:
       linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
       linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px);
     background-size:56px 56px;
     -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
     mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
+  }
+  #ambient{
+    position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;
   }
   a{color:inherit;text-decoration:none;}
   h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;}
@@ -98,9 +102,11 @@
 
   /* ---------- HERO ---------- */
   .hero{
-    max-width:var(--maxw);margin:0 auto;padding:76px 24px 44px;
-    display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;
+    max-width:var(--maxw);margin:0 auto;padding:104px 24px 76px;
+    min-height:calc(100vh - 64px);
+    display:flex;flex-direction:column;justify-content:center;
   }
+  .hero-copy{max-width:880px;}
   .eyebrow{
     font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
     display:flex;align-items:center;gap:10px;
@@ -135,28 +141,6 @@
   .btn svg{width:15px;height:15px;fill:currentColor;}
   .hero-switch{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
   .hero-switch .hint{font:400 12px var(--mono);color:var(--dim);letter-spacing:.02em;}
-
-  /* scope panel */
-  .scope{
-    border:1px solid var(--line);border-radius:18px;overflow:hidden;
-    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
-    box-shadow:0 30px 80px rgba(0,0,0,.45);
-  }
-  .scope-head{
-    display:flex;align-items:center;gap:10px;
-    padding:12px 16px;border-bottom:1px solid var(--line);
-    font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;
-  }
-  .rec{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(61,220,151,.8);animation:blink 2.2s ease-in-out infinite;}
-  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
-  .scope-head .r{margin-left:auto;color:var(--dim);letter-spacing:.08em;}
-  .scope canvas{display:block;width:100%;height:246px;background:
-    radial-gradient(300px 180px at 30% 20%, rgba(61,220,151,.06), transparent 70%);}
-  .scope-foot{
-    display:flex;gap:18px;padding:10px 16px;border-top:1px solid var(--line);
-    font:500 10.5px var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase;
-  }
-  .scope-foot span:last-child{margin-left:auto;color:var(--accent);}
 
   /* stats */
   .stats{
@@ -434,6 +418,12 @@
   .cat-hardware{--cat:#c792ea;}
   .cat-digital{--cat:#5ec8f0;}
   .cat-practice{--cat:#f472b6;}
+  .cat-mphoto{--cat:#3ddc97;}
+  .cat-mvideo{--cat:#6ea8fe;}
+  .cat-mdesign{--cat:#f472b6;}
+  .cat-mwrite{--cat:#f2b45c;}
+  .cat-mops{--cat:#5ec8f0;}
+  .cat-mrule{--cat:#fb7185;}
 
   /* ---------- READER ---------- */
   .reader{position:fixed;inset:0;z-index:100;display:none;}
@@ -520,7 +510,7 @@
 
   /* ---------- RESPONSIVE ---------- */
   @media (max-width:980px){
-    .hero{grid-template-columns:1fr;gap:40px;padding-top:52px;}
+    .hero{padding-top:72px;min-height:auto;}
     .about{grid-template-columns:1fr;gap:38px;}
     .media-grid{grid-template-columns:1fr;gap:34px;}
     .chain{grid-template-columns:1fr;}
@@ -558,6 +548,34 @@
     .hero-switch .hint{display:none;}
     .switch button{padding:7px 11px;}
   }
+  /* ---------- AMBIENT INTENSITY IN TOPBAR ---------- */
+  .bgctl{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:5px 10px;border:1px solid var(--line);border-radius:999px;
+    background:rgba(255,255,255,.03);font-family:var(--mono);user-select:none;
+  }
+  .bgctl-label{display:inline-flex;align-items:center;gap:6px;font-size:10px;letter-spacing:.1em;color:var(--dim);text-transform:uppercase;white-space:nowrap;}
+  .bgctl-label i{width:6px;height:6px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px rgba(61,220,151,.14);}
+  .bgctl input[type=range]{
+    -webkit-appearance:none;appearance:none;width:56px;height:3px;border-radius:3px;
+    background:linear-gradient(90deg,var(--accent) var(--pct,50%),rgba(255,255,255,.16) var(--pct,50%));
+    outline:none;cursor:pointer;
+  }
+  .bgctl input[type=range]::-webkit-slider-thumb{
+    -webkit-appearance:none;appearance:none;width:11px;height:11px;border-radius:50%;
+    background:var(--accent);border:2px solid #08120d;cursor:pointer;
+    box-shadow:0 0 0 2px rgba(61,220,151,.2);
+  }
+  .bgctl input[type=range]::-moz-range-thumb{
+    width:11px;height:11px;border-radius:50%;background:var(--accent);
+    border:2px solid #08120d;cursor:pointer;
+  }
+  .bgctl-val{font-size:10px;color:var(--muted);min-width:26px;text-align:right;}
+  @media (max-width:560px){
+    .bgctl-label span{display:none;}
+    .bgctl-val{display:none;}
+    .bgctl input[type=range]{width:44px;}
+  }
   @media (prefers-reduced-motion:reduce){
     html{scroll-behavior:auto;}
     .reveal{opacity:1;transform:none;transition:none;}
@@ -570,6 +588,8 @@
 
 <body>
 
+<canvas id="ambient" aria-hidden="true"></canvas>
+
 <nav class="nav">
   <div class="nav-in">
     <a class="logo" href="#top"><i></i>蓝蓝pein<span>LANLANPEIN</span></a>
@@ -581,6 +601,11 @@
       <a href="#notes" data-go="tech">笔记</a>
     </div>
     <div class="nav-right">
+      <label class="bgctl" id="bgctl" title="调节背景动画强度">
+        <span class="bgctl-label"><i></i><span>BG</span></span>
+        <input id="bg-range" type="range" min="0" max="100" value="50" aria-label="背景动画强度" />
+        <span class="bgctl-val" id="bg-val">50%</span>
+      </label>
       <div class="switch" role="tablist" aria-label="切换简历视图">
         <button class="on" data-view="tech" role="tab" aria-selected="true">电子信息</button>
         <button data-view="film" role="tab" aria-selected="false">新媒体</button>
@@ -630,20 +655,6 @@
           <button data-view="film" role="tab" aria-selected="false">影视 / 新媒体简历</button>
         </div>
         <span class="hint">同一主页内切换展示</span>
-      </div>
-    </div>
-
-    <div class="scope" aria-hidden="true">
-      <div class="scope-head">
-        <span class="rec"></span>
-        CH1 · 遥测基带
-        <span class="r">FPGA / ZYNQ-7000</span>
-      </div>
-      <canvas id="scope"></canvas>
-      <div class="scope-foot">
-        <span>CH1</span>
-        <span>TRIG AUTO</span>
-        <span>RUN</span>
       </div>
     </div>
   </header>
@@ -947,6 +958,30 @@
       </div>
     </section>
 
+    <!-- ================= MEDIA NOTES ================= -->
+    <section class="notes wrap" id="mnotes">
+      <div class="sec-head reveal">
+        <span class="sec-idx">05 / PLAYBOOK</span>
+        <h2 class="sec-title">新媒体实战笔记</h2>
+        <p class="sec-sub">来自《新媒体通关全书》：把摄影、设计、剪辑、排版与红线的每一项讲透，零基础 → 规范依据 → 可直接抄的模板 → 怎么用。复习专用。</p>
+      </div>
+
+      <div class="notes-tools reveal">
+        <label class="nsearch">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
+          <input id="mq" type="search" placeholder="搜索笔记：曝光三角、秀米、版权…" autocomplete="off" />
+        </label>
+        <div class="nfilters" id="mnfilters" role="group" aria-label="新媒体笔记分类"></div>
+        <button class="nrandom" id="mnrandom" type="button" title="随机抽一篇复习">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3h5v5M21 3l-7 7M8 21H3v-5M3 21l7-7M21 16v5h-5M14 14l7 7M3 8V3h5M10 10L3 3"/></svg>
+          随机复习
+        </button>
+      </div>
+
+      <div class="ngrid" id="mngrid"></div>
+      <div class="n-empty" id="mnempty">没有匹配的笔记，换个关键词试试。</div>
+    </section>
+
   </div><!-- /film view -->
 
   <!-- ================= PCB ================= -->
@@ -973,13 +1008,13 @@
             </div>
           </div>
           <div class="feat-stage" data-stage data-title="输入调理板">
-            <img src="images/feat-01-input-3d.jpg" alt="输入调理板 3D" loading="lazy">
+            <img src="images/d270d0ed0304daea858195fae0e0b238.jpg" alt="输入调理板 3D" loading="lazy">
             <span class="feat-zoom">点击放大 ⤢</span>
           </div>
           <div class="feat-views">
-            <button class="feat-view" type="button" data-src="images/feat-01-input-sch.jpg" data-label="输入调理板 · 原理图"><img src="images/feat-01-input-sch.jpg" alt="" loading="lazy"><span>原理图</span></button>
-            <button class="feat-view" type="button" data-src="images/feat-01-input-pcb.jpg" data-label="输入调理板 · PCB 版图"><img src="images/feat-01-input-pcb.jpg" alt="" loading="lazy"><span>PCB</span></button>
-            <button class="feat-view on" type="button" data-src="images/feat-01-input-3d.jpg" data-label="输入调理板 · 3D 渲染"><img src="images/feat-01-input-3d.jpg" alt="" loading="lazy"><span>3D</span></button>
+            <button class="feat-view" type="button" data-src="images/9a8106203486ae2fa8c8d45a6b8beb05.jpg" data-label="输入调理板 · 原理图"><img src="images/9a8106203486ae2fa8c8d45a6b8beb05.jpg" alt="" loading="lazy"><span>原理图</span></button>
+            <button class="feat-view" type="button" data-src="images/3962e6d5dc01b78d088984345054c8d1.jpg" data-label="输入调理板 · PCB 版图"><img src="images/3962e6d5dc01b78d088984345054c8d1.jpg" alt="" loading="lazy"><span>PCB</span></button>
+            <button class="feat-view on" type="button" data-src="images/d270d0ed0304daea858195fae0e0b238.jpg" data-label="输入调理板 · 3D 渲染"><img src="images/d270d0ed0304daea858195fae0e0b238.jpg" alt="" loading="lazy"><span>3D</span></button>
           </div>
         </article>
         <article class="feat-card">
@@ -991,13 +1026,13 @@
             </div>
           </div>
           <div class="feat-stage" data-stage data-title="运算 &amp; 测量板">
-            <img src="images/feat-02-ana-3d.jpg" alt="运算与测量板 3D" loading="lazy">
+            <img src="images/e1c6101bf1ec4e55b5dc653167cb22e5.jpg" alt="运算与测量板 3D" loading="lazy">
             <span class="feat-zoom">点击放大 ⤢</span>
           </div>
           <div class="feat-views">
-            <button class="feat-view" type="button" data-src="images/feat-02-ana-sch.jpg" data-label="运算 &amp; 测量板 · 原理图"><img src="images/feat-02-ana-sch.jpg" alt="" loading="lazy"><span>原理图</span></button>
-            <button class="feat-view" type="button" data-src="images/feat-02-ana-pcb.jpg" data-label="运算 &amp; 测量板 · PCB 版图"><img src="images/feat-02-ana-pcb.jpg" alt="" loading="lazy"><span>PCB</span></button>
-            <button class="feat-view on" type="button" data-src="images/feat-02-ana-3d.jpg" data-label="运算 &amp; 测量板 · 3D 渲染"><img src="images/feat-02-ana-3d.jpg" alt="" loading="lazy"><span>3D</span></button>
+            <button class="feat-view" type="button" data-src="images/812f14a8a25257c34a63e2d6fdd774af.jpg" data-label="运算 &amp; 测量板 · 原理图"><img src="images/812f14a8a25257c34a63e2d6fdd774af.jpg" alt="" loading="lazy"><span>原理图</span></button>
+            <button class="feat-view" type="button" data-src="images/fe2404139894a21e80179be73d64c39d.jpg" data-label="运算 &amp; 测量板 · PCB 版图"><img src="images/fe2404139894a21e80179be73d64c39d.jpg" alt="" loading="lazy"><span>PCB</span></button>
+            <button class="feat-view on" type="button" data-src="images/e1c6101bf1ec4e55b5dc653167cb22e5.jpg" data-label="运算 &amp; 测量板 · 3D 渲染"><img src="images/e1c6101bf1ec4e55b5dc653167cb22e5.jpg" alt="" loading="lazy"><span>3D</span></button>
           </div>
         </article>
         <article class="feat-card">
@@ -1009,13 +1044,13 @@
             </div>
           </div>
           <div class="feat-stage" data-stage data-title="DAC 输出调理板">
-            <img src="images/feat-03-dac-3d.jpg" alt="DAC 输出调理板 3D" loading="lazy">
+            <img src="images/812a650372b4fd837a18440c246a6f01.jpg" alt="DAC 输出调理板 3D" loading="lazy">
             <span class="feat-zoom">点击放大 ⤢</span>
           </div>
           <div class="feat-views">
-            <button class="feat-view" type="button" data-src="images/feat-03-dac-sch.jpg" data-label="DAC 输出调理板 · 原理图"><img src="images/feat-03-dac-sch.jpg" alt="" loading="lazy"><span>原理图</span></button>
-            <button class="feat-view" type="button" data-src="images/feat-03-dac-pcb.jpg" data-label="DAC 输出调理板 · PCB 版图"><img src="images/feat-03-dac-pcb.jpg" alt="" loading="lazy"><span>PCB</span></button>
-            <button class="feat-view on" type="button" data-src="images/feat-03-dac-3d.jpg" data-label="DAC 输出调理板 · 3D 渲染"><img src="images/feat-03-dac-3d.jpg" alt="" loading="lazy"><span>3D</span></button>
+            <button class="feat-view" type="button" data-src="images/55a60e8a9774995398ec392bee031272.jpg" data-label="DAC 输出调理板 · 原理图"><img src="images/55a60e8a9774995398ec392bee031272.jpg" alt="" loading="lazy"><span>原理图</span></button>
+            <button class="feat-view" type="button" data-src="images/802f773a313f809e10d1a8ea20a7cf47.jpg" data-label="DAC 输出调理板 · PCB 版图"><img src="images/802f773a313f809e10d1a8ea20a7cf47.jpg" alt="" loading="lazy"><span>PCB</span></button>
+            <button class="feat-view on" type="button" data-src="images/812a650372b4fd837a18440c246a6f01.jpg" data-label="DAC 输出调理板 · 3D 渲染"><img src="images/812a650372b4fd837a18440c246a6f01.jpg" alt="" loading="lazy"><span>3D</span></button>
           </div>
         </article>
       </div>
@@ -1136,12 +1171,14 @@
   var views = { tech: document.getElementById("view-tech"), film: document.getElementById("view-film") };
   var switchBtns = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
   var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-go]"));
+  var techOnly = [document.getElementById("pcb"), document.getElementById("notes")];
 
   function setView(name, scrollTo) {
     if (!views[name]) return;
     Object.keys(views).forEach(function (k) {
       views[k].classList.toggle("on", k === name);
     });
+    techOnly.forEach(function (el) { if (el) el.style.display = (name === "tech") ? "" : "none"; });
     switchBtns.forEach(function (b) {
       var on = b.getAttribute("data-view") === name;
       b.classList.toggle("on", on);
@@ -1150,6 +1187,9 @@
     if (name === "tech") {
       revealAll(views.tech);
       revealAll(document.getElementById("pcb"));
+      revealAll(document.getElementById("notes"));
+    } else if (name === "film") {
+      revealAll(views.film);
     }
     if (scrollTo) {
       var target = document.querySelector(scrollTo);
@@ -1210,124 +1250,6 @@
     revealEls.forEach(function (el) { io.observe(el); });
   }
 
-  /* ---------- hero scope canvas ---------- */
-  var cvs = document.getElementById("scope");
-  if (cvs && cvs.getContext) {
-    var ctx = cvs.getContext("2d");
-    var w = 0, h = 0, dpr = 1, raf = null, start = null;
-
-    function resize() {
-      var r = cvs.getBoundingClientRect();
-      dpr = Math.min(window.devicePixelRatio || 1, 2);
-      w = Math.max(1, Math.round(r.width));
-      h = Math.max(1, Math.round(r.height));
-      cvs.width = Math.round(w * dpr);
-      cvs.height = Math.round(h * dpr);
-      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    }
-
-    function draw(ts) {
-      if (start === null) start = ts;
-      var t = (ts - start) / 1000;
-      ctx.clearRect(0, 0, w, h);
-
-      /* grid */
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = "rgba(255,255,255,.055)";
-      for (var x = 0; x <= w; x += 34) {
-        ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); ctx.stroke();
-      }
-      for (var gy = 0; gy <= h; gy += 34) {
-        ctx.beginPath(); ctx.moveTo(0, gy + .5); ctx.lineTo(w, gy + .5); ctx.stroke();
-      }
-      ctx.strokeStyle = "rgba(255,255,255,.11)";
-      ctx.setLineDash([3, 5]);
-      ctx.beginPath(); ctx.moveTo(0, h * .5); ctx.lineTo(w, h * .5); ctx.stroke();
-      ctx.setLineDash([]);
-
-      /* analog trace */
-      var mid = h * 0.47;
-      ctx.beginPath();
-      for (var px = 0; px <= w; px += 2) {
-        var nx = px / w;
-        var env = 0.28 + 0.72 * Math.pow(Math.sin(nx * Math.PI), 2);
-        var vy = mid
-          - Math.sin(nx * 15 + t * 2.1) * h * 0.235 * env
-          - Math.sin(nx * 34 - t * 1.3) * h * 0.06 * env
-          - Math.sin(nx * 62 + t * 3.4) * h * 0.022 * env;
-        if (px === 0) ctx.moveTo(px, vy); else ctx.lineTo(px, vy);
-      }
-      ctx.strokeStyle = "rgba(61,220,151,.92)";
-      ctx.lineWidth = 1.6;
-      ctx.shadowColor = "rgba(61,220,151,.55)";
-      ctx.shadowBlur = 10;
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-
-      /* digital trace */
-      var base = h * 0.82, step = 7;
-      ctx.beginPath();
-      var prevY = base;
-      for (var dx = 0; dx <= w; dx += step) {
-        var dn = dx / w;
-        var bit = Math.floor(dn * 18 + t * 1.5) % 2;
-        var dy = base - bit * 20;
-        if (dx === 0) { ctx.moveTo(dx, dy); }
-        else { ctx.lineTo(dx, prevY); ctx.lineTo(dx, dy); }
-        prevY = dy;
-      }
-      ctx.strokeStyle = "rgba(255,255,255,.3)";
-      ctx.lineWidth = 1;
-      ctx.stroke();
-
-      /* moving sample dot */
-      var sx = ((t * 60) % (w + 80)) - 40;
-      if (sx >= 0 && sx <= w) {
-        var snx = sx / w;
-        var senv = 0.28 + 0.72 * Math.pow(Math.sin(snx * Math.PI), 2);
-        var sy = mid - Math.sin(snx * 15 + t * 2.1) * h * 0.235 * senv;
-        ctx.beginPath();
-        ctx.arc(sx, sy, 2.4, 0, Math.PI * 2);
-        ctx.fillStyle = "#3ddc97";
-        ctx.fill();
-        ctx.beginPath();
-        ctx.arc(sx, sy, 7, 0, Math.PI * 2);
-        ctx.strokeStyle = "rgba(61,220,151,.35)";
-        ctx.lineWidth = 1;
-        ctx.stroke();
-      }
-    }
-
-    function loop(ts) {
-      draw(ts);
-      raf = window.requestAnimationFrame(loop);
-    }
-
-    function boot() {
-      resize();
-      if (reduce) {
-        draw(performance.now());
-      } else {
-        start = null;
-        if (raf) window.cancelAnimationFrame(raf);
-        raf = window.requestAnimationFrame(loop);
-      }
-    }
-
-    boot();
-
-    if ("ResizeObserver" in window) {
-      new ResizeObserver(function () {
-        resize();
-        if (reduce) draw(performance.now());
-      }).observe(cvs);
-    } else {
-      window.addEventListener("resize", function () {
-        resize();
-        if (reduce) draw(performance.now());
-      });
-    }
-  }
 })();
 </script>
 
@@ -5258,6 +5180,1074 @@
 
   ];
 
+  /* ---------- MEDIA NOTES (新媒体通关全书) ---------- */
+  var MCATS = [{"id": "all", "name": "全部"}, {"id": "mphoto", "name": "摄影"}, {"id": "mvideo", "name": "摄像剪辑"}, {"id": "mdesign", "name": "平面设计"}, {"id": "mwrite", "name": "文字"}, {"id": "mops", "name": "排版运营"}, {"id": "mrule", "name": "红线规范"}];
+  var MNOTES = [
+ {
+  "id": "m_exposure",
+  "order": 1,
+  "cat": "mphoto",
+  "levelText": "基础",
+  "read": 8,
+  "title": "曝光三角：光圈、快门、ISO 如何共同决定一张照片的明暗",
+  "brief": "照片太亮或太黑，本质都是进光量没控好。三个参数互相牵制，动一个就得补另外两个。",
+  "tags": [
+   "曝光三角",
+   "光圈",
+   "快门",
+   "ISO",
+   "曝光补偿"
+  ],
+  "tldr": [
+   "光圈管进光「口子」多大，快门管「开多久」，ISO 管传感器多「敏感」，三者共同决定明暗",
+   "f 值越小光圈越大、背景越虚；快门越慢越容易糊；ISO 越高噪点越多——每个参数都有代价",
+   "不确定参数时用 AUTO/P 档 + 曝光补偿（±EV）最稳，比乱动手动挡拍一堆废片强得多"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>把相机想象成接雨水的水桶：<strong>光圈</strong>是桶口大小，<strong>快门</strong>是接水时间，<strong>ISO</strong>是桶对水的敏感程度（相当于把少量水放大来看）。想接到同样多的水，口子开大点，时间就能短点；时间拉长，口子就能小点。三个参数凑出同一个「总进光量」，就是同一个亮度。</p><p>所以「曝光」不是某一个参数的功劳，而是三者的<strong>组合</strong>。调亮一个，画面就变亮；想保持亮度不变，就得把另一个往回拨。这就是「三角」的含义。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：三个参数各自改变了什么",
+    "html": "<p>三个参数对亮度的影响可以粗略写成正比 / 反比关系：</p><div class='formula'>曝光量 ∝ (光圈面积) × (快门时间) × (ISO 增益) ≈ <span class='frac'><i>N</i><sup>−2</sup> × <i>t</i> × ISO</span></div><p>其中 <i>N</i> 是光圈 f 值（如 f/2.8、f/8），因为光圈直径 ∝ 1/<i>N</i>，面积就 ∝ 1/<i>N</i><sup>2</sup>；<i>t</i> 是快门时间（如 1/500 s）。每把光圈开大一整档（f/8→f/5.6），进光量翻倍；每把快门放慢一档（1/250→1/125），进光量也翻倍。这叫「<strong>一档（1 EV）</strong>」，都对应 2 倍关系。</p><p>代价来自物理：大光圈景深浅（背景虚、对焦容错低）；慢快门记录运动模糊，手持低于 1/60 s 容易抖；高 ISO 放大信号的同时也放大了噪点。所谓「曝光三角」，本质是<strong>在亮度、虚化、清晰、纯净之间做取舍</strong>。</p><svg viewBox='0 0 420 170' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mExpA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M2 1L8 5L2 9' fill='none' stroke='#3ddc97' stroke-width='1.5'/></marker></defs><polygon points='210,26 70,140 350,140' fill='rgba(61,220,151,.06)' stroke='#3ddc97' stroke-width='1.2'/><text x='210' y='18' text-anchor='middle' fill='#3ddc97' font-size='12'>光圈 f（口子多大）</text><text x='30' y='152' text-anchor='middle' fill='#6ea8fe' font-size='12'>快门 t（开多久）</text><text x='390' y='152' text-anchor='middle' fill='#f2b45c' font-size='12'>ISO（多敏感）</text><text x='210' y='105' text-anchor='middle' fill='#e7eaee' font-size='13'>同一亮度</text><text x='210' y='124' text-anchor='middle' fill='#8b94a1' font-size='11'>动一角，补另一角</text></svg>"
+   },
+   {
+    "type": "code",
+    "title": "可直接抄的档位表",
+    "html": "<h4>活动拍摄常用起步参数</h4><table><tr><th>场景</th><th>模式</th><th>光圈</th><th>快门</th><th>ISO</th></tr><tr><td>白天室内 / 会场</td><td>A 档</td><td>f/4</td><td>≥1/125</td><td>自动 / 400</td></tr><tr><td>舞台 / 晚会</td><td>A 档</td><td>f/2.8</td><td>≥1/125</td><td>800–1600</td></tr><tr><td>运动会（抓拍）</td><td>S / P 档</td><td>尽量大</td><td>≥1/1000</td><td>自动</td></tr><tr><td>合影 / 固定机位</td><td>自动 + 三脚架</td><td>f/8</td><td>可慢</td><td>100</td></tr></table><h4>三句口诀</h4><ul><li>要虚化背景 → 先开大光圈（f 值调小）</li><li>要抓拍不糊 → 先保快门够快，再补 ISO</li><li>要画质纯净 → 先把 ISO 压到 100，再用光圈/快门补亮度</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>先用 AUTO 或 P 档把照片拍「对」，再逐步转 A 档（只管光圈 + 曝光补偿）练手，最后才碰 M 档。</li><li>半按快门等对焦框变绿 / 响一声再按到底，这一步不做糊片率极高。</li><li>整体偏暗或偏亮，只动<strong>曝光补偿 ±EV</strong>：偏暗 +0.3～+1，偏亮就减。这是自动挡下最有效的一个键。</li><li>拍完当场回放看一眼，糊了、闭眼了现场重拍成本为零。</li></ol><p><strong>常见坑</strong>：为了显得专业去动不懂的手动参数；同场活动让白平衡自动乱跳导致色调前后不一；以为高 ISO 只是「亮点」而忽略噪点。自动挡拍出的合格照片，永远比手动挡拍出的废片有价值。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_photo_baseline",
+  "order": 2,
+  "cat": "mphoto",
+  "levelText": "基础",
+  "read": 6,
+  "title": "可用新闻照的六条硬标准与七类必拍清单",
+  "brief": "部长打回照片不靠审美，靠一条条能打勾的硬指标。带着必拍清单去现场，比「随便拍拍」靠谱得多。",
+  "tags": [
+   "新闻摄影",
+   "底线",
+   "必拍清单",
+   "交付数量"
+  ],
+  "tldr": [
+   "判一张照片能不能用只问一句：单独发出去，别人能看清是谁、在哪、在干什么吗",
+   "对焦准、曝光正常、主体完整、状态过得去、无穿帮、横幅拍全——六条是死线，不满足直接打回",
+   "全景、横幅、领导讲话、观众、互动、细节、合影七类必拍，常规活动≥20 张、大型≥60 张可用图"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>活动摄影不是艺术创作，是<strong>记录证据</strong>。它要回答三个问题：这是谁、这是在哪、这在干什么。所以评判标准不是「好不好看」，而是「能不能用」——糊了、闭眼了、把半个头裁掉了、横幅没拍全，再有意境也是废片。</p><p>把「感觉」变成「清单」，是新手最快变稳的办法：出发前把要拍的画面对着表一条条勾，就不会回来才发现漏了最重要的那张。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么是这六条与七类",
+    "html": "<p>六条死线对应六个不可逆的失败点：<strong>对焦糊</strong>后期救不回来；<strong>过曝</strong>脸白成一片丢五官、<strong>过暗</strong>糊成黑团，细节已经不在文件里；<strong>主体被裁</strong>无法补拍；<strong>闭眼怪表情</strong>人物状态不可用；<strong>穿帮杂物</strong>抢走信息；<strong>横幅没拍全</strong>失去「证明这是什么活动」的关键证据。</p><p>七类必拍则是一套<strong>叙事结构</strong>：全景交代规模（开篇）、横幅点明活动（定性）、领导讲话与观众构成正文主图、互动与细节提供生动性和节奏、合影收尾。缺任何一类，排版时都会「少一块」。这也是为什么照片要讲景别变化——全是同一种中景，二十张也不如三种景别十张有用。</p>"
+   },
+   {
+    "type": "code",
+    "title": "七类必拍清单（照着勾）",
+    "html": "<table><tr><th>类型</th><th>拍什么</th><th>用途</th></tr><tr><td>全景</td><td>场地规模与人数</td><td>推文开篇第一张</td></tr><tr><td>横幅 / 背景板</td><td>活动名称拍全、拍正</td><td>证明是什么活动</td></tr><tr><td>领导 / 嘉宾讲话</td><td>半身或中景，话筒不挡脸</td><td>正文主图</td></tr><tr><td>观众 / 听众</td><td>认真听讲的中景与特写</td><td>证明有人参与</td></tr><tr><td>互动环节</td><td>提问、领奖、合作，要有动作</td><td>最生动的一类</td></tr><tr><td>细节</td><td>手部、桌牌、材料、物品</td><td>内文穿插调节节奏</td></tr><tr><td>合影</td><td>所有人都在框内，连拍三张</td><td>收尾，防闭眼</td></tr></table><p><strong>交付数量</strong>：常规活动不少于 20 张可用图，大型活动不少于 60 张。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>把上面七类存进手机备忘录，到场先扫一遍环境：横幅在哪、领导坐哪、全景机位在哪。</li><li>优先保证「横幅拍全」和「全景」这两张最容易漏、也最不可替代的照片。</li><li><strong>当晚导片、初筛、交部长</strong>——「照片明天再整理」是最大的谎言，隔夜那批素材基本就废了。</li></ol><p><strong>避坑</strong>：合影连拍三张以上防闭眼；不要拍到打瞌睡、玩手机、表情失态的个体特写（哪怕「很有新闻性」）；单人特写、状态不佳的照片发布前要征得本人同意。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_shot_composition",
+  "order": 3,
+  "cat": "mphoto",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "景别与构图：用变化给一组照片制造节奏",
+  "brief": "同一场活动只拍一种景别、一种角度，看起来就会很平。换景别是让照片「有节奏」最快的方法。",
+  "tags": [
+   "景别",
+   "构图",
+   "三分法",
+   "引导线",
+   "留白"
+  ],
+  "tldr": [
+   "景别指主体在画面里占多大：远景、全景、中景、近景、特写、大特写，一级级推近",
+   "构图决定元素怎么摆：三分法最万能，先掌握它，再叠加对称、引导线、框架、留白",
+   "一场活动凑齐远景+中景+特写，排版会轻松很多；拍人一定要拍到眼神"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>「景别」就是镜头离人多远、人在画面里占多大：站得远拍到整个会场叫<strong>远景</strong>，拍到全身叫<strong>全景</strong>，拍到腰以上叫<strong>中景</strong>，胸以上叫<strong>近景</strong>，脸叫<strong>特写</strong>，眼睛、手、奖杯这种局部叫<strong>大特写</strong>。</p><p>「构图」是这些元素在画面里怎么摆。同样是讲话的人，放正中间、放三分线交点、用走廊把视线引过去，给人的感觉完全不同。景别管「拍多大」，构图管「怎么摆」，两者一起决定一组照片是「有节奏」还是「很平」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么变化能制造节奏",
+    "html": "<p>读者看一组图时，大脑需要<strong>信息密度的起伏</strong>：远景给环境（信息广但人物小），中景给事件（平衡），特写给情绪（信息集中、冲击强）。三种景别交替，就像文字里的长句短句，读起来有呼吸；全是中景则等于一路同样的字数，单调。</p><p>构图的底层是<strong>视线引导</strong>与<strong>主次分明</strong>：三分法把主体放在九宫格交叉点，避开呆板的正中，同时留出视线方向的空间（留白），画面才「不憋」；引导线用跑道、走廊、栏杆把观众目光送到主体；框架式用门窗、人群缝隙做前景，增加纵深。换机位高度（蹲下显高大、举高显全面）是最省力也最明显的提升。</p>"
+   },
+   {
+    "type": "code",
+    "title": "八种构图速查表",
+    "html": "<table><tr><th>方法</th><th>怎么做</th><th>适合</th></tr><tr><td>三分法</td><td>横竖各三等分，主体放交叉点</td><td>万能，最先掌握</td></tr><tr><td>中心构图</td><td>主体放正中</td><td>对称、单人正面、庄重场合</td></tr><tr><td>对称构图</td><td>利用建筑、队列的对称</td><td>教学楼、方阵、合影</td></tr><tr><td>引导线</td><td>用跑道、走廊引向主体</td><td>运动会、校园环境</td></tr><tr><td>框架式</td><td>用门窗、树枝框住主体</td><td>增加层次感</td></tr><tr><td>前景遮挡</td><td>前面放虚化物体</td><td>纵深、显高级</td></tr><tr><td>留白</td><td>视线或运动方向留空间</td><td>人物照必备</td></tr><tr><td>低 / 高角度</td><td>蹲下拍 / 举高拍</td><td>换角度最省力</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>每到一个场景，强迫自己拍「全景、中景、特写」各一张，再换一次机位高度。</li><li>拍人先找眼神：没有眼神的人物照基本不可用；人物视线方向留白，别让脸贴着画面边缘。</li><li>宁可多拍，但要拍<strong>不同角度和景别</strong>，不是站在同一个位置连按二十下。</li></ol><p><strong>避坑</strong>：别把文字/装饰盖在人脸上；画面里要有「这是什么场合」的信息，不能只剩一张看不出背景的大脸。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_photo_post",
+  "order": 4,
+  "cat": "mphoto",
+  "levelText": "进阶",
+  "read": 5,
+  "title": "后期统一色调：为什么「拉齐」比「修美」更重要",
+  "brief": "同一场活动的照片放在一起，最忌讳一张偏黄一张偏蓝。后期第一要务是让整批看起来像同一个相机出的。",
+  "tags": [
+   "后期",
+   "白平衡",
+   "统一色调",
+   "Lightroom"
+  ],
+  "tldr": [
+   "新闻类照片以真实为底线，后期是「拉齐」不是「魔改」：统一曝光与白平衡，不交原片",
+   "调整有固定顺序：裁切 → 曝光 → 对比度 → 白平衡 → 高光阴影 → 锐化",
+   "过度磨皮、过度饱和比不修更糟——把人修得不像本人是事故"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>一个活动拍两百张，现场灯光会变、相机会自动调白平衡，结果有的偏黄、有的偏蓝、有的亮有的暗。单看每张还行，一放进推文就「花」了。后期的第一件事不是把某张修得多漂亮，而是把<strong>整批照片拉到同一个色调基准</strong>，看起来像同一个人、同一台相机、同一时刻拍的。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：调整顺序为什么不能乱",
+    "html": "<p>后期是有依赖关系的流水线：<strong>先裁切</strong>定构图（后面所有调整都基于最终画面），<strong>再曝光</strong>定整体明暗（曝光错了，对比度、色彩都跟着错），<strong>然后对比度</strong>定反差，<strong>白平衡</strong>定色温基调，<strong>高光/阴影</strong>找回细节，最后<strong>锐化</strong>补清晰度。顺序反了就会来回返工。</p><p>「统一」的做法是先挑一张曝光、色温最标准的图当<strong>基准</strong>，调好后把它的参数（或预设）批量同步到同场其它照片，再逐张微调曝光。Lightroom / Camera Raw 的「同步设置」就是干这个的。</p>"
+   },
+   {
+    "type": "code",
+    "title": "标准调整顺序与底线",
+    "html": "<h4>固定顺序（照着走）</h4><ol><li>裁切构图</li><li>曝光</li><li>对比度</li><li>白平衡（色温 / 色调）</li><li>高光 / 阴影</li><li>锐化</li></ol><h4>三条底线</h4><ul><li>必须做的最低限度：<strong>统一曝光与白平衡</strong>，不要直接交原片</li><li>不过度磨皮、不过度饱和，新闻类以真实为底线</li><li>全批用同一套工具与风格，色调一致优先于单张出彩</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>先选基准图 → 调好 → 批量同步白平衡与基础参数 → 逐张只补曝光差异。</li><li>工具用 Lightroom、Camera Raw，或手机端醒图 / Snapseed，统一即可，不必追逐软件。</li></ol><p><strong>避坑</strong>：别把同一场活动里室内的暖光和室外的冷光硬拉成一模一样，统一的是「观感基调」而非绝对数值；别为了「高级感」把肤色调得发青或发橙。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_cam_params",
+  "order": 5,
+  "cat": "mvideo",
+  "levelText": "基础",
+  "read": 7,
+  "title": "摄像六项参数：为什么快门要是帧率的两倍",
+  "brief": "照片废了能补拍，视频错过就是错过。开机前把六个参数一次设对，比后期补救省十倍力气。",
+  "tags": [
+   "帧率",
+   "快门",
+   "180度法则",
+   "白平衡",
+   "分辨率"
+  ],
+  "tldr": [
+   "分辨率 1080P 起步、帧率 25/30fps 同一项目必须统一、快门取帧率两倍（180° 法则）",
+   "白平衡手动固定、对焦手动或单点自动——自动白平衡会中途跳色，自动对焦会来回「拉风箱」",
+   "曝光宁可稍暗不要过曝，过曝的画面后期救不回来"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>摄像比摄影多了一个「时间」维度，参数之间多了联动。最容易被新手忽略又最致命的两个：<strong>白平衡必须手动固定</strong>（否则拍到一半灯光变了，颜色突然跳一下，前后接不上），<strong>快门取帧率的两倍</strong>（画面运动才自然，不会一顿一顿或糊成一片）。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：180° 快门法则与帧率统一",
+    "html": "<p>视频是每秒连续拍 <i>f</i> 帧（如 25 fps，每帧 1/25 秒）。每帧的快门若开满整帧时间，运动物体在每帧里拖出的模糊会连成一片；若快门太短，每帧都「定格」得过于锐利，连续播放反而有卡顿感（judder）。取<strong>快门 ≈ 1/(2f)</strong>，即每帧曝光半帧时间，运动模糊最接近人眼观感——这就是「180° 快门法则」（快门角度 180° 对应半圈）。所以 25 fps 配 1/50 s，30 fps 配 1/60 s，慢动作 60 fps 配 1/120 s。</p><p>帧率在同一项目里必须统一：25 和 30 fps 混在一条时间轴上，剪辑要么变速要么丢帧，非常痛苦。分辨率同理，4K 便于后期裁切但占空间、吃配置，常规活动 1080P 足够。</p>"
+   },
+   {
+    "type": "code",
+    "title": "开机前六项参数表",
+    "html": "<table><tr><th>参数</th><th>设成什么</th><th>为什么</th></tr><tr><td>分辨率</td><td>1080P 起步，有条件 4K</td><td>4K 便于裁切，但占空间</td></tr><tr><td>帧率</td><td>25 或 30 fps；慢动作 ≥60</td><td>同一项目必须统一</td></tr><tr><td>快门</td><td>帧率的两倍（25→1/50）</td><td>运动模糊自然，不卡顿</td></tr><tr><td>曝光</td><td>不过曝、不过暗</td><td>过曝后期救不回来，宁可稍暗</td></tr><tr><td>白平衡</td><td>手动固定</td><td>防止中途跳色</td></tr><tr><td>对焦</td><td>手动或单点自动</td><td>防止来回「拉风箱」</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>到场地先试拍 10 秒回放：看曝光、色温、有没有跳色、声音能不能听清。</li><li>锁定白平衡与帧率后再正式开录，中途不要改帧率。</li></ol><p><strong>避坑</strong>：最容易犯的是「全自动」——自动白平衡跳色、自动对焦拉风箱，两段素材根本接不上。记住：摄影可以偷懒用自动挡，<strong>摄像的白平衡和帧率必须手动管住</strong>。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_fixed_shot",
+  "order": 6,
+  "cat": "mvideo",
+  "levelText": "基础",
+  "read": 5,
+  "title": "定点拍摄：一个稳镜头凭什么胜过十个晃镜头",
+  "brief": "抖动是学生视频最常见也最致命的问题。后期防抖会裁掉画面且效果有限，稳要从拍摄那一刻开始。",
+  "tags": [
+   "定点拍摄",
+   "稳定",
+   "三脚架",
+   "运镜"
+  ],
+  "tldr": [
+   "一个稳定的固定镜头，价值远高于十个晃动的运动镜头",
+   "没三脚架就找依托（靠墙、靠柱子、手肘撑栏杆），构好图后让主角在画面里动，而不是让镜头去追",
+   "换机位：先停止录制 → 走到新位置 → 重新架好构好图 → 再开始录"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>新手最常犯的错，是边走边录、边转边找人，以为「跟拍」显得专业，回来一看全是晃的，设计部根本用不了。视频后期防抖要裁掉画面边缘、还会糊，救不回严重抖动。所以对没有把握的人，<strong>老老实实架一个不动的机位</strong>最稳。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「让人动、镜头不动」更有效",
+    "html": "<p>固定机位给观众一个稳定的参照系，主体在画面里的运动反而更清楚；镜头跟着晃，观众分不清是人在动还是相机在动，容易晕，也丢失空间关系。剪辑上，固定镜头之间切换干净利落，运动镜头若没起幅落幅则很难接。因此<strong>稳定性是素材可用性的前提</strong>，运镜是稳了之后的加分项。</p>"
+   },
+   {
+    "type": "code",
+    "title": "定点拍摄四步法",
+    "html": "<ol><li>选好位置架三脚架；没有就靠墙、靠柱子、手肘撑栏杆。</li><li>把主角框好、构图定下，之后不要再动。</li><li>保持点位一直录，让主角在画面里活动，而不是镜头去追。</li><li>换机位时：先停录 → 走到下一点位 → 重新架好、构好图 → 再开录。</li></ol><p><strong>绝对禁止</strong>：一边走一边录、一边转一边录、来回晃动找主体。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>把「稳」当成默认选项，只有确认自己能匀速、有起幅落幅时才上运动镜头。拍合影、讲座、舞台固定机位一律上三脚架；实在没有就用身边的栏杆、桌面、书包装一个临时依托，比手持强得多。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_shoot_script",
+  "order": 7,
+  "cat": "mvideo",
+  "levelText": "基础",
+  "read": 6,
+  "title": "拍摄脚本：把「双输」变成「三赢」的一张表",
+  "brief": "不写脚本扛着机器随便拍，拍的人白累、剪的人从两小时素材里翻一两个镜头。一张最简分镜表就能翻转局面。",
+  "tags": [
+   "拍摄脚本",
+   "分镜表",
+   "协作",
+   "三赢"
+  ],
+  "tldr": [
+   "不写脚本是双输：拍摄浪费时间、剪辑翻遍素材；按脚本拍是三赢：少拍、少找、老师满意",
+   "一份最简脚本只要五列：镜号、景别、内容、时长、备注，写在手机备忘录里也行",
+   "脚本一定要和设计部（剪的人）对一遍，剪的人最清楚需要什么素材"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>摄像和摄影最大的不同是<strong>下游还有剪辑</strong>。你拍的每一段素材最后都要到别人的时间轴上。如果你按自己的想法乱拍，剪的人得从两小时素材里大海捞针；如果你照着一张事先约好的清单拍，每个镜头都有用，大家都轻松。这张清单就是「拍摄脚本」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：脚本是拍摄与剪辑之间的接口",
+    "html": "<p>脚本本质上是一份<strong>契约</strong>：把「成片需要什么」反向翻译成「现场该拍什么」。它强制你在开机前就想清楚叙事结构（交代环境 → 展开过程 → 情绪高潮 → 收尾），并把每个镜头落到具体的景别、时长、机位。因为视频不可补拍，这份前置规划能避免「关键瞬间（如起跑、冲线）只有一次机会却没站位」的不可逆失误。</p>"
+   },
+   {
+    "type": "code",
+    "title": "最简脚本模板（照抄改内容）",
+    "html": "<table><tr><th>镜号</th><th>景别</th><th>内容</th><th>时长</th><th>备注</th></tr><tr><td>1</td><td>远景</td><td>体育场全貌，看台有人</td><td>5 s</td><td>固定，看台高处</td></tr><tr><td>2</td><td>中景</td><td>运动员检录、热身</td><td>8 s</td><td>固定，拍两三组</td></tr><tr><td>3</td><td>特写</td><td>钉鞋、号码布、发令枪</td><td>各 3 s</td><td>过渡镜头</td></tr><tr><td>4</td><td>全景</td><td>起跑瞬间</td><td>5 s</td><td>必拍，只有一次机会</td></tr><tr><td>5</td><td>特写</td><td>冲线后的表情</td><td>5 s</td><td>最有情绪</td></tr><tr><td>6</td><td>中景</td><td>同学欢呼、递水</td><td>8 s</td><td>反应镜头</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>开机前先和剪辑同学把脚本对一遍，确认「哪些镜头一定要有」。</li><li>脚本不用写多专业，能让你在现场知道「接下来拍什么」就够，手机备忘录即可。</li><li>除了脚本上的镜头，额外多拍<strong>空镜/细节</strong>与<strong>反应镜头</strong>，剪辑永远不嫌多。</li></ol><p><strong>避坑</strong>：一次性瞬间（发令、冲线、颁奖）要提前站好位，错过就没了；别把脚本当形式主义，拍完对照勾一遍有没有漏。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_camera_move",
+  "order": 8,
+  "cat": "mvideo",
+  "levelText": "进阶",
+  "read": 6,
+  "title": "运镜七法与景别组接：动接动、静接静",
+  "brief": "稳了之后再练运动镜头。每个运镜都要有理由，为动而动只会让人晕；组接时还要守「动接动、静接静」。",
+  "tags": [
+   "运镜",
+   "推拉摇移",
+   "景别组接",
+   "起幅落幅"
+  ],
+  "tldr": [
+   "七种基本运镜：推、拉、摇、移、跟、升降、环绕，各自表达不同情绪与信息",
+   "运镜要慢、匀速、有起幅落幅——起止各静止两秒，方便剪辑取用",
+   "组接铁律：动接动、静接静；景别要有跳跃，全景直接接特写可以，全景接全景像跳帧"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>「运镜」就是拍摄时移动镜头的方式：往前推、往后拉、原地转、平移、跟着人走、升高降低、绕着转。它们不是花活，每一种都在<strong>替观众表达一种关注</strong>：推近是「看这里、情绪递进」，拉远是「原来 surroundings 是这样、收尾」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：运动为什么要有起幅落幅、组接为什么要匹配",
+    "html": "<p>起幅（开始前静止两秒）和落幅（结束后静止两秒）给剪辑留出「切点」——如果镜头从头到尾都在动，剪辑很难在运动中找到不突兀的切换位置，也容易接不上前后镜头。组接上，「动接动、静接静」是为了<strong>运动状态连贯</strong>：运动镜头接固定镜头会让观众感到一跳；景别上要有明显变化（全景→特写），因为相近景别、相近角度的两个镜头连在一起，视觉上像「跳帧」或重复。</p>"
+   },
+   {
+    "type": "code",
+    "title": "七种运镜与组接速查",
+    "html": "<table><tr><th>运镜</th><th>怎么做</th><th>表达什么</th></tr><tr><td>推</td><td>向主体靠近 / 变焦拉近</td><td>聚焦、强调、情绪递进</td></tr><tr><td>拉</td><td>远离主体</td><td>交代环境、收尾</td></tr><tr><td>摇</td><td>机位不动，机身左右/上下转</td><td>展示宽阔场面</td></tr><tr><td>移</td><td>机位平行移动</td><td>带出空间感</td></tr><tr><td>跟</td><td>跟运动人物移动</td><td>代入感、参与感</td></tr><tr><td>升降</td><td>机位垂直升降</td><td>气势、揭示</td></tr><tr><td>环绕</td><td>绕主体转</td><td>强调主体，常用于特写</td></tr></table><p><strong>组接三句</strong>：动接动、静接静；景别要有跳跃；同一场景至少拍三种景别给剪辑留选择。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>先把定点拍摄练稳，再逐个练运镜，每次只加一种。每个运镜都问自己一句「为什么这里要动」，答不上来就别动。<strong>要慢、要匀速、有起幅落幅</strong>，是运镜不翻车的三个关键词。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_audio",
+  "order": 9,
+  "cat": "mvideo",
+  "levelText": "基础",
+  "read": 5,
+  "title": "声音采集：为什么「声音比画面更重要」",
+  "brief": "画面糊了观众还能忍，声音听不清就没人看下去。讲座、晚会尽量从调音台接线，开拍前试录十秒。",
+  "tags": [
+   "同期声",
+   "调音台",
+   "试录",
+   "机头麦"
+  ],
+  "tldr": [
+   "声音比画面重要：画面糊能忍，声音听不清没人看下去",
+   "优先级：从调音台接线 > 录音笔靠近音源 > 机头麦（嘈杂环境基本不可用）",
+   "开拍前试录十秒回放听一遍，这一步能避免整场素材报废"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>很多人把全部注意力放在画面上，结果剪出来「画面挺清楚，但人说话嗡嗡的听不见」。一条视频能不能看下去，声音的权重比画面还高。手机或相机的<strong>机头麦</strong>离声源远、还容易收进环境噪音，是最后的选择。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么接线能救命",
+    "html": "<p>声音是模拟信号，经过空气传播会衰减、混入混响与噪声，距离越远信噪比越差。从<strong>调音台直接取线路输出（line out）</strong>绕过了空气传播这一环，拿到的是干净、高电平的原始信号；退一步把录音笔放在音源附近，也是缩短拾音距离提高信噪比。机头麦在会场后排收讲话，本质是「在噪声里捞微弱人声」，后期降噪也救不回已经丢失的清晰度。</p>"
+   },
+   {
+    "type": "code",
+    "title": "拾音优先级与检查表",
+    "html": "<ol><li><strong>能接线就接线</strong>：讲座、晚会从调音台接音频，或录音笔放音源附近。</li><li>机头麦作兜底，嘈杂环境基本放弃。</li><li>开拍前<strong>试录 10 秒并回放听一遍</strong>：确认有声、不爆音、能听清。</li></ol><p><strong>必录的现场声</strong>：掌声、欢呼、同期讲话，剪辑时是天然的节奏与真实感来源。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>把「试录十秒」写成开机铁律，换场地、换话筒、换电平都要重录一次。接线注意带一根足够长的音频线与转接头，提前和场地方确认调音台位置。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_cut_flow",
+  "order": 10,
+  "cat": "mvideo",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "粗剪与精剪：先做加法再做减法的两个检查点",
+  "brief": "顺序不能反：先把素材按顺序摆全，再往下删。先删就会陷进细节，最后发现整体结构是错的。",
+  "tags": [
+   "粗剪",
+   "精剪",
+   "检查点",
+   "时间轴"
+  ],
+  "tldr": [
+   "粗剪标准动作：导入 → 做加法排顺序 → 看一遍 → 做减法删到目标时长",
+   "两个检查点：粗剪后给上级看一遍、精剪后再看一遍，中途出问题立刻改，别一路做到底",
+   "为什么必须先加后减：先排顺序才看得出整体结构，先删会陷进细节而结构错"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>拿到一堆素材，最容易一上来就「边挑边删、边删边排」，结果剪到一半发现故事讲不通，又得推倒重来。正确的顺序是<strong>先全摆上去（加法），再往回删（减法）</strong>：先把所有相关素材按脑子里的顺序铺满时间轴，这时不管时长、不管剪辑点，只看「顺序对不对、故事通不通」；结构确认了，再掐头去尾精简到目标时长。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：两个检查点为什么能省最多返工",
+    "html": "<p>剪辑的返工成本随时间指数上升：结构错了在粗剪阶段改，只需拖动几个片段；到了精剪、调色、加字幕之后才发现结构不对，等于前面全白做。所以在<strong>粗剪完成</strong>和<strong>精剪完成</strong>各设一个「给上级看」的检查点，把方向性错误拦在最便宜的阶段。这也是「声音先行」「先定情感基调」能成立的原因——都是把不可逆的决定提前到成本最低的时刻。</p><svg viewBox='0 0 430 150' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mFlowA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M2 1L8 5L2 9' fill='none' stroke='#3ddc97' stroke-width='1.5'/></marker></defs><rect x='10' y='40' width='74' height='44' rx='8' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='47' y='66' text-anchor='middle' fill='#e7eaee' font-size='11'>导入素材</text><line x1='86' y1='62' x2='108' y2='62' stroke='#3ddc97' marker-end='url(#mFlowA)'/><rect x='110' y='40' width='74' height='44' rx='8' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='147' y='60' text-anchor='middle' fill='#e7eaee' font-size='11'>加法铺顺序</text><text x='147' y='75' text-anchor='middle' fill='#8b94a1' font-size='9'>不管时长</text><line x1='186' y1='62' x2='208' y2='62' stroke='#3ddc97' marker-end='url(#mFlowA)'/><rect x='210' y='40' width='74' height='44' rx='8' fill='rgba(242,180,92,.10)' stroke='#f2b45c' stroke-width='.8'/><text x='247' y='60' text-anchor='middle' fill='#e7eaee' font-size='11'>检查点 ①</text><text x='247' y='75' text-anchor='middle' fill='#f2b45c' font-size='9'>粗剪给上级看</text><line x1='286' y1='62' x2='308' y2='62' stroke='#3ddc97' marker-end='url(#mFlowA)'/><rect x='310' y='40' width='110' height='44' rx='8' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='365' y='60' text-anchor='middle' fill='#e7eaee' font-size='11'>减法 + 精剪</text><text x='365' y='75' text-anchor='middle' fill='#8b94a1' font-size='9'>→ 检查点 ②</text></svg>"
+   },
+   {
+    "type": "code",
+    "title": "四步动作与检查点",
+    "html": "<h4>粗剪四步（顺序不能反）</h4><ol><li><strong>导入</strong>：相关素材全拖进来，宁多勿少。</li><li><strong>做加法</strong>：按顺序依次铺到时间轴，不管时长与剪辑点，只管顺序对不对。</li><li><strong>看一遍</strong>：顺序理顺了吗？故事通吗？缺环节吗？</li><li><strong>做减法</strong>：删重复、废、拖沓，掐头去尾到接近目标时长。</li></ol><p><strong>两个检查点</strong>：粗剪完成 → 给上级看 → 精剪完成 → 再给上级看。每一步及时沟通，别一路做到底。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>精剪阶段按「问题→处理」清单逐项过：亮度色调不一致就统一调色；主体偏就用缩放/旋转/位置微调；画面抖就开防抖（注意裁边）；节奏平就加变速；转场生硬就用空镜过渡、少用转场特效；声音单薄就加音效但别盖过主音乐。</p><p><strong>避坑</strong>：转场特效用多了很廉价；全程闷头剪到导出才给老师看，一旦方向错了整条重剪。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_emotion_music",
+  "order": 11,
+  "cat": "mvideo",
+  "levelText": "基础",
+  "read": 6,
+  "title": "情感基调与音乐先行：剪辑动手前的第一件事",
+  "brief": "同样一批素材能剪成完全不同的三种片子。没脚本时不能直接开剪：先定基调、再定音乐、立刻去确认。",
+  "tags": [
+   "情感基调",
+   "音乐先行",
+   "前期确认",
+   "卡点"
+  ],
+  "tldr": [
+   "动手前先分清：有脚本照脚本剪；没脚本必须先定情感基调 → 定音乐 → 和上级确认",
+   "四种基调对应四种剪法：回忆抒情慢长镜、热血动员快卡点、仪式庄重稳节奏、记录轻快多同期声",
+   "音乐是整条片子的骨架，定好立刻拿去确认——前期十分钟沟通，避免后期整条重剪"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>同样的活动照片和视频，配钢琴慢剪是「温情回忆」，配鼓点快切是「热血动员」，配交响稳切是「庄重仪式」。所以在动手之前，得先回答「这条片子要让人产生什么感觉」，这就是<strong>情感基调</strong>。基调定了，音乐、节奏、镜头长度、剪辑点全都跟着定了。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么音乐要「先行」且「立刻确认」",
+    "html": "<p>观众对节奏的感知主要由音乐驱动，剪辑点（什么时候切镜头）本质是在<strong>卡音乐的拍子</strong>。所以先铺音乐、再按节奏对画面，比先剪画面再硬配音乐顺得多（也就是「声音先行」）。而音乐和基调属于「方向性决定」，一旦老师不认可，整条片子要推倒重来——因此必须把确认提前到只花了十分钟的规划阶段，而不是剪完两小时之后。</p>"
+   },
+   {
+    "type": "code",
+    "title": "四种基调对照表",
+    "html": "<table><tr><th>基调</th><th>典型场合</th><th>剪辑思路</th><th>音乐</th></tr><tr><td>回忆 / 抒情</td><td>毕业季、年度总结</td><td>慢节奏、长镜头、特写空镜、留白</td><td>钢琴、轻音乐</td></tr><tr><td>热血 / 动员</td><td>运动会预热</td><td>快节奏、卡点、慢动作+加速交替</td><td>鼓点强、有爆发感</td></tr><tr><td>仪式 / 庄重</td><td>颁奖、开幕</td><td>稳定镜头、规整节奏、留掌声同期声</td><td>交响、气势型</td></tr><tr><td>记录 / 轻快</td><td>日常活动、Vlog</td><td>中等节奏、多同期声与采访</td><td>轻快活泼</td></tr></table><p><strong>要确认的</strong>：不只是音乐，还有整条片子的时长、大致结构、用哪些素材。规划全通过再动手。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>有脚本 → 对着脚本和视频大纲剪，缺素材立刻沟通别硬凑。</li><li>没脚本 → 定基调 → 选音乐 → 拿给部长/主席/老师确认 → 再开剪。</li></ol><p><strong>避坑</strong>：对外发布视频的配乐必须用无版权音乐库或剪映授权曲库，别直接上流行歌；别Skip确认这一步，它是全章最省时间的一句。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_export",
+  "order": 12,
+  "cat": "mvideo",
+  "levelText": "进阶",
+  "read": 6,
+  "title": "字幕规范与导出参数：不同用途的规格怎么选",
+  "brief": "剪完了不等于能发：字幕要逐句核对、有排版规范，导出要按用途选分辨率与码率，现场大屏还要提前试放。",
+  "tags": [
+   "字幕",
+   "码率",
+   "H.264",
+   "导出规格",
+   "试放"
+  ],
+  "tldr": [
+   "采访、口播、听不清的现场声必须加字幕；自动识别字幕一定要逐句核对，人名术语最易错",
+   "字幕规范：黑体类带描边/阴影、距底部约画面高度 10%、每屏中文不超过 15 字",
+   "公众号/视频号 1080P、8–12 Mbps、MP4(H.264)；现场大屏 ≥20 Mbps 且提前一天试放"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>很多人剪到最后一步就「默认导出」，结果发到公众号糊成马赛克、上大屏比例不对或没声音。不同用途对视频的要求不一样：手机上竖屏看、大屏上满屏放、存档要画质拉满，对应的尺寸和码率都不同。字幕看似小事，但自动识别把人名写错，比没字幕更尴尬。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：码率与格式为什么按用途分",
+    "html": "<p><strong>码率</strong>是每秒钟用来存画面数据的量（Mbps），越高细节损失越少、文件越大；1080P 在手机上 8–12 Mbps 已足够清晰，而晚会大屏尺寸大、离观众近，需要 20 Mbps 以上才不糊。<strong>H.264（MP4）</strong>兼容性最好，公众号、视频号、大屏普遍支持；大屏若要求更高可用 MOV。<strong>竖版 1080×1920</strong>对应手机全屏浏览，横版 1920×1080 对应横屏播放，比例错了会被裁或留黑边。</p>"
+   },
+   {
+    "type": "code",
+    "title": "导出规格速查表",
+    "html": "<table><tr><th>用途</th><th>分辨率</th><th>码率</th><th>格式</th></tr><tr><td>公众号 / 视频号</td><td>1080×1920 竖版 或 1920×1080</td><td>8–12 Mbps</td><td>MP4 (H.264)</td></tr><tr><td>晚会现场大屏</td><td>按大屏实际分辨率</td><td>≥20 Mbps</td><td>MP4 或 MOV</td></tr><tr><td>上报 / 存档</td><td>原始分辨率，画质拉满</td><td>最高</td><td>MP4 + 保留工程文件</td></tr></table><h4>字幕规范</h4><ul><li>黑体类、带描边或阴影；距底部约画面高度 10%，不要贴底</li><li>每屏中文不超过 15 字；自动识别后<strong>逐句核对人名与专业术语</strong></li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>按需加字幕：采访、口播、听不清的现场声必须加；纯配乐可不加。</li><li>按用途选导出参数；<strong>工程文件（剪映/PR）和素材放一起自己留一份</strong>，以后才改得动。</li><li>现场大屏视频<strong>提前一天到现场试放</strong>：格式不兼容、比例不对、没声音这三样每年都会发生。</li></ol>"
+   }
+  ]
+ },
+ {
+  "id": "m_design4",
+  "order": 13,
+  "cat": "mdesign",
+  "levelText": "基础",
+  "read": 6,
+  "title": "设计四原则：对齐、对比、重复、亲密",
+  "brief": "学生做的海报里 90% 的「看起来乱」，都能用这四条解释。记不住别的，先记住「对齐」。",
+  "tags": [
+   "对齐",
+   "对比",
+   "重复",
+   "亲密",
+   "排版"
+  ],
+  "tldr": [
+   "四条原则：对齐（解决 80% 的乱）、对比（重要要大得多粗得多亮得多）、重复（成体系）、亲密（相关靠近）",
+   "「差一点点等于没差」——对比必须拉开明显差距，含糊的对齐比不对齐更显乱",
+   "相关元素靠近、无关元素拉开，间距本身就在传递信息"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>没学过设计的人做海报，常觉得「哪里怪怪的说不上来」。其实绝大多数问题逃不出四件事：元素没<strong>对齐</strong>（东倒西歪）、重点不<strong>对比</strong>（标题和正文差不多大）、不<strong>重复</strong>（每张风格都不一样）、不<strong>亲密</strong>（不相干的东西挤一起、该放一起的反而隔开）。这四条不需要审美天赋，只需要检查。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：四条原则分别解决了什么认知问题",
+    "html": "<p>人眼天然寻找<strong>秩序与分组</strong>：对齐建立一条看不见的基线，让散乱元素显得「有组织」，所以单这一条就能解决大部分凌乱感；对比利用「差异」快速分配注意力，重要的必须明显更大/更粗/更亮，差一点点大脑会当成同级；重复（统一色、统一字体、统一圆角）让一整套物料被识别为「同一个系列」，建立体系感；亲密性用<strong>距离编码关系</strong>——靠得近的被默认属于一组，间距本身就是信息（格式塔接近律）。</p>"
+   },
+   {
+    "type": "code",
+    "title": "四条原则落地清单",
+    "html": "<ol><li><strong>对齐</strong>：所有元素贴到同一条左基线/网格，别「差不多对齐」。</li><li><strong>对比</strong>：标题至少比正文大一号以上、字重拉开；重要信息颜色/字号明显突出，不要只大 2 px。</li><li><strong>重复</strong>：同一套物料固定一套主色、字体、圆角与装饰语言。</li><li><strong>亲密</strong>：标题紧贴它的正文，时间地点归为一组，组与组之间留更大空隙。</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>做完海报先开参考线/网格逐项对照这四条，尤其检查「每个元素是不是真的对齐了某条线」。此外守几条审美底线：文字不压人脸、一张图不超过三种字体三种主色、不用系统默认宋体加粗当标题、不拉伸变形图片和 logo、留白比填满好。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_cmyk_rgb",
+  "order": 14,
+  "cat": "mdesign",
+  "levelText": "进阶",
+  "read": 6,
+  "title": "印刷与屏幕：CMYK、300dpi、出血到底是什么",
+  "brief": "印海报和发推文是两套色彩与分辨率规则，搞反了印出来发灰、边缘被裁，屏幕上看却明明没问题。",
+  "tags": [
+   "CMYK",
+   "RGB",
+   "dpi",
+   "出血",
+   "物料规格"
+  ],
+  "tldr": [
+   "印刷用 CMYK、300 dpi、留出血；屏幕用 RGB、72 dpi——两套不能搞反",
+   "RGB 是发光混色（越加越亮），CMYK 是反光油墨混色（越加越暗），色域不同所以印刷会偏灰",
+   "出血是给裁切留的余量，不留出血成品边缘可能被裁掉或露白边"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>同一张海报，传到手机上看鲜艳漂亮，印成实体却发灰、边上还被切掉一点——这不是打印机坏了，是<strong>屏幕和印刷本来就是两套规则</strong>。屏幕上的图是「自己发光」的，用 RGB（红绿蓝）；纸上的图是「反射光」的，用 CMYK（青品黄黑油墨）。两者的颜色范围不一样，直接拿 RGB 去印就会偏色。再加上印刷要按 300 dpi 的高精度和「留出血」的裁切余量，规格必须一开始就选对。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么色域与分辨率不同",
+    "html": "<p>RGB 是<strong>加色模型</strong>：三原色光叠加越加越亮，全满为白；CMYK 是<strong>减色模型</strong>：油墨叠加吸收光、越加越暗，全满近似黑。发光的屏幕能覆盖比反光油墨更广的色域，所以高饱和的 RGB 蓝、荧光绿在 CMYK 里「印不出来」，只能被压暗、发灰。分辨率上，屏幕按像素显示，72 dpi（或按实际 PPI）足够；印刷若低于 300 dpi，人眼近距离能看出颗粒和模糊。<strong>出血（bleed）</strong>是沿成品边多留出 3 mm 左右的画面，因为裁纸机有误差，不留就会被切到内容或露出白边。</p>"
+   },
+   {
+    "type": "code",
+    "title": "印刷 vs 屏幕速查",
+    "html": "<table><tr><th>项目</th><th>印刷（海报、展板、传单）</th><th>屏幕（推文、朋友圈、大屏）</th></tr><tr><td>色彩模式</td><td>CMYK</td><td>RGB</td></tr><tr><td>分辨率</td><td>300 dpi</td><td>72 dpi（按平台尺寸）</td></tr><tr><td>裁切余量</td><td>留出血（通常每边 3 mm）</td><td>不需要</td></tr><tr><td>重要文字</td><td>距边缘留足安全边距</td><td>距边缘 ≥ 画面宽度 5%</td></tr></table><p><strong>一句话记牢</strong>：印刷 CMYK / 300 / 出血，屏幕 RGB / 72。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>新建文档时先问用途再定色彩模式和分辨率，别做完再转模式（转一次颜色就变一次）。重要文字不要贴着裁切线；logo、校徽院徽不拉伸、不改色、不加特效。导出印刷稿前对照物料规格表核一遍尺寸与格式。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_ps_core",
+  "order": 15,
+  "cat": "mdesign",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "Photoshop 最常用的十件事与 PSD 源文件交接",
+  "brief": "PS 功能浩如烟海，真正天天用的就十件事。其中「保存 PSD 源文件」最容易被新人忽略，代价却最大。",
+  "tags": [
+   "Photoshop",
+   "图层",
+   "蒙版",
+   "智能对象",
+   "PSD 源文件"
+  ],
+  "tldr": [
+   "十条高频操作：新建正确文档、图层与图层组、蒙版、曲线色阶、文字字距、智能对象、参考线、生成式填充、导出 Web、保存 PSD",
+   "蒙版比橡皮擦好因为可逆；logo 一律转智能对象保证缩放不失真；中文标题务必手动调字距",
+   "只交 JPG 不留 PSD，三个月后改一个字就要整张重做——源文件必须一起交"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>学 PS 不用先啃完一本厚书。日常工作里反复用到的就那么几件事：建对尺寸、管好图层、用蒙版、调明暗、排文字、放 logo、对齐、抠图补背景、导出、存源文件。把这几件练熟，就能应付绝大多数海报与封面。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么蒙版、智能对象、图层组是「可交接」的关键",
+    "html": "<p>这三条其实都指向同一个词：<strong>可逆与可编辑</strong>。橡皮擦擦掉就真没了，<strong>蒙版</strong>只是用黑白灰「遮住」图层，随时能擦回来；直接缩放位图会丢像素，<strong>智能对象</strong>把内容封装起来，任意放大缩小都按原始数据重算不失真；<strong>给图层命名并分组</strong>，下一个人打开源文件才知道哪层是背景、哪层是文字，改起来不 aiding 拆解。三者合起来，就是「源文件能不能被别人接手」的分水岭。</p>"
+   },
+   {
+    "type": "code",
+    "title": "最常用十件事清单",
+    "html": "<ol><li>新建正确尺寸文档（先定用途、色彩模式、分辨率）</li><li>图层与图层组，<strong>给图层命名</strong>（交接关键）</li><li>蒙版（比橡皮擦好，因为可逆）</li><li>曲线与色阶（调整明暗的主力）</li><li>文字工具与字距行距（中文标题务必手动调字距，默认太松）</li><li>智能对象（缩放不失真，logo 一律转智能对象）</li><li>参考线与网格（对齐的基础）</li><li>生成式填充（扩图、去杂物，处理活动照背景很好用）</li><li>导出为 Web 格式（控制文件大小）</li><li><strong>保存 PSD 源文件</strong>（只交 JPG 不留 PSD＝三个月后改字要重做）</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>养成三个习惯：建层就命名、能用蒙版不用橡皮、交付时 JPG 和 PSD 一起给。用模板工具（创客贴等）做的图要改到看不出模板痕迹——至少换掉配色、字体和主图；主视觉、重要活动物料从零做。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_ai_image",
+  "order": 16,
+  "cat": "mdesign",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "AI 辅助生图：三条死线与「AI 出图、后期加字」的分工",
+  "brief": "AI 出图快，但人物的脸、崩坏的手、乱码的中文是三条绝对不能放行的死线。最实用的招是让 AI 只出背景和图形。",
+  "tags": [
+   "AI 生图",
+   "即梦",
+   "三条红线",
+   "局部重绘",
+   "分工"
+  ],
+  "tldr": [
+   "三条死线：人物脸扭曲、出现崩坏元素（多手指/接不上肢体）、出现崩坏文字（中文几乎必错）",
+   "最实用的一招：AI 只出背景和图形，文字用 PS 或创客贴后期加上去",
+   "放大检查「手部、文字、logo」三处再交稿；新闻类内容一律不用 AI 生成图像"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>即梦、Midjourney、Stable Diffusion 这些工具出背景、出氛围图又快又好看，但有三个坑几乎必踩：<strong>把真人的脸弄变形</strong>、<strong>多一根手指/肢体接不上</strong>、<strong>中文写出乱码</strong>。前两个是「难看且不尊重当事人」，第三个是 AI 的公认弱项。所以聪明用法不是让 AI 包办整张海报，而是分工合作。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「AI 出图 + 后期加字」是最稳工作流",
+    "html": "<p>AI 生图本质是依据文本提示预测像素分布，对「语义明确的整体风格/场景」擅长，对「精确字形、精确手指数量、特定真人身份」缺乏硬性约束——所以文字和手部出错率高。把任务拆开：<strong>让 AI 做它擅长的背景/图形</strong>，把<strong>需要精确可控的文字、logo、校徽</strong>交给 PS / 创客贴以矢量或标准字体叠加上去，就把 AI 的弱项完全绕开了。多轮提问、换工具组合、局部重绘，本质都是「不指望一次到位，把问题 localized 地修掉」。</p>"
+   },
+   {
+    "type": "code",
+    "title": "三条死线与分工流程",
+    "html": "<h4>三条死线（看到就打回）</h4><ol><li>人物的脸扭曲变形，尤其是把真实师生的照片交给 AI 处理后变了形</li><li>画面崩坏：多手指、肢体接不上、物体融在一起</li><li>文字崩坏：缺笔画、乱码、似字非字</li></ol><h4>推荐工作流</h4><ol><li>AI 只生成背景与装饰图形，多轮提问把要求说具体</li><li>文字、活动信息、logo 用 PS / 创客贴后期叠加</li><li>只有一处崩坏就用局部重绘或 PS 修补，不必整张重来</li><li><strong>放大检查手部、文字、logo 三处</strong>再交稿</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>常用工具：即梦 AI（国产、中文提示词理解好、日常首选）、ChatGPT/Nano Banana（对话式改图）、Midjourney（质感与风格化）、SD/ComfyUI（可本地部署、自由度最高但学习成本大）。</p><p><strong>不能用 AI 的场合</strong>：不用 AI 生成人物充当真实师生；不用 AI 生成校园建筑、校徽、院徽（必然失真）；<strong>新闻类内容一律不用 AI 生成图像</strong>——新闻的底线是真实。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_news_lead",
+  "order": 17,
+  "cat": "mwrite",
+  "levelText": "基础",
+  "read": 6,
+  "title": "新闻稿结构与导语五要素：全篇最重要的一段怎么落笔",
+  "brief": "读者往往只看第一段就决定要不要往下读。导语把五要素一次说清，全文就立住了，最忌「金秋十月、丹桂飘香」。",
+  "tags": [
+   "新闻稿",
+   "导语",
+   "五要素",
+   "倒金字塔"
+  ],
+  "tldr": [
+   "新闻稿四段式：标题 → 导语 → 主体 → 结尾，主体按重要性递减（倒金字塔）",
+   "导语第一段说清五要素：何时、何地、何人、何事、何以，全篇最重要",
+   "导语不要抒情，「金秋十月、丹桂飘香」直接删掉改成事实"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>新闻稿不是散文，读者没时间等你铺垫。第一段就该把「什么时候、在哪、谁、干了啥、为什么」一口气交代清楚，这叫<strong>导语</strong>。后面的内容按重要性从高到低排：先主要环节、再领导讲话要点、再具体内容、最后参与者反响。哪怕读者只看了第一段，也已经知道了核心信息。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么是「倒金字塔」",
+    "html": "<p>倒金字塔结构把最关键的事实放在最前，是给<strong>删改和速读</strong>留余地：编辑从末尾往前砍，砍掉任何一段都不损失核心信息；手机端读者划两屏就走，最重要的在最上面才不会白写。五要素（5W）则是一条「信息完整性检查表」——缺了哪个，读者就会卡住或脑补。抒情开头之所以要删，是因为它占掉了最黄金的第一屏却没提供任何事实。</p>"
+   },
+   {
+    "type": "code",
+    "title": "导语填空模板",
+    "html": "<h4>可直接套用的导语句式</h4><p><code>［年月日］，［学院全称］在［地点］举办［活动全称］。［职务+姓名］等出席，［范围］共［数量］人参加。</code></p><h4>全文骨架</h4><ol><li><strong>标题</strong>：主标题写事实，必要时加副标题</li><li><strong>导语</strong>：第一段说清五要素（何时/何地/何人/何事/何以）</li><li><strong>主体</strong>：主要环节 → 领导讲话要点 → 具体内容 → 参与者反响，按重要性递减</li><li><strong>结尾</strong>：意义、影响或展望，一到两句</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "交稿前自查清单",
+    "html": "<ul><li>五要素齐全</li><li>所有姓名、职务、时间、地点、数字已逐一核对</li><li>无错别字（通读或用工具查一遍）</li><li>无「我」「我们」等第一人称（消息类）</li><li>段落不超过五行（推文类）</li><li>文体与用途匹配</li></ul><p><strong>最容易出事的地方</strong>：职务在前、姓名在后（如「院长张三」）；多人并列按职务高低、同级按官方名单排序，不按熟悉程度；姓名逐字核对，同音字最伤人。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_genres",
+  "order": 18,
+  "cat": "mwrite",
+  "levelText": "进阶",
+  "read": 6,
+  "title": "消息、通讯、新媒体文案：同一件事的三种写法",
+  "brief": "用消息的写法写推文，读起来像公告没人看完；用推文的写法写上报稿，会被直接打回。先分清文体再动笔。",
+  "tags": [
+   "文体",
+   "消息",
+   "通讯",
+   "新媒体文案",
+   "标题"
+  ],
+  "tldr": [
+   "三种文体用途不同：消息求准确完整（300–600字）、通讯求可读（1000–2500字）、新媒体文案求好读",
+   "最常见的错误是混用文体；消息客观克制无形容词，推文口语化短段落可用网感",
+   "上报标题要平实写清事实；公众号标题 20 字以内，避免连续同一句式"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>同一场活动，报给学校的「消息」、人物专题的「通讯」、发在公众号的「推文」，写法完全不同：消息要像公文一样客观准确，通讯可以有细节有情绪有场景，推文要口语化、短段落、读起来轻松。动笔前先问「这篇给谁看、发在哪」，文体选错了，写得再好也白写。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：文体由「用途与读者」决定",
+    "html": "<p>消息承担<strong>记录与存档</strong>功能，要求可核验、无歧义，所以客观克制、不用形容词、篇幅短；通讯承担<strong>传播与感染</strong>功能，允许细节描写和叙事节奏，所以更长、有场景；新媒体文案承担<strong>吸引与完读</strong>功能，手机屏幕阅读需要短段落、强节奏、口语化，甚至可用网感。标题同理：上报标题服务「归档检索」要平实，公众号标题服务「信息流里被点开」要抓人但不能标题党到货不对板。</p>"
+   },
+   {
+    "type": "code",
+    "title": "三种文体对照表",
+    "html": "<table><tr><th>文体</th><th>用途</th><th>篇幅</th><th>语气</th></tr><tr><td>消息</td><td>常规活动记录，求准确完整</td><td>300–600 字</td><td>客观、克制、无形容词</td></tr><tr><td>通讯 / 特稿</td><td>重要活动、人物故事，求可读</td><td>1000–2500 字</td><td>有细节、有场景、可有情绪</td></tr><tr><td>新媒体文案</td><td>推文正文，求好读</td><td>不限，短段落</td><td>口语化、有节奏、可用网感</td></tr></table><h4>标题要点</h4><ul><li>上报稿件标题平实写清事实</li><li>公众号标题 20 字以内（手机显示不全＝没写）</li><li>避免连续使用「XX 学院举办 XX 活动」同一句式，读者会自动屏蔽</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>写之前先确认投稿渠道与用途，再选定文体，全程保持语气一致。<strong>避坑</strong>：别把一句「金秋十月丹桂飘香」塞进消息；别把上报稿写得像公众号；推文标题活泼可以，但不能与内容不符。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_interview",
+  "order": 19,
+  "cat": "mwrite",
+  "levelText": "进阶",
+  "read": 5,
+  "title": "采访追问：把「很开心」问成「腿都在抖」",
+  "brief": "「很开心」「很激动」没有信息量，追问细节才有。采访的关键不是照着问题念，而是把问题包进对方的回答里。",
+  "tags": [
+   "采访",
+   "追问",
+   "细节",
+   "引导"
+  ],
+  "tldr": [
+   "提前列问题但不要照着念；引导对方把问题包进回答里（「这次活动我觉得……」）",
+   "追问细节：「很开心」没用，「跑完最后一圈腿都在抖」才有用",
+   "当场记下并核对受访者的姓名、年级、专业写法"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>采访最怕问出「你感觉怎么样」「开不开心」，对方回一句「挺开心的」，稿子里就没东西可写。好的采访是<strong>把抽象感受逼成具体画面</strong>：不问「激不激动」，而问「冲过终点那一刻你看到了什么、身体什么感觉」，答案才会从「很激动」变成「腿都在抖」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「把问题包进回答」有用",
+    "html": "<p>直接问「你觉得这次活动怎么样」，摘出来单独成句没有上下文，也容易产生套话。引导对方用「这次活动我觉得……」起头，回答自带主语和语境，引用时可以直接成段、不会断章取义。追问细节则是把<strong>情绪词还原成可感知的感官事实</strong>（动作、画面、数字、触感），这正是通讯和推文最需要的「有细节、有场景」素材。</p>"
+   },
+   {
+    "type": "code",
+    "title": "采访动作清单",
+    "html": "<ol><li>提前列好问题，但按对话自然推进，不照着念。</li><li>把问题包进回答：引导「这次活动我觉得……」，便于直接引用。</li><li>追问细节：遇到「很开心」「很感动」就追「具体是哪个瞬间、当时在做什么」。</li><li>当场记下并核对受访者姓名、年级、专业的写法，别事后凭印象。</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>采访前先了解活动背景，问题才问得到点上；录音前先征求同意。<strong>避坑</strong>：别问能用「是/否」回答的封闭问题，别替对方把话说完，别把受访者的原意改得面目全非。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_xiumi",
+  "order": 20,
+  "cat": "mops",
+  "levelText": "基础",
+  "read": 7,
+  "title": "秀米排版规范：字号、字距、行距与「先定主色」",
+  "brief": "公众号推文在秀米里排，数字都是硬性的。最容易被忽略又最影响观感的一条，是开工前先定全篇主色。",
+  "tags": [
+   "秀米",
+   "字号",
+   "字间距",
+   "行间距",
+   "主色"
+  ],
+  "tldr": [
+   "正文 16 号、小标题 18–20 号、字间距 1.6、行间距 1.8、首行缩进",
+   "开始排版前先定主颜色，全篇统一；关于党的内容一定要用红色；推文必须在「我的图文」里做不是「我的H5」",
+   "删干净模板自带的多余图标，图片要有多样性，结尾放二维码+署名+责编老师"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>秀米排版有一组固定参数，照着设就不会出错：正文 16 号、小标题 18–20 号、字间距 1.6、行间距 1.8、首行缩进。比参数更常被忘的是<strong>先定主色</strong>——一开头选定一个颜色，之后所有小标题、分割线、强调都跟着它走；边排边换色，出来的东西一定花。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：参数与规范背后的原因",
+    "html": "<p>手机屏幕上字太小读着累、行距太挤眼睛累，16 号 + 1.6 字距 + 1.8 行距是移动端长文的可读性甜点；主色统一让整篇有「一个声音」，颜色杂则像拼贴。关于党的内容用红色是<strong>硬性政治规范</strong>而非审美选择。「我的图文」才能导出到公众号，「我的 H5」是另一套产品、导不进去，这是新人第一遍排版最容易踩的坑。结尾署名与责编老师则是<strong>责任可追溯</strong>——出问题知道找谁，做得好知道是谁。</p>"
+   },
+   {
+    "type": "code",
+    "title": "秀米排版参数表",
+    "html": "<table><tr><th>项目</th><th>规范</th></tr><tr><td>正文字号</td><td>16 号</td></tr><tr><td>小标题字号</td><td>18–20 号</td></tr><tr><td>字间距</td><td>1.6</td></tr><tr><td>行间距</td><td>1.8</td></tr><tr><td>首行缩进</td><td>要缩进</td></tr><tr><td>主色</td><td>先定主色、全篇统一（严肃内容用红色；关于党的内容必须用红色）</td></tr><tr><td>图片</td><td>要插图且有多样性，不要一整篇同一类图</td></tr><tr><td>清理</td><td>删光模板自带的多余图标</td></tr></table><h4>结尾三件套</h4><ul><li>二维码</li><li>竖杠后备注自己的姓名</li><li>注明责编老师</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<ol><li>首图在创客贴挑模板改 → 秀米「我的图文」排正文 → 先定主色 → 结尾三件套。</li><li>排完导出到微信公众平台，做标题预览，再走部长初审、老师终审。</li></ol><p><strong>避坑</strong>：千万别做到「我的 H5」里（导不进公众号只能重做）；封面大图 900×383、小图 200×200，大图会被裁切；摘要不填会自动截正文前 54 字，建议手填；订阅号每天只能群发一次，用完就没了。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_publish_flow",
+  "order": 21,
+  "cat": "mops",
+  "levelText": "基础",
+  "read": 6,
+  "title": "一条推文的完整生命周期：从选题到手机预览",
+  "brief": "排完不等于发完。导出、标题预览、部长初审、主席复审、老师终审、手机预览——每一步都是为了防止「不可逆」的事故。",
+  "tags": [
+   "推文生命周期",
+   "审核链路",
+   "终审",
+   "订阅号限制"
+  ],
+  "tldr": [
+   "审核上行链路：撰稿排版 → 部长初审 → 主席复审 → 老师终审确认后才能发布",
+   "老师终审要有明确回复，「没回复就当默认同意」是禁止的",
+   "发布前必须用「预览」发到自己手机上看一遍，电脑和手机上看到的是两回事"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>一条推文从「有个想法」到「发出去」要经过一串关卡，不是排好版点「发送」就结束。每一关都有人从不同角度把关：写的人管事实与排版，部长管写法与规范，主席管整体，老师管口径与终审。听起来繁琐，是因为<strong>公众号发出去就不可逆</strong>——只能删除重发，而重发意味着阅读量归零、所有转发链接失效。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么审核要「逐级 + 明确回复」",
+    "html": "<p>信息在层级传递中会衰减，逐级审核把不同性质的风险分层拦截：事实与错别字在撰稿/初审层解决，风格与规范在部长层解决，政治口径、领导排序、版权等<strong>事故级风险</strong>在老师终审层兜底。「必须有明确回复」是为了消除「我以为你同意了」的责任真空。手机预览这一步不可省，是因为微信在电脑端与手机端的字号、行距、图片裁切呈现确实不同，且订阅号一天仅一次群发机会，没有试错额度。</p><svg viewBox='0 0 560 120' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mLifeA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M2 1L8 5L2 9' fill='none' stroke='#3ddc97' stroke-width='1.5'/></marker></defs><rect x='6' y='38' width='82' height='42' rx='7' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='47' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>选题撰稿</text><line x1='90' y1='59' x2='110' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='112' y='38' width='82' height='42' rx='7' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='153' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>秀米排版</text><line x1='196' y1='59' x2='216' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='218' y='38' width='74' height='42' rx='7' fill='rgba(96,165,250,.10)' stroke='#6ea8fe' stroke-width='.8'/><text x='255' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>部长初审</text><line x1='294' y1='59' x2='314' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='316' y='38' width='74' height='42' rx='7' fill='rgba(96,165,250,.10)' stroke='#6ea8fe' stroke-width='.8'/><text x='353' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>主席复审</text><line x1='392' y1='59' x2='412' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='414' y='38' width='66' height='42' rx='7' fill='rgba(242,180,92,.10)' stroke='#f2b45c' stroke-width='.8'/><text x='447' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>老师终审</text><line x1='482' y1='59' x2='500' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='502' y='38' width='52' height='42' rx='7' fill='rgba(61,220,151,.14)' stroke='#3ddc97' stroke-width='.8'/><text x='528' y='63' text-anchor='middle' fill='#3ddc97' font-size='11'>发布</text></svg>"
+   },
+   {
+    "type": "code",
+    "title": "完整步骤",
+    "html": "<ol><li>选题、撰稿、配图、排版（秀米「我的图文」）。</li><li>导出到微信公众平台，做标题预览，确认显示无误。</li><li>发给部长审核 → 通过后再往上走（主席复审）。</li><li><strong>老师终审明确确认</strong>后才能发布。</li><li>发布前用「预览」发到自己手机上核对一遍，确认定时或手动发送。</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>把审核当成协作而不是刁难：越早把草稿给上级看，返工越便宜。<strong>避坑</strong>：订阅号每天一次群发，大活动建议定时发送避免漏时间；原创内容务必开原创声明（可开留言与赞赏）；「没回复＝默认同意」绝不允许。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_qq_space",
+  "order": 22,
+  "cat": "mops",
+  "levelText": "基础",
+  "read": 5,
+  "title": "QQ 空间与公众号后台：话题标签、定时说说与群发限制",
+  "brief": "「安大电院青年」每天发的早安晚安、通知、节日内容各有固定话题格式和出处要求，标签写错同学就搜不到。",
+  "tags": [
+   "QQ 空间",
+   "话题标签",
+   "定时说说",
+   "via 出处",
+   "群发限制"
+  ],
+  "tldr": [
+   "早安/晚安用 #早安电院# #晚安电院#，08:00 / 23:30 用定时说说提前一天设好",
+   "活动通知 #小e通知# 要素齐全；节日重大新闻照抄官方通稿并在末尾标 via 人民日报/央视新闻",
+   "订阅号每天一次群发、原创声明、封面大图 900×383 小图 200×200 是排期最硬的约束"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>日常运营有一堆「格式活」：早安晚安该带什么话题、几点发、句子不能重复、节日内容不能自己编、要标出处。这些看似琐碎，但标签写错同学就搜不到、认不出是官方发的，节日表述自己编一个字就是事故。把它们做成固定表格照着执行最省心。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：话题标签与「via 出处」的作用",
+    "html": "<p>话题标签是<strong>检索入口与身份标识</strong>：统一格式让同学能按标签聚合查看、一眼认出是中心发布的；定时说说是为了消除「手动一定会漏」的人为波动。重大事件与节日<strong>照抄官方通稿 + 标注 via</strong>，既是政治口径安全（一个字都不能自己编、周年数字要算准），也是版权与免责需要。群发次数限制则是平台硬约束，直接决定推文排期。</p>"
+   },
+   {
+    "type": "code",
+    "title": "日常发布规范表",
+    "html": "<table><tr><th>类型</th><th>话题格式</th><th>要点</th></tr><tr><td>早安 / 晚安</td><td>#早安电院# #晚安电院#</td><td>话题后空一行加一句励志语；08:00 / 23:30 定时说说，提前一天设好，句子一学期不重复</td></tr><tr><td>活动通知</td><td>#小e 通知#</td><td>什么活动、时间、地点、怎么参加，时间地点逐字核对，配海报</td></tr><tr><td>节日 / 节气 / 重大新闻</td><td>#节日/事件名#</td><td>照抄《人民日报》《央视新闻》官方表述，末尾标（via 人民日报 / 央视新闻），当天值班人负责</td></tr></table><h4>公众号后台硬约束</h4><ul><li>封面大图 900×383、小图 200×200（大图会被裁切）</li><li>摘要建议手填（不填自动截正文前 54 字）</li><li>订阅号每天群发一次；原创内容开原创声明</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>节气与节日提前排进日历，这些日子固定，没有理由临时抱佛脚。<strong>避坑</strong>：纪念类「XX 周年」数字务必算准；重大历史事件表述一个字都不自己改、不缩写、不加形容词；账号密码不写进任何公开资料，换届后当面交接并立即改密。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_checklist",
+  "order": 23,
+  "cat": "mrule",
+  "levelText": "基础",
+  "read": 6,
+  "title": "发布前检查清单：为什么「发布是不可逆的」",
+  "brief": "这是最该打印出来贴在电脑旁的一页。每次发布逐项过、一项不落——多花五分钟检查，好过第二天全员道歉。",
+  "tags": [
+   "发布前检查",
+   "不可逆",
+   "自查清单",
+   "非撰稿人通读"
+  ],
+  "tldr": [
+   "公众号发出后只能删除重发，重发意味着阅读量归零、所有转发链接失效",
+   "清单分内容、格式、结尾、流程四组逐项过，尤其别漏「我的图文 vs 我的H5」「老师明确回复」「手机预览」",
+   "全文由「非撰稿人」通读一遍，最容易发现作者自己看不见的错"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>发布是<strong>不可逆</strong>的：点出去后改一个错字只能删掉重发，而重发会让阅读量清零、别人转发的链接全部失效。所以发布前必须有一张「逐项打勾」的清单，不靠记忆、不靠「应该没问题」。其中一条很妙：<strong>让没写这篇的人来通读</strong>，因为作者盯着自己写的内容，最容易对错别字和漏项「视而不见」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：清单为什么比「凭感觉检查」可靠",
+    "html": "<p>人在重复、疲惫、赶时间时，工作记忆会漏项，尤其是「默认已做」的步骤（比如以为自己在「我的图文」里，其实建到了 H5）。清单把隐性经验固化成<strong>外化的逐项确认动作</strong>，把「我记得做了吧」变成「我看着这一行打勾了」，是低成本防事故最有效的工具。分四组则对应四类不同风险：内容（事实与政治）、格式（排版观感）、结尾（署名与可追溯）、流程（审核与预览）。</p>"
+   },
+   {
+    "type": "code",
+    "title": "发布前检查清单（建议打印）",
+    "html": "<h4>内容</h4><ul><li>标题无错别字、20 字以内</li><li>姓名、职务、时间、地点、数字已核对</li><li>政治性表述、领导排序无误；关于党的内容已用红色</li><li>转载/引用已标 via 来源</li><li>无未打码个人信息；图片、字体版权无问题</li><li>由非撰稿人全文通读一遍</li></ul><h4>格式</h4><ul><li>正文 16、小标题 18–20，字距 1.6、行距 1.8、首行缩进</li><li>主色统一无杂色；模板多余图标已删</li><li>图片已插且有多样性</li><li>封面大小图已设且裁切正常；摘要已手填</li></ul><h4>结尾</h4><ul><li>二维码已放</li><li>竖杠后已写自己姓名</li><li>责编老师已注明</li></ul><h4>流程</h4><ul><li>是在「我的图文」不是「我的 H5」</li><li>标题预览无误</li><li>已过部长初审、主席复审</li><li>已获老师终审<strong>明确回复</strong></li><li>已用手机预览正常；原创声明已开；发送时间已确认</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>把这张清单贴在工位，每次发布从上到下逐条打勾，不要跳项。<strong>避坑</strong>：最容易漏的三项是「建到了我的 H5」「没等老师明确回复」「只在电脑上看没用手机预览」，而它们每一个都足以让整条推文返工或出事故。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_copyright",
+  "order": 24,
+  "cat": "mrule",
+  "levelText": "基础",
+  "read": 7,
+  "title": "版权红线：图片、字体、音乐哪些能用哪些绝对不能",
+  "brief": "字体侵权是学生组织最容易踩也最会被追责的坑。素材来源分「能用的」和「绝对不能用」两栏，照着选就不会出事。",
+  "tags": [
+   "版权",
+   "可商用字体",
+   "无版权音乐",
+   "洗稿",
+   "授权"
+  ],
+  "tldr": [
+   "图片：自己拍/正版图库/明确可商用免费图库可以用；百度图片直接搜的绝对不能用",
+   "字体：系统自带、开源字体（思源、站酷、阿里巴巴普惠）、已购授权可用；未授权商业字体最易被追责",
+   "音乐：无版权音乐库、剪映授权曲库可用；流行歌曲直接用于对外发布视频绝对不能"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>「网上搜到的图/字体/音乐」不等于「能拿来用」。对外发布的内容代表学院，一旦用了没授权的素材，被追责的是中心。最危险的不是图片，而是<strong>字体</strong>——很多人随手下一个「好看的字体」装进电脑，商用发布就可能收到维权，这是学生组织最高频的侵权。记牢「能用 / 不能用」两栏就够了。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「明确标注可商用」才算数",
+    "html": "<p>版权默认<strong>归创作者所有</strong>，「网上能下载」只代表可获取，不代表可授权使用。免费图库也要看具体授权条款（是否允许商用、是否需署名），「明确标注可商用」才是安全依据。字体厂商对商业使用（含对外宣传）有专门授权，开源字体（思源、站酷、阿里巴巴普惠等）则明确免费可商用，所以行政主席应整理一份「可用字体清单」发给大家，只用清单内的。转载与洗稿的区别在于<strong>是否获授权并注明出处</strong>。</p>"
+   },
+   {
+    "type": "code",
+    "title": "可用 / 禁用对照表",
+    "html": "<table><tr><th>素材</th><th>可以用</th><th>绝对不能用</th></tr><tr><td>图片</td><td>自己拍摄；正版图库；明确标注可商用的免费图库</td><td>百度图片直接搜的图；他人作品未经授权</td></tr><tr><td>字体</td><td>系统自带；开源字体（思源、站酷、阿里巴巴普惠等）；已购授权</td><td>未授权商业字体（最常见侵权且会被追责）</td></tr><tr><td>音乐</td><td>无版权音乐库；剪映等平台曲库内授权音乐</td><td>流行歌曲直接用于对外发布视频</td></tr><tr><td>他人内容</td><td>注明出处的转载（需授权）</td><td>洗稿、搬运、去水印</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>建一份「可用字体 + 可用图库/音乐库」清单团队共用，从源头杜绝。<strong>避坑</strong>：别以为「非营利就没关系」，对外发布依然可能侵权；别用「去水印」的工具处理别人作品；转载务必先拿授权并标出处。</p>"
+   }
+  ]
+ },
+ {
+  "id": "m_portrait_politics",
+  "order": 25,
+  "cat": "mrule",
+  "levelText": "红线",
+  "read": 7,
+  "title": "肖像隐私与政治口径：发布前最容易出事故的两条线",
+  "brief": "技术可以慢慢学，红线必须第一天就知道。领导排序写错、个人信息没打码、官方表述自己编，这些不是返工而是事故。",
+  "tags": [
+   "政治口径",
+   "领导排序",
+   "肖像权",
+   "隐私打码",
+   "敏感事件"
+  ],
+  "tldr": [
+   "领导姓名、职务、排序必须准确，以官方文件或老师名单为准，不凭记忆",
+   "涉及党和国家用规范提法、地图国旗党徽用官方标准素材；未核实数据与「全国第一/唯一」不能用",
+   "单人特写/状态不佳照要征得同意、个人信息（学号手机身份证成绩住址）必须打码、撤图请求先撤再谈"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>有些错不是「改一下就行」，而是<strong>事故</strong>：把领导职务或排序写错、把党和国家的表述自己改了一个字、把同学的学号手机号露在截图里、把别人打瞌睡的照片发出去。这些跟排版好不好看无关，是原则和安全问题。记住一句话：<strong>宁可多问一次老师，不可少问一次。</strong></p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「宁可多问」是唯一正确策略",
+    "html": "<p>这类内容发布后影响的是学院形象与当事人权益，且往往不可逆（截图会扩散）。官方文件、老师名单、官方通稿是<strong>唯一权威信源</strong>，凭记忆和「网上看到的」都有出错风险；个人信息一旦公开就可能被截图滥用，所以打码必须在发布前逐帧检查，尤其截图类素材最容易漏；收到撤图请求「先撤再讨论」是把当事人权益放在第一位，先止损再厘清事实。</p>"
+   },
+   {
+    "type": "code",
+    "title": "两条红线速查",
+    "html": "<h4>政治与口径（没有商量余地）</h4><ul><li>领导姓名、职务、排序以官方文件或老师名单为准，不凭记忆——这是最常见也最严重的事故</li><li>涉及党和国家的表述用规范提法，不确定一律查官方通稿，不自己创作</li><li>地图、国旗、党徽用官方标准素材，不自行绘制或网上随便下载</li><li>不用未经核实的数据与荣誉，「全国第一」「唯一」必须有出处</li><li>涉及敏感事件、争议话题一律上报，不自行判断</li></ul><h4>肖像与隐私</h4><ul><li>公开活动现场照可用，但单人特写、表情不佳或状态不雅的发布前应征得本人同意</li><li>不发布让人尴尬的照片（打瞌睡、玩手机、失态，哪怕「很有新闻性」）</li><li>学号、手机号、身份证、成绩、住址必须打码，截图类尤其易漏</li><li>收到撤图请求，先撤再讨论</li></ul>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>把这页和《发布前检查清单》一起贴出来，涉及领导、官方表述、敏感内容时<strong>第一时间上报老师</strong>，不要自己拿主意。<strong>避坑</strong>：地图尤其容易出错（边界、标注），务必用官方标准图；截图拼图放大检查有没有漏打码的水印、头像、学号。</p>"
+   }
+  ]
+ }
+];
+
   /* ---------- helpers ---------- */
   function esc(s) {
     return String(s).replace(/[&<>"]/g, function (c) {
@@ -5266,23 +6256,35 @@
   }
   function catName(id) {
     for (var i = 0; i < CATS.length; i++) if (CATS[i].id === id) return CATS[i].name;
+    for (var j = 0; j < MCATS.length; j++) if (MCATS[j].id === id) return MCATS[j].name;
     return id;
+  }
+  function poolOf(id) {
+    for (var i = 0; i < NOTES.length; i++) if (NOTES[i].id === id) return NOTES;
+    for (var j = 0; j < MNOTES.length; j++) if (MNOTES[j].id === id) return MNOTES;
+    return NOTES;
   }
   function noteById(id) {
     for (var i = 0; i < NOTES.length; i++) if (NOTES[i].id === id) return NOTES[i];
+    for (var j = 0; j < MNOTES.length; j++) if (MNOTES[j].id === id) return MNOTES[j];
     return null;
   }
   function noteIndex(id) {
-    for (var i = 0; i < NOTES.length; i++) if (NOTES[i].id === id) return i;
+    var pool = poolOf(id);
+    for (var i = 0; i < pool.length; i++) if (pool[i].id === id) return i;
     return -1;
   }
-  NOTES.sort(function (a, b) { return (a.order || 999) - (b.order || 999); });
-  NOTES.forEach(function (n) {
-    var plain = n.sections.map(function (s) {
-      return s.title + " " + (s.html || "").replace(/<[^>]+>/g, " ") + " " + (s.htmlAfter || "").replace(/<[^>]+>/g, " ");
-    }).join(" ");
-    n._hay = (n.title + " " + n.brief + " " + n.tags.join(" ") + " " + n.tldr.join(" ") + " " + plain).toLowerCase();
-  });
+  function prepList(arr) {
+    arr.sort(function (a, b) { return (a.order || 999) - (b.order || 999); });
+    arr.forEach(function (n) {
+      var plain = n.sections.map(function (s) {
+        return s.title + " " + (s.html || "").replace(/<[^>]+>/g, " ") + " " + (s.htmlAfter || "").replace(/<[^>]+>/g, " ");
+      }).join(" ");
+      n._hay = (n.title + " " + n.brief + " " + n.tags.join(" ") + " " + n.tldr.join(" ") + " " + plain).toLowerCase();
+    });
+  }
+  prepList(NOTES);
+  prepList(MNOTES);
 
   function renderCode(c) {
     var lines = String(c.text).replace(/\r/g, "").split("\n");
@@ -5355,6 +6357,55 @@
     applyFilter();
   });
 
+  /* ---------- media notes list (independent) ---------- */
+  function cardHtml(n) {
+    return '<a class="ncard cat-' + n.cat + '" href="#note/' + n.id + '" data-id="' + n.id + '">' +
+      '<div class="n-top"><span class="n-cat"><i></i>' + catName(n.cat) + '</span><span class="n-lv">' + n.levelText + "</span></div>" +
+      '<h3 class="n-title">' + n.title + "</h3>" +
+      '<p class="n-brief">' + n.brief + "</p>" +
+      '<div class="n-tags">' + n.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("") + "</div>" +
+      '<div class="n-foot"><span>约 ' + n.read + ' 分钟</span><span class="n-go">阅读 →</span></div>' +
+      "</a>";
+  }
+  var mGrid = document.getElementById("mngrid");
+  var mEmpty = document.getElementById("mnempty");
+  var mState = { cat: "all", q: "" };
+  mGrid.innerHTML = MNOTES.map(cardHtml).join("");
+  var mFilters = document.getElementById("mnfilters");
+  mFilters.innerHTML = MCATS.map(function (c, i) {
+    return '<button class="fbtn' + (i === 0 ? " on" : "") + '" type="button" data-filter="' + c.id + '">' + c.name + "</button>";
+  }).join("");
+  function applyMediaFilter() {
+    var cards = mGrid.querySelectorAll(".ncard"), shown = 0;
+    Array.prototype.forEach.call(cards, function (card) {
+      var n = noteById(card.getAttribute("data-id"));
+      var okCat = mState.cat === "all" || n.cat === mState.cat;
+      var okQ = !mState.q || n._hay.indexOf(mState.q) !== -1;
+      var show = okCat && okQ;
+      card.classList.toggle("hide", !show);
+      if (show) shown++;
+    });
+    mEmpty.classList.toggle("show", shown === 0);
+  }
+  mFilters.addEventListener("click", function (e) {
+    var btn = e.target.closest ? e.target.closest(".fbtn") : null;
+    if (!btn) return;
+    mState.cat = btn.getAttribute("data-filter");
+    Array.prototype.forEach.call(mFilters.querySelectorAll(".fbtn"), function (b) { b.classList.toggle("on", b === btn); });
+    applyMediaFilter();
+  });
+  document.getElementById("mq").addEventListener("input", function () {
+    mState.q = this.value.trim().toLowerCase();
+    applyMediaFilter();
+  });
+  mGrid.addEventListener("click", function (e) {
+    var a = e.target.closest ? e.target.closest("a.ncard") : null;
+    if (!a) return;
+    if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+    e.preventDefault();
+    showNote(a.getAttribute("data-id"), "push");
+  });
+
   /* ---------- reader ---------- */
   var reader = document.getElementById("reader");
   var rScroll = document.getElementById("r-scroll");
@@ -5372,8 +6423,9 @@
     document.getElementById("r-tags").innerHTML = n.tags.map(function (t) { return "<span>" + t + "</span>"; }).join("");
     document.getElementById("r-body").innerHTML = renderSections(n);
 
-    var idx = noteIndex(n.id);
-    var prev = NOTES[idx - 1], next = NOTES[idx + 1];
+    var pool = poolOf(n.id);
+    var idx = pool.indexOf(n);
+    var prev = pool[idx - 1], next = pool[idx + 1];
     var pBtn = document.getElementById("r-prev"), nBtn = document.getElementById("r-next");
     pBtn.disabled = !prev;
     pBtn.querySelector("b").textContent = prev ? prev.title : "已经是第一篇";
@@ -5467,9 +6519,10 @@
 
   function stepNote(dir) {
     if (!currentId) return;
-    var idx = noteIndex(currentId) + dir;
-    if (idx < 0 || idx >= NOTES.length) return;
-    showNote(NOTES[idx].id, "replace");
+    var pool = poolOf(currentId);
+    var idx = pool.indexOf(noteById(currentId)) + dir;
+    if (idx < 0 || idx >= pool.length) return;
+    showNote(pool[idx].id, "replace");
   }
   document.getElementById("r-prev").addEventListener("click", function () { stepNote(-1); });
   document.getElementById("r-next").addEventListener("click", function () { stepNote(1); });
@@ -5490,6 +6543,11 @@
   /* ---------- random ---------- */
   document.getElementById("nrandom").addEventListener("click", function () {
     var pool = NOTES.filter(function (n) { return n.id !== currentId; });
+    var pick = pool[Math.floor(Math.random() * pool.length)];
+    if (pick) showNote(pick.id, "push");
+  });
+  document.getElementById("mnrandom").addEventListener("click", function () {
+    var pool = MNOTES.filter(function (n) { return n.id !== currentId; });
     var pick = pool[Math.floor(Math.random() * pool.length)];
     if (pick) showNote(pick.id, "push");
   });
@@ -5540,6 +6598,555 @@
   });
 
   route();
+})();
+</script>
+
+<script>
+/* =========================================================
+   AMBIENT · 随滚动切换的电子物理世界
+   C 仪表 HUD 骨架 + B 场景物理场 + A 克制底纹 + D 粒子点缀
+   ========================================================= */
+(function () {
+  "use strict";
+  var cv = document.getElementById("ambient");
+  if (!cv || !cv.getContext) return;
+  var ctx = cv.getContext("2d");
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  var range = document.getElementById("bg-range");
+  var valEl = document.getElementById("bg-val");
+
+  var G = "61,220,151", B = "96,165,250", A = "242,180,92", W = "186,202,218";
+  var CAT_SCENE = { control: 3, signal: 4, rf: 5, hardware: 2, digital: 6, practice: 0 };
+
+  var hero = document.querySelector(".hero");
+  var stats = document.querySelector(".stats");
+  var tech = document.getElementById("view-tech");
+  var film = document.getElementById("view-film");
+  var about = document.getElementById("about");
+  var projects = document.getElementById("projects");
+  var honors = document.getElementById("honors");
+  var mediaAbout = document.getElementById("media-about");
+  var pcbEl = document.getElementById("pcb");
+  var notes = document.getElementById("notes");
+  var readerEl = document.getElementById("reader");
+  var lbEl = document.getElementById("lb");
+
+  var K_KEY = "lp_ambient_intensity";
+  var value = 50, k = 0.14;
+  try {
+    var sv = localStorage.getItem(K_KEY);
+    if (sv !== null && sv !== "") value = Math.max(0, Math.min(100, parseInt(sv, 10) || 0));
+  } catch (e) {}
+
+  function applyIntensity(v) {
+    value = Math.max(0, Math.min(100, v));
+    k = 0.015 + (value / 100) * 0.255;
+    document.documentElement.style.setProperty("--bg-grid", (0.14 + (value / 100) * 0.86).toFixed(3));
+    if (range) { range.value = value; range.style.setProperty("--pct", value + "%"); }
+    if (valEl) valEl.textContent = value + "%";
+    try { localStorage.setItem(K_KEY, String(value)); } catch (e) {}
+    if (reduce) render(performance.now());
+  }
+  if (range) range.addEventListener("input", function () { applyIntensity(parseInt(range.value, 10)); });
+  applyIntensity(value);
+
+  function visible(el) { return el && getComputedStyle(el).display !== "none"; }
+
+  function pickScene() {
+    var mid = window.innerHeight * 0.45;
+    var list = [];
+    if (hero) list.push({ el: hero, s: 0 });
+    if (stats) list.push({ el: stats, s: 0 });
+    if (visible(tech)) {
+      if (about) list.push({ el: about, s: 1 });
+      if (projects) list.push({ el: projects, s: 1 });
+      if (honors) list.push({ el: honors, s: 1 });
+    }
+    if (visible(film)) {
+      if (mediaAbout) list.push({ el: mediaAbout, s: 0 });
+      var mnotes = document.getElementById("mnotes");
+      if (mnotes) list.push({ el: mnotes, s: 0 });
+    }
+    if (visible(pcbEl)) list.push({ el: pcbEl, s: 2 });
+    if (visible(notes)) list.push({ el: notes, s: -1 });
+
+    var best = null, bestD = 1e9;
+    for (var i = 0; i < list.length; i++) {
+      var r = list[i].el.getBoundingClientRect();
+      if (r.bottom < 0 || r.top > window.innerHeight) continue;
+      var d = (r.top <= mid && r.bottom >= mid) ? -1 : Math.min(Math.abs(r.top - mid), Math.abs(r.bottom - mid));
+      if (d < bestD) { bestD = d; best = list[i]; }
+    }
+    if (!best) return 0;
+    if (best.s !== -1) return best.s;
+
+    var cards = notes.querySelectorAll(".ncard:not(.hide)");
+    var bc = null, bd = 1e9;
+    for (var j = 0; j < cards.length; j++) {
+      var cr = cards[j].getBoundingClientRect();
+      var cd = Math.abs((cr.top + cr.bottom) / 2 - mid);
+      if (cd < bd) { bd = cd; bc = cards[j]; }
+    }
+    if (bc) {
+      var m = /cat-(\w+)/.exec(bc.className);
+      if (m && CAT_SCENE[m[1]] !== undefined) return CAT_SCENE[m[1]];
+    }
+    return 4;
+  }
+
+  var w = 0, h = 0, dpr = 1, cur = 0, prev = 0, fade = 1, start = null, frameN = 0, raf = null;
+
+  function resize() {
+    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    w = window.innerWidth;
+    h = window.innerHeight;
+    cv.width = Math.round(w * dpr);
+    cv.height = Math.round(h * dpr);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    if (reduce) render(performance.now());
+  }
+
+  function rgba(c, a) { return "rgba(" + c + "," + a.toFixed(3) + ")"; }
+  function seg(x1, y1, x2, y2, col) {
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
+    ctx.strokeStyle = col; ctx.stroke();
+  }
+
+  /* --- C 常驻骨架：细网格 / 四角准星 / 扫频线 / 左侧刻度 --- */
+  function drawHUD(t, a) {
+    ctx.lineWidth = 1;
+    var step = 72;
+    ctx.strokeStyle = rgba(W, a * 0.30);
+    ctx.beginPath();
+    for (var x = 0; x <= w; x += step) { ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); }
+    for (var y = 0; y <= h; y += step) { ctx.moveTo(0, y + .5); ctx.lineTo(w, y + .5); }
+    ctx.stroke();
+
+    var m = 20, L = 13;
+    ctx.strokeStyle = rgba(G, a * 0.95);
+    ctx.lineWidth = 1.2;
+    ctx.beginPath();
+    ctx.moveTo(m, m + L); ctx.lineTo(m, m); ctx.lineTo(m + L, m);
+    ctx.moveTo(w - m - L, m); ctx.lineTo(w - m, m); ctx.lineTo(w - m, m + L);
+    ctx.moveTo(m, h - m - L); ctx.lineTo(m, h - m); ctx.lineTo(m + L, h - m);
+    ctx.moveTo(w - m - L, h - m); ctx.lineTo(w - m, h - m); ctx.lineTo(w - m, h - m - L);
+    ctx.stroke();
+
+    if (w > 640) {
+      var sx = ((t * 34) % (w + 160)) - 80;
+      seg(sx + .5, m, sx + .5, h - m, rgba(G, a * 0.55));
+      ctx.strokeStyle = rgba(W, a * 0.45);
+      ctx.lineWidth = 1;
+      ctx.beginPath();
+      for (var dy = 110; dy < h - 110; dy += 44) {
+        var big = ((dy - 110) / 44) % 2 === 0;
+        ctx.moveTo(m + 10, dy + .5); ctx.lineTo(m + 10 + (big ? 12 : 6), dy + .5);
+      }
+      ctx.stroke();
+    }
+  }
+
+  /* --- B 场景物理场 --- */
+  function drawScene(idx, t, a) {
+    var left = w * 0.05, right = w * 0.95, span = right - left, mid = h * 0.5;
+    var amp = Math.min(h * 0.19, 150);
+    ctx.lineWidth = 1.4;
+
+    if (idx === 0) {
+      ctx.setLineDash([4, 6]);
+      seg(left, mid, right, mid, rgba(W, a * 0.45));
+      ctx.setLineDash([]);
+      ctx.beginPath();
+      for (var x = left; x <= right; x += 3) {
+        var nx = (x - left) / span, env = 0.25 + 0.75 * Math.pow(Math.sin(nx * Math.PI), 2);
+        var vy = mid - (Math.sin(nx * 15 + t * 2.1) * 0.72 + Math.sin(nx * 34 - t * 1.3) * 0.2 + Math.sin(nx * 62 + t * 3.4) * 0.08) * amp * env;
+        if (x === left) ctx.moveTo(x, vy); else ctx.lineTo(x, vy);
+      }
+      ctx.strokeStyle = rgba(G, a * 1.75); ctx.stroke();
+      ctx.beginPath();
+      var base = h * 0.80, py = base;
+      for (var dx = left; dx <= right; dx += 8) {
+        var dn = (dx - left) / span, bit = Math.floor(dn * 20 + t * 1.4) % 2, ny = base - bit * 20;
+        if (dx === left) ctx.moveTo(dx, ny); else { ctx.lineTo(dx, py); ctx.lineTo(dx, ny); }
+        py = ny;
+      }
+      ctx.strokeStyle = rgba(B, a * 0.95); ctx.lineWidth = 1; ctx.stroke();
+      var sx = left + ((t * 70) % span);
+      var snx = (sx - left) / span, senv = 0.25 + 0.75 * Math.pow(Math.sin(snx * Math.PI), 2);
+      var sy = mid - Math.sin(snx * 15 + t * 2.1) * amp * senv;
+      ctx.beginPath(); ctx.arc(sx, sy, 2.6, 0, Math.PI * 2); ctx.fillStyle = rgba(G, a * 2.4); ctx.fill();
+    }
+
+    else if (idx === 1) {
+      var n = 46, bw = span / n, low = mid + amp * 0.9;
+      seg(left, low, right, low, rgba(W, a * 0.4));
+      for (var i = 0; i < n; i++) {
+        var f = i / n;
+        var env = Math.exp(-Math.pow((f - 0.26) * 7, 2)) + 0.72 * Math.exp(-Math.pow((f - 0.58) * 10, 2)) + 0.38 * Math.exp(-Math.pow((f - 0.82) * 14, 2));
+        var bh = env * amp * 1.55 * (0.8 + 0.2 * Math.sin(t * 2 + i * 0.45));
+        seg(left + i * bw + bw * 0.28, low, left + i * bw + bw * 0.28, low - bh, rgba(i % 6 === 0 ? B : G, a * 1.5));
+      }
+      ctx.beginPath();
+      for (var ex = left; ex <= right; ex += 4) {
+        var ef = (ex - left) / span;
+        var eenv = Math.exp(-Math.pow((ef - 0.26) * 7, 2)) + 0.72 * Math.exp(-Math.pow((ef - 0.58) * 10, 2)) + 0.38 * Math.exp(-Math.pow((ef - 0.82) * 14, 2));
+        var ey = low - eenv * amp * 1.55 * 0.9;
+        if (ex === left) ctx.moveTo(ex, ey); else ctx.lineTo(ex, ey);
+      }
+      ctx.strokeStyle = rgba(A, a * 1.2); ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    else if (idx === 2) {
+      var ys = [mid - amp * 0.85, mid, mid + amp * 0.85];
+      for (var r = 0; r < 3; r++) {
+        var yy = ys[r];
+        ctx.beginPath();
+        ctx.moveTo(left, yy);
+        var bend = left + span * (0.32 + r * 0.14);
+        ctx.lineTo(bend, yy); ctx.lineTo(bend, yy + (r - 1) * 26); ctx.lineTo(right, yy + (r - 1) * 26);
+        ctx.strokeStyle = rgba(G, a * 1.1); ctx.lineWidth = 1.2; ctx.stroke();
+        ctx.beginPath(); ctx.arc(bend, yy, 3, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(W, a * 1.2); ctx.fill();
+      }
+      for (var p = 0; p < 6; p++) {
+        var row = p % 3, speed = 68 + row * 18;
+        var px = left + ((t * speed + p * span * 0.19) % span);
+        var py = ys[row] + (px > left + span * (0.32 + row * 0.14) ? (row - 1) * 26 : 0);
+        ctx.beginPath(); ctx.arc(px, py, 2.6, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(p % 2 ? A : G, a * 2.2); ctx.fill();
+      }
+    }
+
+    else if (idx === 3) {
+      var half = w * (w > 760 ? 0.5 : 0.94), low3 = mid + amp * 0.95, setY = mid - amp * 0.1;
+      ctx.setLineDash([5, 5]);
+      seg(left, setY, left + (half - left) * 0.92, setY, rgba(A, a * 1.0));
+      ctx.setLineDash([]);
+      seg(left, low3, left + (half - left) * 0.92, low3, rgba(W, a * 0.35));
+      ctx.beginPath();
+      for (var cx = left; cx <= left + (half - left) * 0.92; cx += 3) {
+        var u = (cx - left) / (half - left) * 7;
+        var cy = low3 - (1 - Math.exp(-0.55 * u) * Math.cos(u * 2.4)) * (low3 - setY);
+        if (cx === left) ctx.moveTo(cx, cy); else ctx.lineTo(cx, cy);
+      }
+      ctx.strokeStyle = rgba(G, a * 1.7); ctx.lineWidth = 1.5; ctx.stroke();
+      if (w > 760) {
+        var pcx = (half + right) / 2, pcy = mid;
+        ctx.beginPath();
+        for (var th = 0; th < Math.PI * 6; th += 0.08) {
+          var rad = amp * 0.95 * Math.exp(-th * 0.11);
+          var px2 = pcx - Math.cos(th) * rad, py2 = pcy + Math.sin(th) * rad * 0.62;
+          if (th === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2);
+        }
+        ctx.strokeStyle = rgba(B, a * 1.4); ctx.lineWidth = 1.3; ctx.stroke();
+        seg(pcx - amp, pcy, pcx + amp, pcy, rgba(W, a * 0.3));
+        seg(pcx, pcy - amp * 0.7, pcx, pcy + amp * 0.7, rgba(W, a * 0.3));
+      }
+    }
+
+    else if (idx === 4) {
+      var base4 = mid + amp * 0.1, taps = 33, tw = span / (taps + 2);
+      for (var m4 = -16; m4 <= 16; m4++) {
+        var s4 = m4 === 0 ? 1 : Math.sin(m4 * 0.72) / (m4 * 0.72);
+        var win = 0.54 - 0.46 * Math.cos(2 * Math.PI * (m4 + 16) / 32);
+        var bh4 = Math.abs(s4 * win) * amp * 1.5;
+        var x4 = w / 2 + m4 * tw;
+        seg(x4, base4, x4, base4 - bh4, rgba(m4 === 0 ? A : G, a * 1.5));
+      }
+      ctx.setLineDash([3, 4]);
+      ctx.beginPath();
+      for (var wx = left; wx <= right; wx += 4) {
+        var wf = (wx - left) / span;
+        var wy = base4 - (0.54 - 0.46 * Math.cos(2 * Math.PI * wf)) * amp * 1.5;
+        if (wx === left) ctx.moveTo(wx, wy); else ctx.lineTo(wx, wy);
+      }
+      ctx.strokeStyle = rgba(B, a * 1.0); ctx.lineWidth = 1; ctx.stroke();
+      ctx.setLineDash([]);
+      var sw = left + ((t * 42) % span);
+      ctx.fillStyle = rgba(A, a * 0.35);
+      ctx.fillRect(sw, mid - amp, 26, amp * 2.1);
+    }
+
+    else if (idx === 5) {
+      var cx5 = w / 2, cy5 = mid, rr = Math.min(amp * 1.15, 130);
+      seg(cx5 - rr * 1.45, cy5, cx5 + rr * 1.45, cy5, rgba(W, a * 0.45));
+      seg(cx5, cy5 - rr * 1.3, cx5, cy5 + rr * 1.3, rgba(W, a * 0.45));
+      for (var c5 = 1; c5 <= 3; c5++) {
+        ctx.beginPath(); ctx.arc(cx5, cy5, rr * c5 / 3, 0, Math.PI * 2);
+        ctx.strokeStyle = rgba(W, a * 0.28); ctx.lineWidth = 1; ctx.stroke();
+      }
+      var q = [[-1, -1], [1, -1], [-1, 1], [1, 1]];
+      ctx.fillStyle = rgba(G, a * 2.3);
+      for (var qi = 0; qi < 4; qi++) {
+        ctx.beginPath(); ctx.arc(cx5 + q[qi][0] * rr * 0.55, cy5 + q[qi][1] * rr * 0.55, 4, 0, Math.PI * 2); ctx.fill();
+      }
+      for (var k5 = 0; k5 < 10; k5++) {
+        var ang = t * 0.8 + k5 * 1.9, d5 = rr * (0.52 + 0.13 * Math.sin(t * 2.5 + k5));
+        ctx.beginPath(); ctx.arc(cx5 + Math.cos(ang) * d5, cy5 + Math.sin(ang) * d5, 1.7, 0, Math.PI * 2);
+        ctx.fillStyle = rgba(A, a * 1.6); ctx.fill();
+      }
+    }
+
+    else if (idx === 6) {
+      var lines6 = 4, gap = (amp * 1.6) / (lines6 - 1), top6 = mid - amp * 0.8;
+      for (var l6 = 0; l6 < lines6; l6++) {
+        var y6 = top6 + l6 * gap, step6 = 26 + l6 * 13, py6 = y6;
+        ctx.beginPath();
+        for (var x6 = left; x6 <= right; x6 += step6) {
+          var bit6 = Math.floor((x6 - left) / (step6 * 2) + t * (0.5 + l6 * 0.18) + l6 * 0.3) % 2;
+          var ny6 = y6 - bit6 * gap * 0.55;
+          if (x6 === left) ctx.moveTo(x6, ny6); else { ctx.lineTo(x6, py6); ctx.lineTo(x6, ny6); }
+          py6 = ny6;
+        }
+        ctx.strokeStyle = rgba(l6 % 2 ? B : G, a * 1.25); ctx.lineWidth = 1.1; ctx.stroke();
+      }
+      var clk = left + ((t * 58) % span);
+      seg(clk, top6 - 16, clk, top6 + gap * 3 + 16, rgba(A, a * 1.0));
+    }
+  }
+
+  /* --- D 粒子流点缀：目标随场景变形，插值过渡 --- */
+  var NP = w < 768 ? 34 : 84;
+  var parts = [];
+  for (var pi = 0; pi < NP; pi++) {
+    parts.push({ x: Math.random() * window.innerWidth, y: Math.random() * window.innerHeight, seed: Math.random() * 6.28 });
+  }
+  function targetFor(idx, i, t) {
+    var u = i / NP, left = w * 0.06, span = w * 0.88, mid = h * 0.5, amp = Math.min(h * 0.18, 140);
+    var x = left + u * span;
+    if (idx === 0) return [x, mid - Math.sin(u * Math.PI * 6 - t * 2) * amp * (0.3 + 0.7 * Math.sin(u * Math.PI))];
+    if (idx === 1 || idx === 4) {
+      var env = Math.exp(-Math.pow((u - 0.26) * 7, 2)) + 0.7 * Math.exp(-Math.pow((u - 0.58) * 10, 2)) + 0.35 * Math.exp(-Math.pow((u - 0.82) * 14, 2));
+      return [x, mid + amp - Math.abs(Math.sin(t * 1.5 + i * 2.3)) * env * amp * 1.7];
+    }
+    if (idx === 2) {
+      var row = i % 3, ys = [mid - amp, mid, mid + amp];
+      return [left + ((u * span + t * 55 * (row + 1)) % span), ys[row]];
+    }
+    if (idx === 3) {
+      var s = u * 7;
+      return [x, mid + amp - (1 - Math.exp(-0.55 * s) * Math.cos(s * 2.4)) * amp];
+    }
+    if (idx === 5) {
+      var q = i % 4, vx = [-1, 1, -1, 1][q] * amp * 0.62, vy = [-1, -1, 1, 1][q] * amp * 0.62;
+      return [w / 2 + vx + Math.sin(t + i) * 7, h / 2 + vy + Math.cos(t + i) * 7];
+    }
+    var l6 = i % 4, gy = mid - amp * 0.8 + l6 * (amp * 1.6 / 3);
+    return [x, gy - (Math.floor(u * 14 + t * 0.7 + l6) % 2) * amp * 0.28];
+  }
+  function drawParticles(idx, t, a) {
+    for (var i = 0; i < NP; i++) {
+      var p = parts[i], tg = targetFor(idx, i, t);
+      p.x += (tg[0] - p.x) * 0.07 + Math.sin(t + p.seed) * 0.18;
+      p.y += (tg[1] - p.y) * 0.07 + Math.cos(t * 1.1 + p.seed) * 0.18;
+      ctx.beginPath(); ctx.arc(p.x, p.y, i % 7 === 0 ? 1.9 : 1.3, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(i % 7 === 0 ? A : (i % 3 === 0 ? B : G), a * (i % 7 === 0 ? 1.8 : 1.25));
+      ctx.fill();
+    }
+  }
+
+  /* --- FILM VIEW: 失重创意宇宙（PR/PS/相机/书本笔纸/灯泡/行星/十字/星尘） --- */
+  function seeded(i) { var x = Math.sin(i * 127.1 + 311.7) * 43758.5453; return x - Math.floor(x); }
+  var FILM_COLORS = [G, B, A, "179,158,255", "130,190,255"];
+  var FILM_TYPES = [
+    "pr", "ps", "camera", "book", "pen", "paper", "bulb", "planet",
+    "cross", "dot", "play", "sparkle", "dot", "cross", "dot", "bulb",
+    "camera", "ps", "planet", "dot", "paper", "sparkle", "pr", "cross",
+    "dot", "pen", "book", "play", "dot", "sparkle", "dot", "cross", "dot", "bulb"
+  ];
+  var FCOUNT = FILM_TYPES.length;
+  var filmItems = [];
+  for (var fi = 0; fi < FCOUNT; fi++) {
+    filmItems.push({
+      x: seeded(fi * 7 + 1), y: seeded(fi * 7 + 2),
+      size: 11 + seeded(fi * 7 + 3) * 19,
+      depth: 0.42 + seeded(fi * 7 + 4) * 0.58,
+      ph: seeded(fi * 7 + 5) * Math.PI * 2,
+      sp: 0.22 + seeded(fi * 7 + 6) * 0.5,
+      rot: (seeded(fi * 7 + 7) - 0.5) * 1.4,
+      vrot: (seeded(fi * 7 + 8) - 0.5) * 0.22,
+      ax: 10 + seeded(fi * 7 + 9) * 22,
+      ay: 10 + seeded(fi * 7 + 10) * 22,
+      type: FILM_TYPES[fi],
+      col: FILM_COLORS[fi % FILM_COLORS.length]
+    });
+  }
+  function rrect(x, y, rw, rh, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.arcTo(x + rw, y, x + rw, y + rh, r);
+    ctx.arcTo(x + rw, y + rh, x, y + rh, r);
+    ctx.arcTo(x, y + rh, x, y, r);
+    ctx.arcTo(x, y, x + rw, y, r);
+    ctx.closePath();
+  }
+  function drawIcon(type, s, col, a) {
+    var r = s;
+    ctx.strokeStyle = rgba(col, a);
+    ctx.fillStyle = rgba(col, a);
+    ctx.lineWidth = Math.max(1, Math.min(1.5, r * 0.055));
+    ctx.lineCap = "round"; ctx.lineJoin = "round";
+    if (type === "pr" || type === "ps") {
+      rrect(-r * 0.8, -r * 0.82, r * 1.6, r * 1.64, r * 0.26); ctx.stroke();
+      ctx.font = "600 " + Math.round(r * 0.94) + "px " + getComputedStyle(document.body).getPropertyValue("--mono");
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      ctx.fillText(type === "pr" ? "Pr" : "Ps", 0, 1);
+    } else if (type === "camera") {
+      ctx.strokeRect(-r, -r * 0.5, r * 2, r * 1.2);
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.45, -r * 0.5); ctx.lineTo(-r * 0.3, -r * 0.82);
+      ctx.lineTo(r * 0.3, -r * 0.82); ctx.lineTo(r * 0.45, -r * 0.5);
+      ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, r * 0.1, r * 0.42, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, r * 0.1, r * 0.19, 0, Math.PI * 2); ctx.stroke();
+      ctx.beginPath(); ctx.arc(r * 0.68, -r * 0.25, r * 0.07, 0, Math.PI * 2); ctx.fill();
+    } else if (type === "book") {
+      ctx.beginPath();
+      ctx.moveTo(0, -r * 0.6);
+      ctx.quadraticCurveTo(-r * 0.5, -r * 0.85, -r, -r * 0.55);
+      ctx.lineTo(-r, r * 0.55);
+      ctx.quadraticCurveTo(-r * 0.5, r * 0.3, 0, r * 0.6);
+      ctx.quadraticCurveTo(r * 0.5, r * 0.3, r, r * 0.55);
+      ctx.lineTo(r, -r * 0.55);
+      ctx.quadraticCurveTo(r * 0.5, -r * 0.85, 0, -r * 0.6);
+      ctx.moveTo(0, -r * 0.6); ctx.lineTo(0, r * 0.6);
+      ctx.stroke();
+    } else if (type === "pen") {
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.8, r * 0.8); ctx.lineTo(r * 0.42, -r * 0.42);
+      ctx.lineTo(r * 0.8, -r * 0.8); ctx.lineTo(r * 0.42, -r * 0.12);
+      ctx.lineTo(-r * 0.42, r * 0.88); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(r * 0.42, -r * 0.42); ctx.lineTo(-r * 0.42, r * 0.42); ctx.stroke();
+    } else if (type === "paper") {
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.7, -r); ctx.lineTo(r * 0.25, -r); ctx.lineTo(r * 0.7, -r * 0.5);
+      ctx.lineTo(r * 0.7, r); ctx.lineTo(-r * 0.7, r); ctx.closePath(); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(r * 0.25, -r); ctx.lineTo(r * 0.25, -r * 0.5); ctx.lineTo(r * 0.7, -r * 0.5); ctx.stroke();
+      for (var ln = -1; ln <= 1; ln++) {
+        ctx.beginPath(); ctx.moveTo(-r * 0.45, ln * r * 0.42); ctx.lineTo(r * 0.45, ln * r * 0.42); ctx.stroke();
+      }
+    } else if (type === "bulb") {
+      ctx.beginPath(); ctx.arc(0, -r * 0.25, r * 0.55, Math.PI * 0.78, Math.PI * 2.22); ctx.stroke();
+      ctx.beginPath();
+      ctx.moveTo(-r * 0.3, r * 0.12); ctx.lineTo(-r * 0.22, r * 0.55);
+      ctx.lineTo(r * 0.22, r * 0.55); ctx.lineTo(r * 0.3, r * 0.12); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-r * 0.2, r * 0.72); ctx.lineTo(r * 0.2, r * 0.72);
+      ctx.moveTo(-r * 0.14, r * 0.88); ctx.lineTo(r * 0.14, r * 0.88); ctx.stroke();
+      for (var b = 0; b < 5; b++) {
+        var ang = -Math.PI * 0.9 + b * Math.PI * 0.45;
+        ctx.beginPath();
+        ctx.moveTo(Math.cos(ang) * r * 0.82, -r * 0.25 + Math.sin(ang) * r * 0.82);
+        ctx.lineTo(Math.cos(ang) * r * 1.08, -r * 0.25 + Math.sin(ang) * r * 1.08);
+        ctx.stroke();
+      }
+    } else if (type === "planet") {
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.55, 0, Math.PI * 2); ctx.stroke();
+      ctx.save(); ctx.rotate(-0.38);
+      ctx.beginPath(); ctx.ellipse(0, 0, r * 1.18, r * 0.3, 0, 0, Math.PI * 2); ctx.stroke();
+      ctx.restore();
+      ctx.beginPath(); ctx.arc(r * 0.95, -r * 0.62, r * 0.09, 0, Math.PI * 2); ctx.fill();
+    } else if (type === "cross") {
+      ctx.beginPath(); ctx.moveTo(-r, 0); ctx.lineTo(r, 0); ctx.moveTo(0, -r); ctx.lineTo(0, r); ctx.stroke();
+      ctx.beginPath(); ctx.arc(0, 0, r * 0.13, 0, Math.PI * 2); ctx.fill();
+    } else if (type === "sparkle") {
+      ctx.beginPath();
+      ctx.moveTo(0, -r); ctx.quadraticCurveTo(r * 0.13, -r * 0.13, r, 0);
+      ctx.quadraticCurveTo(r * 0.13, r * 0.13, 0, r);
+      ctx.quadraticCurveTo(-r * 0.13, r * 0.13, -r, 0);
+      ctx.quadraticCurveTo(-r * 0.13, -r * 0.13, 0, -r);
+      ctx.fill();
+    } else if (type === "play") {
+      ctx.beginPath(); ctx.moveTo(-r * 0.55, -r * 0.72); ctx.lineTo(r * 0.82, 0); ctx.lineTo(-r * 0.55, r * 0.72); ctx.closePath(); ctx.stroke();
+    } else {
+      ctx.beginPath(); ctx.arc(0, 0, Math.max(1.2, r * 0.24), 0, Math.PI * 2); ctx.fill();
+    }
+  }
+  function drawFilmScene(t, a, scY) {
+    for (var d = 0; d < 46; d++) {
+      var dx = seeded(d * 3 + 100) * w;
+      var dy = (seeded(d * 3 + 101) * h - scY * 0.04 * (0.3 + seeded(d * 3 + 102))) % h;
+      if (dy < 0) dy += h;
+      var tw = 0.5 + 0.5 * Math.sin(t * (0.6 + seeded(d * 3 + 103)) + d);
+      ctx.beginPath(); ctx.arc(dx, dy, 0.7 + seeded(d * 3 + 104) * 1.1, 0, Math.PI * 2);
+      ctx.fillStyle = rgba(d % 5 === 0 ? A : W, a * 1.5 * tw); ctx.fill();
+    }
+    var n = w < 768 ? Math.ceil(FCOUNT * 0.62) : FCOUNT;
+    for (var i = 0; i < n; i++) {
+      var it = filmItems[i];
+      var px = it.x * w + Math.sin(t * it.sp * 0.7 + it.ph) * it.ax + Math.cos(t * it.sp * 0.33 + it.ph * 1.3) * 9;
+      var py = ((it.y * h + Math.cos(t * it.sp * 0.6 + it.ph) * it.ay - scY * 0.05 * it.depth) % h + h) % h;
+      var sz = it.size * (0.55 + it.depth * 0.65);
+      var rot = it.rot + Math.sin(t * it.sp * 1.4 + it.ph) * 0.28 + (reduce ? 0 : t * it.vrot * 0.35);
+      ctx.save(); ctx.translate(px, py); ctx.rotate(rot);
+      drawIcon(it.type, sz, it.col, a * (0.62 + it.depth * 0.95));
+      ctx.restore();
+    }
+  }
+
+  function paused() {
+    if (document.hidden) return true;
+    if (readerEl && readerEl.classList.contains("open")) return true;
+    if (lbEl && lbEl.classList.contains("open")) return true;
+    return false;
+  }
+
+  function render(ts) {
+    if (start === null) start = ts;
+    var t = reduce ? 0 : (ts - start) / 1000;
+    ctx.clearRect(0, 0, w, h);
+    if (k <= 0.002) return;
+    var scY = window.scrollY || window.pageYOffset || 0;
+    if (visible(film)) {
+      drawFilmScene(t, k * 1.15, scY);
+      return;
+    }
+    var heroFade = Math.max(0, 1 - scY / Math.max(1, window.innerHeight * 0.75));
+    var a = k * (1 - heroFade * 0.18);
+    drawHUD(t, k);
+    if (fade < 1) drawScene(prev, t, a * (1 - fade));
+    drawScene(cur, t, a * fade);
+    drawParticles(cur, t, a);
+  }
+
+  function loop(ts) {
+    frameN++;
+    if (!paused()) {
+      if (frameN % 8 === 0) {
+        var ns = pickScene();
+        if (ns !== cur) { prev = cur; cur = ns; fade = 0; }
+      }
+      if (fade < 1) fade = Math.min(1, fade + 0.028);
+      if (w >= 768 || frameN % 2 === 0) render(ts);
+    }
+    raf = window.requestAnimationFrame(loop);
+  }
+
+  function refreshNow() {
+    var ns = pickScene();
+    if (reduce) { prev = cur = ns; fade = 1; }
+    else if (ns !== cur) { prev = cur; cur = ns; fade = 0; }
+    if (reduce) render(performance.now());
+  }
+  cur = pickScene();
+  resize();
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(resize).observe(document.documentElement);
+  } else {
+    window.addEventListener("resize", resize);
+  }
+  if (reduce) {
+    window.addEventListener("scroll", refreshNow, { passive: true });
+  } else {
+    raf = window.requestAnimationFrame(loop);
+  }
+  ["nfilters", "mnfilters"].forEach(function (fid) {
+    var f = document.getElementById(fid);
+    if (f) f.addEventListener("click", function () { setTimeout(refreshNow, 40); });
+  });
+  Array.prototype.forEach.call(document.querySelectorAll("[data-view]"), function (b) {
+    b.addEventListener("click", function () { setTimeout(refreshNow, 40); });
+  });
 })();
 </script>
 </body>
