@@ -1,574 +1,1011 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-  <title>蓝蓝pein｜个人简历 / 作品集</title>
-  <style>
-    :root{
-      --bg:#0b1020;
-      --card:rgba(255,255,255,.06);
-      --card2:rgba(255,255,255,.08);
-      --line:rgba(255,255,255,.12);
-      --text:#e5e7eb;
-      --sub:#a1a1aa;
-      --main:#7c3aed;
-      --green:#22c55e;
-      --shadow:0 20px 50px rgba(0,0,0,.35);
-      --radius:22px;
-    }
-    *{box-sizing:border-box;}
-    body{
-      margin:0;
-      font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Arial,"PingFang SC","Microsoft YaHei",sans-serif;
-      background:
-        radial-gradient(900px 380px at 15% 10%, rgba(124,58,237,.25), transparent 60%),
-        radial-gradient(800px 360px at 85% 20%, rgba(34,197,94,.18), transparent 60%),
-        radial-gradient(600px 300px at 60% 90%, rgba(59,130,246,.12), transparent 65%),
-        var(--bg);
-      color:var(--text);
-    }
-    a{color:inherit;text-decoration:none;}
-    .wrap{max-width:1120px;margin:34px auto;padding:0 16px;}
-    .hero{
-      border:1px solid var(--line);
-      background:linear-gradient(180deg, rgba(255,255,255,.08), rgba(255,255,255,.03));
-      box-shadow:var(--shadow);
-      border-radius:28px;
-      padding:26px;
-      position:relative;
-      overflow:hidden;
-    }
-    .hero::after{
-      content:"";
-      position:absolute;inset:-2px;
-      background:
-        radial-gradient(500px 140px at 25% 0%, rgba(124,58,237,.28), transparent 60%),
-        radial-gradient(450px 130px at 80% 10%, rgba(34,197,94,.2), transparent 60%);
-      pointer-events:none;
-      filter:blur(1px);
-    }
-    .hero > *{position:relative;z-index:1;}
-    .top{
-      display:flex;justify-content:space-between;align-items:flex-start;gap:18px;flex-wrap:wrap;
-    }
-    h1{margin:0;font-size:34px;letter-spacing:.6px;}
-    .sub{
-      margin-top:8px;color:var(--sub);line-height:1.8;font-size:15px;
-    }
-    .chips{margin-top:12px;display:flex;flex-wrap:wrap;gap:8px;}
-    .chip{
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.05);
-      padding:6px 10px;border-radius:999px;
-      font-size:13px;color:#ddd;
-    }
-    .btns{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px;}
-    .btn{
-      padding:10px 14px;border-radius:999px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.06);
-      font-size:14px;
-      transition:.15s;
-      cursor:pointer;
-    }
-    .btn:hover{transform:translateY(-1px);border-color:rgba(124,58,237,.6);}
-    .btn.main{
-      background:linear-gradient(90deg, rgba(124,58,237,.95), rgba(99,102,241,.9));
-      border-color:transparent;
-    }
-    .btn.green{
-      background:linear-gradient(90deg, rgba(34,197,94,.85), rgba(16,185,129,.85));
-      border-color:transparent;
-    }
-    .btn.toggle.active{
-      background:rgba(255,255,255,.14);
-      border-color:rgba(124,58,237,.7);
-    }
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="description" content="蓝蓝pein — 电子信息工程本科生，嵌入式系统 / FPGA 与射频链路 / 信号处理与数据分析。" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2307090b'/%3E%3Crect x='11' y='11' width='10' height='10' rx='2' fill='%233ddc97'/%3E%3C/svg%3E" />
+<title>蓝蓝pein｜电子信息工程 · 个人作品集</title>
+<style>
+  :root{
+    --bg:#07090b;
+    --panel:#0c1015;
+    --panel-2:#10151c;
+    --line:rgba(255,255,255,.08);
+    --line-2:rgba(255,255,255,.16);
+    --text:#e7eaee;
+    --muted:#8b94a1;
+    --dim:#5d6673;
+    --accent:#3ddc97;
+    --accent-ink:#04120c;
+    --accent-soft:rgba(61,220,151,.1);
+    --amber:#f2b45c;
+    --radius:16px;
+    --maxw:1180px;
+    --sans:"Inter",-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Hiragino Sans GB","Microsoft YaHei","Noto Sans SC",sans-serif;
+    --mono:ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Consolas,"Liberation Mono",monospace;
+  }
+  *{box-sizing:border-box;}
+  html{scroll-behavior:smooth;scroll-padding-top:84px;}
+  body{
+    margin:0;
+    font-family:var(--sans);
+    color:var(--text);
+    background:
+      radial-gradient(1100px 480px at 82% -8%, rgba(61,220,151,.075), transparent 60%),
+      radial-gradient(900px 420px at 0% 0%, rgba(90,120,255,.05), transparent 60%),
+      var(--bg);
+    -webkit-font-smoothing:antialiased;
+    line-height:1.7;
+  }
+  body::before{
+    content:"";
+    position:fixed;inset:0;z-index:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(255,255,255,.024) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,.024) 1px, transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
+    mask-image:radial-gradient(ellipse 90% 60% at 50% 0%, #000 0%, transparent 78%);
+  }
+  a{color:inherit;text-decoration:none;}
+  h1,h2,h3{margin:0;font-weight:600;letter-spacing:-.02em;}
+  p{margin:0;}
+  ::selection{background:rgba(61,220,151,.28);color:#fff;}
+  .mono{font-family:var(--mono);}
 
-    .grid{
-      display:grid;
-      grid-template-columns:1.25fr .75fr;
-      gap:16px;
-      margin-top:16px;
-    }
-    @media(max-width:900px){
-      .grid{grid-template-columns:1fr;}
-    }
+  /* ---------- NAV ---------- */
+  .nav{
+    position:sticky;top:0;z-index:60;
+    background:rgba(7,9,11,.74);
+    -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav-in{max-width:var(--maxw);margin:0 auto;padding:0 24px;height:64px;display:flex;align-items:center;gap:24px;}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:600;font-size:15px;letter-spacing:-.01em;white-space:nowrap;}
+  .logo i{width:9px;height:9px;background:var(--accent);border-radius:2px;display:inline-block;box-shadow:0 0 0 4px rgba(61,220,151,.14);}
+  .logo span{font:500 10px var(--mono);color:var(--dim);letter-spacing:.16em;margin-left:2px;}
+  .nav-links{display:flex;align-items:center;gap:4px;margin-left:12px;}
+  .nav-links a{
+    font:500 12px var(--mono);letter-spacing:.12em;text-transform:uppercase;
+    color:var(--muted);padding:8px 12px;border-radius:8px;transition:.18s;
+  }
+  .nav-links a:hover{color:var(--text);background:rgba(255,255,255,.05);}
+  .nav-right{margin-left:auto;display:flex;align-items:center;gap:12px;}
+  .gh{
+    display:inline-flex;align-items:center;gap:8px;
+    font:500 12px var(--mono);letter-spacing:.06em;color:var(--muted);
+    padding:8px 12px;border:1px solid var(--line);border-radius:999px;transition:.18s;
+  }
+  .gh:hover{color:var(--text);border-color:var(--line-2);}
+  .gh svg{width:15px;height:15px;fill:currentColor;}
 
-    .card{
-      border:1px solid var(--line);
-      background:var(--card);
-      border-radius:var(--radius);
-      padding:18px;
-      box-shadow:0 12px 30px rgba(0,0,0,.25);
-    }
-    .card h2{
-      margin:0 0 12px 0;
-      font-size:16px;
-      display:flex;
-      align-items:center;
-      gap:10px;
-    }
-    .dot{
-      width:10px;height:10px;border-radius:50%;
-      background:var(--main);
-      box-shadow:0 0 0 4px rgba(124,58,237,.18);
-    }
-    p{margin:0;color:#e5e7eb;line-height:1.9;}
-    .muted{color:var(--sub);}
+  /* view switch */
+  .switch{
+    display:inline-flex;padding:3px;gap:2px;
+    border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.03);
+  }
+  .switch button{
+    font:500 12px var(--sans);color:var(--muted);background:transparent;border:0;
+    padding:7px 14px;border-radius:999px;cursor:pointer;transition:.18s;white-space:nowrap;
+  }
+  .switch button:hover{color:var(--text);}
+  .switch button.on{background:var(--accent);color:var(--accent-ink);font-weight:600;}
 
-    .tags{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;}
-    .tag{
-      font-size:13px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.05);
-      padding:6px 10px;border-radius:999px;
-      color:#e7e7e7;
-    }
+  /* ---------- LAYOUT ---------- */
+  main{position:relative;z-index:1;}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px;}
 
-    .projects{
-      display:grid;
-      grid-template-columns:1fr 1fr;
-      gap:12px;
-      margin-top:12px;
-    }
-    @media(max-width:720px){
-      .projects{grid-template-columns:1fr;}
-    }
-    .pitem{
-      border:1px solid var(--line);
-      background:var(--card2);
-      border-radius:18px;
-      padding:14px;
-      transition:.15s;
-    }
-    .pitem:hover{
-      transform:translateY(-1px);
-      border-color:rgba(124,58,237,.55);
-    }
-    .ptitle{font-weight:800;}
-    .pdesc{margin-top:8px;color:var(--sub);line-height:1.75;font-size:14px;}
-    .plink{
-      margin-top:12px;
-      display:flex;gap:10px;flex-wrap:wrap;
-    }
-    .smallbtn{
-      font-size:13px;
-      padding:8px 10px;
-      border-radius:999px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.05);
-      color:#fff;
-    }
-    .smallbtn:hover{border-color:rgba(34,197,94,.6);}
+  /* ---------- HERO ---------- */
+  .hero{
+    max-width:var(--maxw);margin:0 auto;padding:76px 24px 44px;
+    display:grid;grid-template-columns:1.12fr .88fr;gap:56px;align-items:center;
+  }
+  .eyebrow{
+    font:500 12px var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);
+    display:flex;align-items:center;gap:10px;
+  }
+  .eyebrow::before{content:"";width:22px;height:1px;background:var(--accent);opacity:.7;}
+  .hero h1{
+    font-size:clamp(56px,8.4vw,96px);line-height:.98;letter-spacing:-.045em;font-weight:650;
+    margin:20px 0 18px;
+  }
+  .hero h1 em{font-style:normal;color:var(--accent);}
+  .hero-role{font-size:16px;color:var(--muted);line-height:1.9;max-width:34em;}
+  .hero-role b{color:var(--text);font-weight:500;}
+  .hero-lead{margin-top:14px;font-size:14.5px;color:var(--dim);line-height:1.9;max-width:34em;}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:22px;}
+  .chip{
+    font:500 11px var(--mono);letter-spacing:.03em;color:#c9cfd8;
+    border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:rgba(255,255,255,.025);
+    white-space:nowrap;
+  }
+  .chip i{display:inline-block;width:5px;height:5px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px;}
+  .chip.warn i{background:var(--amber);}
+  .btns{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:26px;}
+  .btn{
+    display:inline-flex;align-items:center;gap:8px;
+    padding:11px 18px;border-radius:999px;border:1px solid var(--line-2);
+    background:transparent;color:var(--text);font:500 14px var(--sans);cursor:pointer;transition:.2s;
+  }
+  .btn:hover{border-color:var(--accent);color:var(--accent);}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600;}
+  .btn.primary:hover{background:#63f0b4;color:var(--accent-ink);}
+  .btn.ghost{border-color:var(--line);color:var(--muted);}
+  .btn svg{width:15px;height:15px;fill:currentColor;}
+  .hero-switch{margin-top:22px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;}
+  .hero-switch .hint{font:400 12px var(--mono);color:var(--dim);letter-spacing:.02em;}
 
-    .timeline{display:flex;flex-direction:column;gap:10px;margin-top:10px;}
-    .titem{
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.05);
-      border-radius:16px;
-      padding:12px 14px;
-    }
+  /* scope panel */
+  .scope{
+    border:1px solid var(--line);border-radius:18px;overflow:hidden;
+    background:linear-gradient(180deg, rgba(255,255,255,.035), rgba(255,255,255,.01));
+    box-shadow:0 30px 80px rgba(0,0,0,.45);
+  }
+  .scope-head{
+    display:flex;align-items:center;gap:10px;
+    padding:12px 16px;border-bottom:1px solid var(--line);
+    font:500 11px var(--mono);letter-spacing:.12em;color:var(--muted);text-transform:uppercase;
+  }
+  .rec{width:7px;height:7px;border-radius:50%;background:var(--accent);box-shadow:0 0 10px rgba(61,220,151,.8);animation:blink 2.2s ease-in-out infinite;}
+  @keyframes blink{0%,100%{opacity:1}50%{opacity:.25}}
+  .scope-head .r{margin-left:auto;color:var(--dim);letter-spacing:.08em;}
+  .scope canvas{display:block;width:100%;height:246px;background:
+    radial-gradient(300px 180px at 30% 20%, rgba(61,220,151,.06), transparent 70%);}
+  .scope-foot{
+    display:flex;gap:18px;padding:10px 16px;border-top:1px solid var(--line);
+    font:500 10.5px var(--mono);letter-spacing:.1em;color:var(--dim);text-transform:uppercase;
+  }
+  .scope-foot span:last-child{margin-left:auto;color:var(--accent);}
 
-    /* PCB Gallery (Marquee) */
-    .pcb-wrap{
-      margin-top:16px;
-    }
-    .marquee{
-      position:relative;
-      overflow:hidden;
-      border-radius:18px;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.04);
-      padding:14px;
-    }
-    .track{
-      display:flex;
-      gap:14px;
-      width:max-content;
-      animation: scroll 28s linear infinite;
-    }
-    .marquee:hover .track{
-      animation-play-state: paused;
-    }
-    @keyframes scroll{
-      0%{ transform: translateX(0); }
-      100%{ transform: translateX(-50%); }
-    }
-    .pcb-card{
-      width:260px;
-      flex:0 0 auto;
-      border:1px solid var(--line);
-      background:rgba(255,255,255,.06);
-      border-radius:18px;
-      padding:12px;
-    }
-    .pcb-img{
-      width:100%;
-      height:160px;
-      object-fit:cover;
-      border-radius:14px;
-      border:1px solid rgba(255,255,255,.10);
-      display:block;
-      background:rgba(255,255,255,.03);
-    }
-    .pcb-title{
-      margin-top:10px;
-      font-weight:800;
-      font-size:14px;
-      line-height:1.35;
-    }
-    .pcb-sub{
-      margin-top:6px;
-      color:var(--sub);
-      font-size:13px;
-      line-height:1.6;
-    }
+  /* stats */
+  .stats{
+    max-width:var(--maxw);margin:0 auto;padding:0 24px;
+    display:grid;grid-template-columns:repeat(4,1fr);gap:0;
+    border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  }
+  .stat{padding:22px 24px 22px 0;}
+  .stat + .stat{padding-left:24px;border-left:1px solid var(--line);}
+  .stat b{display:block;font:600 30px var(--mono);letter-spacing:-.04em;color:var(--text);line-height:1.1;}
+  .stat b i{font-style:normal;color:var(--accent);font-size:18px;margin-left:2px;}
+  .stat span{display:block;margin-top:6px;font:500 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--dim);}
 
-    .footer{
-      margin:18px 0 24px;
-      text-align:center;
-      color:var(--sub);
-      font-size:13px;
-    }
+  /* ---------- SECTION ---------- */
+  .sec{padding:92px 0 0;}
+  .sec-head{display:flex;align-items:flex-end;gap:20px;flex-wrap:wrap;padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:34px;}
+  .sec-idx{font:500 12px var(--mono);letter-spacing:.14em;color:var(--accent);line-height:1.4;}
+  .sec-title{font-size:clamp(26px,3.4vw,36px);letter-spacing:-.03em;line-height:1.15;}
+  .sec-sub{margin-left:auto;font:400 13px var(--sans);color:var(--muted);max-width:30em;}
 
-    /* section switching */
-    .section{display:none;}
-    .section.active{display:block;}
-  </style>
+  /* ---------- ABOUT ---------- */
+  .about{display:grid;grid-template-columns:1.05fr .95fr;gap:52px;align-items:start;}
+  .about p.lead{font-size:17.5px;line-height:1.95;color:#cfd5dd;}
+  .about p.lead strong{color:var(--text);font-weight:600;box-shadow:inset 0 -0.42em 0 rgba(61,220,151,.14);}
+  .about p.lead em{font-style:normal;color:var(--accent);font-weight:500;}
+  .about .note{margin-top:18px;font-size:14px;color:var(--muted);line-height:1.9;}
+  .skills{border-top:1px solid var(--line);}
+  .skill{display:grid;grid-template-columns:172px 1fr;gap:18px;padding:15px 0;border-bottom:1px solid var(--line);}
+  .skill-k{font:500 11px var(--mono);letter-spacing:.12em;color:var(--accent);text-transform:uppercase;padding-top:3px;}
+  .skill-v{font-size:14px;color:#c2c9d2;line-height:1.85;}
+  .skill-v b{font-weight:500;color:var(--text);}
+  .skill-v span{color:var(--dim);margin:0 5px;}
+
+  /* capability chain */
+  .chain{display:grid;grid-template-columns:repeat(3,1fr);margin-top:44px;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;}
+  .chain-item{padding:26px 24px;position:relative;background:rgba(255,255,255,.015);}
+  .chain-item + .chain-item{border-left:1px solid var(--line);}
+  .chain-item .n{font:500 12px var(--mono);color:var(--accent);letter-spacing:.14em;}
+  .chain-item h3{margin:12px 0 8px;font-size:17px;letter-spacing:-.01em;}
+  .chain-item p{font-size:13.5px;color:var(--muted);line-height:1.85;}
+
+  /* ---------- PROJECTS ---------- */
+  .filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:22px;}
+  .fbtn{
+    font:500 12px var(--mono);letter-spacing:.06em;color:var(--muted);
+    background:transparent;border:1px solid var(--line);border-radius:999px;
+    padding:7px 14px;cursor:pointer;transition:.18s;
+  }
+  .fbtn:hover{color:var(--text);border-color:var(--line-2);}
+  .fbtn.on{color:var(--accent);border-color:rgba(61,220,151,.55);background:var(--accent-soft);}
+  .pgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;}
+  .pcard{
+    position:relative;display:flex;flex-direction:column;gap:12px;
+    border:1px solid var(--line);border-radius:var(--radius);padding:24px;
+    background:linear-gradient(180deg, rgba(255,255,255,.028), rgba(255,255,255,0) 60%);
+    transition:transform .25s ease, border-color .25s ease, background .25s ease;
+    overflow:hidden;
+  }
+  .pcard::before{
+    content:"";position:absolute;left:0;top:0;height:1px;width:0;
+    background:linear-gradient(90deg, var(--accent), transparent);transition:width .4s ease;
+  }
+  .pcard:hover{transform:translateY(-3px);border-color:var(--line-2);background:var(--panel);}
+  .pcard:hover::before{width:100%;}
+  .pcard.featured{grid-column:1/-1;padding:34px;}
+  .p-top{display:flex;align-items:center;gap:12px;}
+  .p-num{font:500 12px var(--mono);color:var(--accent);letter-spacing:.1em;}
+  .p-kind{font:500 11px var(--mono);color:var(--dim);letter-spacing:.1em;text-transform:uppercase;}
+  .p-title{font-size:20px;line-height:1.4;letter-spacing:-.015em;text-wrap:balance;}
+  .pcard.featured .p-title{font-size:clamp(22px,2.6vw,29px);max-width:22em;}
+  .p-desc{font-size:14px;color:var(--muted);line-height:1.85;max-width:40em;}
+  .p-tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:2px;}
+  .p-tags span{
+    font:500 11px var(--mono);letter-spacing:.04em;color:#aeb6c2;
+    border:1px solid var(--line);border-radius:5px;padding:3px 8px;background:rgba(255,255,255,.02);
+  }
+  .p-foot{display:flex;align-items:center;gap:14px;margin-top:auto;padding-top:6px;}
+  .p-status{font:500 11px var(--mono);letter-spacing:.08em;color:var(--dim);}
+  .p-status.wip{color:var(--amber);}
+  .p-link{
+    margin-left:auto;display:inline-flex;align-items:center;gap:6px;
+    font:500 12.5px var(--mono);letter-spacing:.04em;color:var(--text);
+    border-bottom:1px solid transparent;padding-bottom:1px;transition:.18s;
+  }
+  .p-link:hover{color:var(--accent);border-color:var(--accent);}
+  .pcard.hide{display:none;}
+
+  /* ---------- HONORS ---------- */
+  .honors{border-top:1px solid var(--line);}
+  .honor{
+    display:grid;grid-template-columns:92px 1fr auto;gap:24px;align-items:baseline;
+    padding:19px 0;border-bottom:1px solid var(--line);transition:background .18s;
+  }
+  .honor:hover{background:rgba(255,255,255,.018);}
+  .honor-k{font:500 11px var(--mono);letter-spacing:.14em;color:var(--muted);text-transform:uppercase;}
+  .honor-t{font-size:16px;font-weight:500;color:var(--text);}
+  .honor-t small{display:block;margin-top:5px;font-size:13.5px;font-weight:400;color:var(--muted);line-height:1.75;}
+  .honor-r{font:500 11px var(--mono);letter-spacing:.06em;color:var(--dim);text-align:right;white-space:nowrap;}
+
+  /* ---------- MEDIA VIEW ---------- */
+  .view{display:none;}
+  .view.on{display:block;animation:viewIn .45s ease both;}
+  @keyframes viewIn{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+  .book{
+    position:relative;margin-top:30px;padding:30px 32px;
+    border:1px solid rgba(61,220,151,.28);border-radius:var(--radius);
+    background:
+      radial-gradient(500px 200px at 0% 0%, rgba(61,220,151,.1), transparent 70%),
+      linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,0));
+    overflow:hidden;
+  }
+  .book::after{
+    content:"BOOK";position:absolute;right:24px;bottom:-18px;
+    font:600 92px var(--mono);letter-spacing:-.06em;color:rgba(255,255,255,.035);pointer-events:none;
+  }
+  .book-meta{font:500 11px var(--mono);letter-spacing:.14em;color:var(--accent);text-transform:uppercase;}
+  .book h3{margin:14px 0 10px;font-size:clamp(24px,3vw,34px);letter-spacing:-.02em;}
+  .book p{font-size:14.5px;color:var(--muted);line-height:1.9;max-width:44em;}
+  .book .p-tags{margin-top:16px;}
+  .media-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;margin-top:40px;align-items:start;}
+  .media-grid h3{font-size:15px;margin-bottom:14px;display:flex;align-items:center;gap:10px;}
+  .media-grid h3::before{content:"";width:8px;height:8px;background:var(--accent);border-radius:2px;}
+  .media-list{display:flex;flex-direction:column;gap:10px;}
+  .media-item{border:1px solid var(--line);border-radius:12px;padding:13px 15px;font-size:14px;color:#c9d0d9;background:rgba(255,255,255,.015);}
+  .media-item b{color:var(--text);font-weight:500;}
+  .media-item small{display:block;color:var(--muted);font-size:13px;margin-top:3px;}
+
+  /* ---------- PCB ---------- */
+  .pcb{margin-top:92px;}
+  .marquee{
+    position:relative;overflow:hidden;border:1px solid var(--line);border-radius:var(--radius);
+    padding:16px;background:rgba(255,255,255,.015);
+    -webkit-mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+    mask-image:linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+  }
+  .track{display:flex;gap:14px;width:max-content;animation:scroll 46s linear infinite;}
+  .marquee:hover .track{animation-play-state:paused;}
+  @keyframes scroll{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+  .pcb-card{
+    width:272px;flex:0 0 auto;border:1px solid var(--line);border-radius:12px;
+    padding:12px;background:rgba(255,255,255,.025);transition:border-color .2s,transform .2s;
+  }
+  .pcb-card:hover{border-color:var(--line-2);transform:translateY(-2px);}
+  .pcb-img{
+    width:100%;height:164px;object-fit:cover;border-radius:8px;display:block;
+    border:1px solid rgba(255,255,255,.08);background:var(--panel-2);
+  }
+  .pcb-title{margin-top:11px;font-size:13.5px;font-weight:600;line-height:1.45;}
+  .pcb-sub{margin-top:4px;font-size:12px;color:var(--muted);line-height:1.6;}
+
+  /* ---------- FOOTER ---------- */
+  .foot{margin-top:96px;border-top:1px solid var(--line);}
+  .foot-in{max-width:var(--maxw);margin:0 auto;padding:56px 24px 34px;}
+  .foot-cta{display:flex;align-items:flex-end;justify-content:space-between;gap:32px;flex-wrap:wrap;}
+  .foot-cta h2{font-size:clamp(24px,3vw,34px);letter-spacing:-.025em;margin-top:16px;max-width:18em;}
+  .foot-meta{
+    margin-top:44px;padding-top:20px;border-top:1px solid var(--line);
+    display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    font:400 12px var(--mono);letter-spacing:.06em;color:var(--dim);
+  }
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(16px);transition:opacity .7s ease,transform .7s ease;}
+  .reveal.in{opacity:1;transform:none;}
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:980px){
+    .hero{grid-template-columns:1fr;gap:40px;padding-top:52px;}
+    .about{grid-template-columns:1fr;gap:38px;}
+    .media-grid{grid-template-columns:1fr;gap:34px;}
+    .chain{grid-template-columns:1fr;}
+    .chain-item + .chain-item{border-left:0;border-top:1px solid var(--line);}
+    .stats{grid-template-columns:repeat(2,1fr);}
+    .stat:nth-child(3){border-left:0;padding-left:0;}
+    .stat:nth-child(3),.stat:nth-child(4){border-top:1px solid var(--line);}
+  }
+  @media (max-width:760px){
+    .nav-links{display:none;}
+    .pgrid{grid-template-columns:1fr;}
+    .pcard.featured{grid-column:auto;padding:24px;}
+    .honor{grid-template-columns:1fr;gap:6px;padding:16px 0;}
+    .honor-r{text-align:left;}
+    .skill{grid-template-columns:1fr;gap:6px;}
+    .sec{padding-top:72px;}
+    .pcb{margin-top:72px;}
+    .foot{margin-top:72px;}
+  }
+  @media (max-width:560px){
+    .hero{padding-left:20px;padding-right:20px;}
+    .wrap{padding:0 20px;}
+    .stats{padding:0 20px;}
+    .stat{padding:18px 16px 18px 0;}
+    .stat + .stat{padding-left:16px;}
+    .nav-in{padding:0 16px;gap:12px;}
+    .nav-right .switch{display:none;}
+    .logo span{display:none;}
+    .gh span{display:none;}
+    .hero-switch .hint{display:none;}
+    .switch button{padding:7px 11px;}
+  }
+  @media (prefers-reduced-motion:reduce){
+    html{scroll-behavior:auto;}
+    .reveal{opacity:1;transform:none;transition:none;}
+    .track{animation:none;}
+    .rec{animation:none;}
+    .view.on{animation:none;}
+  }
+</style>
 </head>
 
 <body>
-  <div class="wrap">
 
-    <!-- HERO -->
-    <section class="hero">
-      <div class="top">
+<nav class="nav">
+  <div class="nav-in">
+    <a class="logo" href="#top"><i></i>蓝蓝pein<span>LANLANPEIN</span></a>
+    <div class="nav-links">
+      <a href="#about" data-go="tech">关于</a>
+      <a href="#projects" data-go="tech">项目</a>
+      <a href="#honors" data-go="tech">荣誉</a>
+      <a href="#pcb" data-go="tech">PCB</a>
+    </div>
+    <div class="nav-right">
+      <div class="switch" role="tablist" aria-label="切换简历视图">
+        <button class="on" data-view="tech" role="tab" aria-selected="true">电子信息</button>
+        <button data-view="film" role="tab" aria-selected="false">新媒体</button>
+      </div>
+      <a class="gh" href="https://github.com/Lanlanpein" target="_blank" rel="noopener" aria-label="GitHub">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+        <span>GitHub</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<main id="top">
+
+  <!-- ================= HERO ================= -->
+  <header class="hero">
+    <div class="hero-copy">
+      <div class="eyebrow">Portfolio 2026 · 电子信息工程</div>
+      <h1>蓝蓝pein<em>.</em></h1>
+      <p class="hero-role">
+        电子信息工程本科生 · <b>嵌入式系统</b> / <b>FPGA 与射频链路</b> / <b>信号处理与数据分析</b>
+      </p>
+      <p class="hero-lead">
+        把抽象的信号变成能跑起来的硬件——从 STM32 的控制环，到 Zynq 上的 OFDM 链路，
+        再到 FPGA 里的遥测接收机。
+      </p>
+
+      <div class="chips">
+        <span class="chip"><i></i>智能车省三 · 队长</span>
+        <span class="chip"><i></i>亚太杯 S 奖 · 队长</span>
+        <span class="chip"><i></i>电赛 G 题 · 2026</span>
+        <span class="chip warn"><i></i>Zynq + AD9361 · WIP</span>
+      </div>
+
+      <div class="btns">
+        <a class="btn primary" href="#projects">查看项目</a>
+        <a class="btn ghost" href="https://github.com/Lanlanpein" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .5C5.7.5.5 5.7.5 12c0 5.1 3.3 9.4 7.9 10.9.6.1.8-.3.8-.6v-2c-3.2.7-3.9-1.4-3.9-1.4-.5-1.3-1.3-1.7-1.3-1.7-1-.7.1-.7.1-.7 1.2.1 1.8 1.2 1.8 1.2 1 1.8 2.7 1.3 3.4 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.1-.1-.3-.5-1.5.1-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0c2.2-1.5 3.2-1.2 3.2-1.2.6 1.6.2 2.8.1 3.1.8.8 1.2 1.8 1.2 3.1 0 4.4-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.2c0 .3.2.7.8.6 4.6-1.5 7.9-5.8 7.9-10.9C23.5 5.7 18.3.5 12 .5z"/></svg>
+          GitHub
+        </a>
+        <a class="btn ghost" href="https://space.bilibili.com/305579332" target="_blank" rel="noopener">B站主页</a>
+      </div>
+
+      <div class="hero-switch">
+        <div class="switch" role="tablist" aria-label="切换简历视图">
+          <button class="on" data-view="tech" role="tab" aria-selected="true">电子信息简历</button>
+          <button data-view="film" role="tab" aria-selected="false">影视 / 新媒体简历</button>
+        </div>
+        <span class="hint">同一主页内切换展示</span>
+      </div>
+    </div>
+
+    <div class="scope" aria-hidden="true">
+      <div class="scope-head">
+        <span class="rec"></span>
+        CH1 · 遥测基带
+        <span class="r">FPGA / ZYNQ-7000</span>
+      </div>
+      <canvas id="scope"></canvas>
+      <div class="scope-foot">
+        <span>CH1</span>
+        <span>TRIG AUTO</span>
+        <span>RUN</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ================= STATS ================= -->
+  <div class="stats reveal">
+    <div class="stat"><b>09</b><span>项目与作品</span></div>
+    <div class="stat"><b>04</b><span>竞赛与科研</span></div>
+    <div class="stat"><b>03</b><span>硬核方向</span></div>
+    <div class="stat"><b>08<i>年</i></b><span>视觉设计经验</span></div>
+  </div>
+
+  <!-- ================= TECH VIEW ================= -->
+  <div class="view on" id="view-tech">
+
+    <!-- ABOUT -->
+    <section class="sec wrap" id="about">
+      <div class="sec-head reveal">
+        <span class="sec-idx">01 / PROFILE</span>
+        <h2 class="sec-title">关于我</h2>
+        <p class="sec-sub">电子信息工程方向，能打通「算法 → 嵌入式 → FPGA / 射频」的完整链路。</p>
+      </div>
+
+      <div class="about">
+        <div class="reveal">
+          <p class="lead">
+            我是蓝蓝pein，电子信息工程方向，具备从<strong>算法与软件架构 → 嵌入式系统实现 → FPGA 射频链路</strong>的综合能力。
+            熟悉 <em>STM32 / MicroPython</em> 嵌入式开发，可实现 PID 控制、运动控制等工程逻辑；
+            具备 Python 数据分析、爬虫与 AI 大模型应用开发能力，MATLAB 用于数学建模与仿真验证。
+          </p>
+          <p class="note">
+            毕业设计聚焦 FPGA 遥测信号接收系统，课程设计完成了基于 FPGA 的函数信号发生器；
+            同时以主编身份编写《新媒体通关全书》——技术深度与内容表达，我都认真在做。
+          </p>
+        </div>
+
+        <div class="skills reveal">
+          <div class="skill">
+            <div class="skill-k">A / 嵌入式系统</div>
+            <div class="skill-v"><b>STM32</b><span>·</span>MicroPython<span>·</span>C<span>·</span>PID 控制<span>·</span>运动控制<span>·</span>基础 PCB 设计</div>
+          </div>
+          <div class="skill">
+            <div class="skill-k">B / FPGA 与射频</div>
+            <div class="skill-v"><b>Zynq-7000</b><span>·</span>AD9361<span>·</span>OFDM<span>·</span>DDS 上变频<span>·</span>DDC 下变频<span>·</span>遥测信号接收</div>
+          </div>
+          <div class="skill">
+            <div class="skill-k">C / 软件与算法</div>
+            <div class="skill-v"><b>Python</b><span>·</span>数据分析<span>·</span>爬虫<span>·</span>机器学习<span>·</span>MATLAB 建模仿真<span>·</span>LLM 应用</div>
+          </div>
+          <div class="skill">
+            <div class="skill-k">D / 设计与内容</div>
+            <div class="skill-v"><b>Premiere</b><span>·</span>Photoshop<span>·</span>视觉设计<span>·</span>内容策划<span>·</span>账号运营</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="chain reveal">
+        <div class="chain-item">
+          <div class="n">01</div>
+          <h3>算法与软件架构</h3>
+          <p>用 Python / MATLAB 做数据分析与建模仿真，把问题拆成可实现的模型与模块。</p>
+        </div>
+        <div class="chain-item">
+          <div class="n">02</div>
+          <h3>嵌入式系统实现</h3>
+          <p>在 STM32 / MicroPython 上落地控制逻辑，走通从 PCB 到整机联调的流程。</p>
+        </div>
+        <div class="chain-item">
+          <div class="n">03</div>
+          <h3>FPGA 射频链路</h3>
+          <p>在 Zynq / AD9361 与 FPGA 平台上验证收发链路，持续向遥测接收系统深入。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="sec wrap" id="projects">
+      <div class="sec-head reveal">
+        <span class="sec-idx">02 / PROJECTS</span>
+        <h2 class="sec-title">项目作品</h2>
+        <p class="sec-sub">从毕设、电赛到课程设计，每一个都从原理走到了实测。</p>
+      </div>
+
+      <div class="filters reveal" role="group" aria-label="项目筛选">
+        <button class="fbtn on" data-filter="all">全部</button>
+        <button class="fbtn" data-filter="fpga">FPGA 与信号</button>
+        <button class="fbtn" data-filter="embedded">嵌入式</button>
+        <button class="fbtn" data-filter="algorithm">算法与数据</button>
+        <button class="fbtn" data-filter="contest">竞赛</button>
+      </div>
+
+      <div class="pgrid" id="pgrid">
+
+        <article class="pcard featured reveal" data-tags="fpga signal">
+          <div class="p-top"><span class="p-num">01</span><span class="p-kind">毕业设计 · 2026</span></div>
+          <h3 class="p-title">基于 FPGA 的遥测信号接收系统设计与实现</h3>
+          <p class="p-desc">毕业设计课题。围绕遥测信号的接收链路展开，在 FPGA 上完成系统方案、模块划分、关键逻辑实现与板级验证，把课堂里的信号处理知识落成一套能跑通的接收系统。</p>
+          <div class="p-tags"><span>FPGA</span><span>遥测链路</span><span>信号接收</span><span>系统设计</span></div>
+          <div class="p-foot"><span class="p-status">2026 · 毕设</span></div>
+        </article>
+
+        <article class="pcard reveal" data-tags="contest">
+          <div class="p-top"><span class="p-num">02</span><span class="p-kind">学科竞赛 · 2026</span></div>
+          <h3 class="p-title">2026 全国大学生电子设计竞赛 · G 题</h3>
+          <p class="p-desc">2026 年电赛 G 题参赛作品。完成赛题分析、方案选型、硬件搭建与系统联调，在有限时间内把设计推进到可演示、可测试的状态。</p>
+          <div class="p-tags"><span>电赛</span><span>系统设计</span><span>硬件联调</span></div>
+          <div class="p-foot"><span class="p-status">2026</span></div>
+        </article>
+
+        <article class="pcard reveal" data-tags="fpga signal">
+          <div class="p-top"><span class="p-num">03</span><span class="p-kind">课程设计</span></div>
+          <h3 class="p-title">基于 FPGA 的函数信号发生器</h3>
+          <p class="p-desc">课程设计作品。在 FPGA 上实现函数信号发生器，完成多波形输出的逻辑设计、仿真与板级测试，覆盖从原理到实测的完整流程。</p>
+          <div class="p-tags"><span>FPGA</span><span>信号源</span><span>波形合成</span></div>
+          <div class="p-foot"><span class="p-status">课程设计</span></div>
+        </article>
+
+        <article class="pcard reveal" data-tags="fpga signal">
+          <div class="p-top"><span class="p-num">04</span><span class="p-kind">在研项目</span></div>
+          <h3 class="p-title">Zynq + AD9361 学习验证平台</h3>
+          <p class="p-desc">OFDM / DDS 上变频 / DDC 下变频的学习验证路线，持续更新中。</p>
+          <div class="p-tags"><span>Zynq-7000</span><span>AD9361</span><span>OFDM</span><span>DDS</span><span>DDC</span></div>
+          <div class="p-foot">
+            <span class="p-status wip">WIP · 持续更新</span>
+            <a class="p-link" href="https://github.com/Lanlanpein/zynq-ad9361-ofdm-lab" target="_blank" rel="noopener">查看仓库 →</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-tags="embedded contest">
+          <div class="p-top"><span class="p-num">05</span><span class="p-kind">竞赛项目</span></div>
+          <h3 class="p-title">智能车（MicroPython PID）</h3>
+          <p class="p-desc">队长 / 软件负责人。负责整体代码搭建、串级 PID、循迹与环岛 / 十字逻辑，具备调参与联调经验。</p>
+          <div class="p-tags"><span>MicroPython</span><span>串级 PID</span><span>循迹</span><span>环岛 · 十字</span></div>
+          <div class="p-foot">
+            <span class="p-status">省级三等奖</span>
+            <a class="p-link" href="https://github.com/Lanlanpein/smartcar-micropython-pid" target="_blank" rel="noopener">查看仓库 →</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-tags="embedded">
+          <div class="p-top"><span class="p-num">06</span><span class="p-kind">个人项目</span></div>
+          <h3 class="p-title">STM32 从零搭建遥控玩具车</h3>
+          <p class="p-desc">PCB 设计 + STM32 开发 + 程序设计，完整走通嵌入式落地流程。</p>
+          <div class="p-tags"><span>STM32</span><span>PCB</span><span>程序设计</span></div>
+          <div class="p-foot">
+            <span class="p-status">嵌入式落地</span>
+            <a class="p-link" href="https://github.com/Lanlanpein/stm32-rc-car-from-scratch" target="_blank" rel="noopener">查看仓库 →</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-tags="algorithm contest">
+          <div class="p-top"><span class="p-num">07</span><span class="p-kind">数学建模</span></div>
+          <h3 class="p-title">亚太杯数学建模（S 奖）</h3>
+          <p class="p-desc">队长。数据分析编程 + MATLAB 仿真验证，形成完整建模闭环并输出结论。</p>
+          <div class="p-tags"><span>MATLAB</span><span>数据分析</span><span>仿真验证</span></div>
+          <div class="p-foot">
+            <span class="p-status">S 奖</span>
+            <a class="p-link" href="https://github.com/Lanlanpein/apmcm-math-modeling" target="_blank" rel="noopener">查看仓库 →</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-tags="algorithm">
+          <div class="p-top"><span class="p-num">08</span><span class="p-kind">课程 / 个人项目</span></div>
+          <h3 class="p-title">房价预测（线性回归）</h3>
+          <p class="p-desc">爬虫 / 数据清洗 / EDA / OLS 回归建模，完成预测闭环与解释分析。</p>
+          <div class="p-tags"><span>Python</span><span>爬虫</span><span>EDA</span><span>OLS</span></div>
+          <div class="p-foot">
+            <span class="p-status">数据分析</span>
+            <a class="p-link" href="https://github.com/Lanlanpein/house-price-prediction-linear-regression" target="_blank" rel="noopener">查看仓库 →</a>
+          </div>
+        </article>
+
+        <article class="pcard reveal" data-tags="algorithm">
+          <div class="p-top"><span class="p-num">09</span><span class="p-kind">AI 应用</span></div>
+          <h3 class="p-title">爆款小红书文案模型（LLM 应用）</h3>
+          <p class="p-desc">本地运行网页：输入 API Key + 主题，一键生成 5 个标题 + 完整推文。</p>
+          <div class="p-tags"><span>LLM</span><span>API</span><span>本地网页</span></div>
+          <div class="p-foot">
+            <span class="p-status">AI 应用</span>
+            <a class="p-link" href="https://github.com/Lanlanpein/xiaohongshu-copywriting-llm" target="_blank" rel="noopener">查看仓库 →</a>
+          </div>
+        </article>
+
+      </div>
+    </section>
+
+    <!-- HONORS -->
+    <section class="sec wrap" id="honors">
+      <div class="sec-head reveal">
+        <span class="sec-idx">03 / HONORS</span>
+        <h2 class="sec-title">竞赛 · 荣誉 · 经历</h2>
+        <p class="sec-sub">竞赛、科研项目、组织经历与奖学金。</p>
+      </div>
+
+      <div class="honors reveal">
+        <div class="honor">
+          <div class="honor-k">竞赛</div>
+          <div class="honor-t">2026 全国大学生电子设计竞赛 · G 题<small>完成赛题方案设计、硬件搭建与系统联调。</small></div>
+          <div class="honor-r">2026</div>
+        </div>
+        <div class="honor">
+          <div class="honor-k">竞赛</div>
+          <div class="honor-t">全国大学生智能汽车竞赛 · 省级三等奖<small>队长 / 软件负责人，负责整体代码与串级 PID 联调。</small></div>
+          <div class="honor-r">省级三等奖</div>
+        </div>
+        <div class="honor">
+          <div class="honor-k">竞赛</div>
+          <div class="honor-t">亚太杯数学建模竞赛 · S 奖<small>队长 / 数据分析与仿真，完整建模闭环。</small></div>
+          <div class="honor-r">S 奖</div>
+        </div>
+        <div class="honor">
+          <div class="honor-k">项目</div>
+          <div class="honor-t">大创《基于 FPGA 的分布式定位网络原型系统》<small>队员 / 收发链路。</small></div>
+          <div class="honor-r">队员</div>
+        </div>
+        <div class="honor">
+          <div class="honor-k">组织</div>
+          <div class="honor-t">院新媒体中心主席 · 校学生会宣传设计部干事 · 班级宣传委员</div>
+          <div class="honor-r">组织经历</div>
+        </div>
+        <div class="honor">
+          <div class="honor-k">荣誉</div>
+          <div class="honor-t">学习优秀奖学金 · 文体奖学金 · 团学工作奖学金</div>
+          <div class="honor-r">奖学金</div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /tech view -->
+
+  <!-- ================= FILM VIEW ================= -->
+  <div class="view" id="view-film">
+
+    <section class="sec wrap" id="media-about">
+      <div class="sec-head">
+        <span class="sec-idx">04 / MEDIA</span>
+        <h2 class="sec-title">影视 / 新媒体方向</h2>
+        <p class="sec-sub">8 年 PR / PS 实践，技术 + 内容的双背景。</p>
+      </div>
+
+      <div class="about">
         <div>
-          <h1>蓝蓝pein</h1>
-          <div class="sub">
-            电子信息工程｜嵌入式开发 · FPGA · 数据分析 · AI应用开发<br/>
-            PR/PS 8年｜ACA影视设计国际专家认证｜多平台内容运营
+          <p class="lead">
+            我是蓝蓝pein，具备 <strong>8 年 PR / PS</strong> 自学与实践经验，并获得 <strong>ACA 影视设计国际专家认证</strong>。
+            在校期间曾任院新媒体中心主席、校学生会宣传设计部干事，具备内容策划、视觉设计、视频剪辑与账号运营能力。
+            同时拥有工程背景，能够将「技术 + 内容」结合，具备较强的信息表达与逻辑呈现能力。
+          </p>
+          <div class="chips" style="margin-top:20px;">
+            <span class="chip"><i></i>Adobe Premiere</span>
+            <span class="chip"><i></i>Photoshop</span>
+            <span class="chip"><i></i>ACA 国际认证</span>
+            <span class="chip"><i></i>短视频剪辑</span>
+            <span class="chip"><i></i>封面设计</span>
+            <span class="chip"><i></i>内容策划</span>
+            <span class="chip"><i></i>账号运营</span>
+            <span class="chip"><i></i>新媒体传播</span>
+          </div>
+        </div>
+
+        <div class="book">
+          <div class="book-meta">主编 · 2026</div>
+          <h3>《新媒体通关全书》</h3>
+          <p>以主编身份编写的新媒体实战指南，系统梳理内容策划、视觉设计、视频剪辑与账号运营的完整方法论。</p>
+          <div class="p-tags">
+            <span>主编</span><span>新媒体方法论</span><span>内容策划</span><span>视觉设计</span><span>账号运营</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="media-grid">
+        <div>
+          <h3>代表经历</h3>
+          <div class="media-list">
+            <div class="media-item"><b>院新媒体中心 · 主席</b><small>选题策划、视频剪辑、推文排版、团队协作</small></div>
+            <div class="media-item"><b>校学生会 · 宣传设计部干事</b><small>海报 / 活动视觉 / 宣传物料</small></div>
+            <div class="media-item"><b>班级 · 宣传委员</b><small>活动记录、班级文化宣传</small></div>
           </div>
 
-          <div class="chips">
-            <span class="chip">智能车省三｜队长</span>
-            <span class="chip">亚太杯 S奖｜队长</span>
-            <span class="chip">Zynq + AD9361｜WIP</span>
-            <span class="chip">新媒体中心主席</span>
+          <h3 style="margin-top:34px;">账号入口</h3>
+          <div class="btns" style="margin-top:0;">
+            <a class="btn primary" href="https://space.bilibili.com/305579332" target="_blank" rel="noopener">B站主页</a>
+            <a class="btn ghost" href="https://github.com/Lanlanpein" target="_blank" rel="noopener">GitHub（技术身份）</a>
+          </div>
+        </div>
+
+        <div>
+          <h3>奖项与能力证明</h3>
+          <div class="media-list">
+            <div class="media-item"><b>ACA 影视设计国际专家认证</b><small>影视设计方向国际认证</small></div>
+            <div class="media-item"><b>文体奖学金 / 团学工作奖学金</b><small>综合能力与组织贡献</small></div>
+            <div class="media-item"><b>策划 · 剪辑 · 视觉 · 运营</b><small>全链路内容能力</small></div>
           </div>
 
-          <div class="btns">
-            <a class="btn main" href="https://space.bilibili.com/305579332" target="_blank">B站主页</a>
-            <a class="btn" href="https://github.com/Lanlanpein" target="_blank">GitHub主页</a>
-
-            <!-- toggle -->
-            <button class="btn toggle active" id="btn-tech">电子信息简历</button>
-            <button class="btn toggle" id="btn-film">影视 / 新媒体简历</button>
-          </div>
-
-          <div class="muted" style="margin-top:10px;line-height:1.8;">
-            提示：点击上方按钮可切换不同方向的简历界面（同一主页内切换展示）
+          <h3 style="margin-top:34px;">我能提供的能力</h3>
+          <div class="media-list">
+            <div class="media-item"><b>短视频剪辑</b><small>节奏、转场、字幕、包装</small></div>
+            <div class="media-item"><b>视觉设计</b><small>海报、封面、信息排版</small></div>
+            <div class="media-item"><b>内容运营</b><small>选题、标题、数据复盘</small></div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ========== TECH RESUME ========== -->
-    <div class="section active" id="tech">
-      <section class="grid">
+  </div><!-- /film view -->
 
-        <!-- 左侧 -->
-        <div class="card">
-          <h2><span class="dot"></span>电子信息方向｜个人简介</h2>
-          <p>
-            我是蓝蓝pein，电子信息工程方向，具备从<strong>算法与软件架构 → 嵌入式系统实现 → FPGA射频链路学习验证</strong>的综合能力。
-            熟悉 STM32 / MicroPython 嵌入式开发，可实现 PID 控制、运动控制等工程逻辑；
-            具备 Python 数据分析、爬虫与 AI 大模型应用开发能力，MATLAB 用于数学建模与仿真验证。
-          </p>
-
-          <div class="tags">
-            <span class="tag">C语言</span>
-            <span class="tag">STM32嵌入式</span>
-            <span class="tag">MicroPython</span>
-            <span class="tag">PID控制</span>
-            <span class="tag">视觉算法</span>
-            <span class="tag">Python</span>
-            <span class="tag">数据分析</span>
-            <span class="tag">爬虫</span>
-            <span class="tag">机器学习</span>
-            <span class="tag">MATLAB建模仿真</span>
-            <span class="tag">FPGA / Zynq-7000</span>
-            <span class="tag">AD9361</span>
-            <span class="tag">基础PCB设计</span>
-          </div>
-
-          <h2 style="margin-top:18px;"><span class="dot"></span>项目作品集（电子信息）</h2>
-
-          <div class="projects">
-            <div class="pitem">
-              <div class="ptitle">智能车（MicroPython PID）</div>
-              <div class="pdesc">
-                队长/软件负责人：整体代码搭建+串级PID+循迹+环岛/十字逻辑，具备调参与联调经验。
-              </div>
-              <div class="plink">
-                <a class="smallbtn" href="https://github.com/Lanlanpein/smartcar-micropython-pid" target="_blank">查看仓库</a>
-              </div>
-            </div>
-
-            <div class="pitem">
-              <div class="ptitle">STM32 从零搭建遥控玩具车</div>
-              <div class="pdesc">
-                PCB设计 + Stm32开发 + 程序设计，展示嵌入式落地能力。
-              </div>
-              <div class="plink">
-                <a class="smallbtn" href="https://github.com/Lanlanpein/stm32-rc-car-from-scratch" target="_blank">查看仓库</a>
-              </div>
-            </div>
-
-            <div class="pitem">
-              <div class="ptitle">亚太杯数学建模（S奖）</div>
-              <div class="pdesc">
-                数据分析编程 + MATLAB 仿真验证，完整建模闭环输出结论。
-              </div>
-              <div class="plink">
-                <a class="smallbtn" href="https://github.com/Lanlanpein/apmcm-math-modeling" target="_blank">查看仓库</a>
-              </div>
-            </div>
-
-            <div class="pitem">
-              <div class="ptitle">房价预测（线性回归）</div>
-              <div class="pdesc">
-                爬虫/数据清洗/EDA/OLS回归建模，完成预测闭环与解释分析。
-              </div>
-              <div class="plink">
-                <a class="smallbtn" href="https://github.com/Lanlanpein/house-price-prediction-linear-regression" target="_blank">查看仓库</a>
-              </div>
-            </div>
-
-            <div class="pitem">
-              <div class="ptitle">Zynq + AD9361（WIP）</div>
-              <div class="pdesc">
-                OFDM / DDS上变频 / DDC下变频 学习验证路线持续更新。
-              </div>
-              <div class="plink">
-                <a class="smallbtn" href="https://github.com/Lanlanpein/zynq-ad9361-ofdm-lab" target="_blank">查看仓库</a>
-              </div>
-            </div>
-
-            <div class="pitem">
-              <div class="ptitle">爆款小红书文案模型（LLM应用）</div>
-              <div class="pdesc">
-                本地运行网页：输入API Key + 主题，一键生成5个标题+完整推文。
-              </div>
-              <div class="plink">
-                <a class="smallbtn" href="https://github.com/Lanlanpein/xiaohongshu-copywriting-llm" target="_blank">查看仓库</a>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <!-- 右侧 -->
-        <div class="card">
-          <h2><span class="dot"></span>竞赛 / 荣誉 / 经历</h2>
-          <div class="timeline">
-            <div class="titem"><b>竞赛：</b>全国大学生智能汽车竞赛｜省级三等奖（队长 / 软件负责人）</div>
-            <div class="titem"><b>竞赛：</b>亚太杯数学建模竞赛｜S奖（队长 / 数据分析与仿真）</div>
-            <div class="titem"><b>项目：</b>大创《基于FPGA的分布式定位网络原型系统》（队员 / 收发链路）</div>
-            <div class="titem"><b>组织：</b>院新媒体中心主席 / 校学生会宣传设计部干事 / 班级宣传委员</div>
-            <div class="titem"><b>奖学金：</b>学习优秀 / 文体 / 团学工作奖学金</div>
-          </div>
-
-          <h2 style="margin-top:18px;"><span class="dot"></span>能力补充</h2>
-          <p class="muted">
-            具备基础 PCB 设计经验（见页面底部滚动展示区），并具备良好的工程表达与汇报能力，
-            适合嵌入式/FPGA/通信相关方向岗位与科研项目组。
-          </p>
-        </div>
-
-      </section>
+  <!-- ================= PCB ================= -->
+  <section class="pcb wrap" id="pcb">
+    <div class="sec-head reveal">
+      <span class="sec-idx">05 / HARDWARE</span>
+      <h2 class="sec-title">PCB 作品展示</h2>
+      <p class="sec-sub">基础电路设计：光控、AC-DC、电源、音响放大、无线收发、滤波器、信号源。悬停可暂停。</p>
     </div>
 
-    <!-- ========== FILM / MEDIA RESUME ========== -->
-    <div class="section" id="film">
-      <section class="grid">
-
-        <div class="card">
-          <h2><span class="dot"></span>影视 / 新媒体方向｜个人简介</h2>
-          <p>
-            我是蓝蓝pein，具备 8 年 PR / PS 自学与实践经验，并获得 ACA 影视设计国际专家认证。
-            在校期间曾任院新媒体中心主席、校学生会宣传设计部干事，具备内容策划、视觉设计、视频剪辑与账号运营能力。
-            同时拥有工程背景，能够将“技术+内容”结合，具备较强的信息表达与逻辑呈现能力。
-          </p>
-
-          <div class="tags">
-            <span class="tag">Adobe Premiere</span>
-            <span class="tag">Photoshop</span>
-            <span class="tag">ACA国际认证</span>
-            <span class="tag">短视频剪辑</span>
-            <span class="tag">封面设计</span>
-            <span class="tag">内容策划</span>
-            <span class="tag">账号运营</span>
-            <span class="tag">新媒体传播</span>
-          </div>
-
-          <h2 style="margin-top:18px;"><span class="dot"></span>代表经历</h2>
-          <div class="timeline">
-            <div class="titem"><b>校学生会：</b>宣传设计部干事（海报/活动视觉/宣传物料）</div>
-            <div class="titem"><b>院新媒体中心：</b>主席（选题策划、视频剪辑、推文排版、团队协作）</div>
-            <div class="titem"><b>班级：</b>宣传委员（活动记录、班级文化宣传）</div>
-          </div>
-
-          <h2 style="margin-top:18px;"><span class="dot"></span>账号入口</h2>
-          <div class="btns" style="margin-top:10px;">
-            <a class="btn main" href="https://space.bilibili.com/305579332" target="_blank">B站主页</a>
-            <a class="btn" href="https://github.com/Lanlanpein" target="_blank">GitHub（技术身份）</a>
-          </div>
-
-          <h2 style="margin-top:18px;"><span class="dot"></span>加分优势</h2>
-          <p class="muted">
-            我不仅能做内容，更能做“有逻辑、有结构、有产品思维”的内容表达，
-            适合剪辑运营、品牌传播、新媒体策划、技术内容创作等方向。
-          </p>
-        </div>
-
-        <div class="card">
-          <h2><span class="dot"></span>奖项与能力证明</h2>
-          <div class="timeline">
-            <div class="titem"><b>证书：</b>ACA影视设计国际专家认证</div>
-            <div class="titem"><b>奖学金：</b>文体奖学金 / 团学工作奖学金</div>
-            <div class="titem"><b>综合：</b>具备策划、剪辑、视觉、运营全链路能力</div>
-          </div>
-
-          <h2 style="margin-top:18px;"><span class="dot"></span>我能提供的能力</h2>
-          <div class="timeline">
-            <div class="titem">短视频剪辑：节奏、转场、字幕、包装</div>
-            <div class="titem">视觉设计：海报、封面、信息排版</div>
-            <div class="titem">内容运营：选题、标题、数据复盘</div>
-          </div>
-        </div>
-
-      </section>
+    <div class="marquee reveal">
+      <div class="track">
+        <div class="pcb-card"><img class="pcb-img" src="images/2.jpg" alt="光控报警器" loading="lazy"><div class="pcb-title">光控报警器</div><div class="pcb-sub">光敏检测 + 报警输出（基础模拟电路）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/1.jpg" alt="220V交流转9V直流" loading="lazy"><div class="pcb-title">220V 交流转 9V 直流电</div><div class="pcb-sub">整流滤波 + 稳压输出（电源模块）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/3.jpg" alt="多媒体音响功放" loading="lazy"><div class="pcb-title">多媒体音响（功率放大器）</div><div class="pcb-sub">音频放大 + 输出驱动（功放电路）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/4.jpg" alt="小功率无线发射机" loading="lazy"><div class="pcb-title">小功率无线发射机</div><div class="pcb-sub">基础 RF 发射电路（低功率）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/5.jpg" alt="单管接收机" loading="lazy"><div class="pcb-title">单管接收机（收音机）</div><div class="pcb-sub">基础射频接收与检波思路</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/7.jpg" alt="抽象小玩具（振荡器）" loading="lazy"><div class="pcb-title">抽象小玩具（振荡器）</div><div class="pcb-sub">声音触发摇摆（有趣的模拟小作品）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/6.jpg" alt="基础模拟滤波器合集" loading="lazy"><div class="pcb-title">基础模拟滤波器大合集</div><div class="pcb-sub">低通 / 高通 / 带通 / 双陷 T 滤波</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/8.jpg" alt="多种信号发生器" loading="lazy"><div class="pcb-title">多种信号发生器</div><div class="pcb-sub">方波 / 锯齿波 / 三角波发生器</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/2.jpg" alt="" loading="lazy"><div class="pcb-title">光控报警器</div><div class="pcb-sub">光敏检测 + 报警输出（基础模拟电路）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/1.jpg" alt="" loading="lazy"><div class="pcb-title">220V 交流转 9V 直流电</div><div class="pcb-sub">整流滤波 + 稳压输出（电源模块）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/3.jpg" alt="" loading="lazy"><div class="pcb-title">多媒体音响（功率放大器）</div><div class="pcb-sub">音频放大 + 输出驱动（功放电路）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/4.jpg" alt="" loading="lazy"><div class="pcb-title">小功率无线发射机</div><div class="pcb-sub">基础 RF 发射电路（低功率）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/5.jpg" alt="" loading="lazy"><div class="pcb-title">单管接收机（收音机）</div><div class="pcb-sub">基础射频接收与检波思路</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/7.jpg" alt="" loading="lazy"><div class="pcb-title">抽象小玩具（振荡器）</div><div class="pcb-sub">声音触发摇摆（有趣的模拟小作品）</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/6.jpg" alt="" loading="lazy"><div class="pcb-title">基础模拟滤波器大合集</div><div class="pcb-sub">低通 / 高通 / 带通 / 双陷 T 滤波</div></div>
+        <div class="pcb-card"><img class="pcb-img" src="images/8.jpg" alt="" loading="lazy"><div class="pcb-title">多种信号发生器</div><div class="pcb-sub">方波 / 锯齿波 / 三角波发生器</div></div>
+      </div>
     </div>
+  </section>
 
-    <!-- PCB滚动展示（共用底部） -->
-    <div class="pcb-wrap">
-      <section class="card">
-        <h2><span class="dot"></span>PCB 作品展示（滚动预览｜悬停暂停）</h2>
-        <p class="muted">以下为个人基础电路设计作品：光控、AC-DC、电源、音响放大、无线收发、滤波器、信号源等。</p>
-
-        <div class="marquee" style="margin-top:12px;">
-          <!-- track1 + track2 复制一份，形成无缝滚动 -->
-          <div class="track">
-            <!-- 1 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/2.jpg" alt="光控报警器">
-              <div class="pcb-title">光控报警器</div>
-              <div class="pcb-sub">光敏检测 + 报警输出（基础模拟电路）</div>
-            </div>
-            <!-- 2 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/1.jpg" alt="220V交流转9V直流">
-              <div class="pcb-title">220V交流转 9V直流电</div>
-              <div class="pcb-sub">整流滤波 + 稳压输出（电源模块）</div>
-            </div>
-            <!-- 3 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/3.jpg" alt="多媒体音响功放">
-              <div class="pcb-title">多媒体音响（功率放大器）</div>
-              <div class="pcb-sub">音频放大 + 输出驱动（功放电路）</div>
-            </div>
-            <!-- 4 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/4.jpg" alt="小功率无线发射机">
-              <div class="pcb-title">小功率无线发射机</div>
-              <div class="pcb-sub">基础RF发射电路（低功率）</div>
-            </div>
-            <!-- 5 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/5.jpg" alt="单管接收机">
-              <div class="pcb-title">单管接收机（收音机）</div>
-              <div class="pcb-sub">基础射频接收与检波思路</div>
-            </div>
-            <!-- 6 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/7.jpg" alt="抽象小玩具（振荡器）">
-              <div class="pcb-title">抽象小玩具（振荡器）</div>
-              <div class="pcb-sub">声音触发摇摆（有趣的模拟小作品）</div>
-            </div>
-            <!-- 7 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/6.jpg" alt="基础模拟滤波器合集">
-              <div class="pcb-title">基础模拟滤波器大合集</div>
-              <div class="pcb-sub">低通 / 高通 / 带通 / 双陷T滤波</div>
-            </div>
-            <!-- 8 -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/8.jpg" alt="多种信号发生器">
-              <div class="pcb-title">多种信号发生器</div>
-              <div class="pcb-sub">方波 / 锯齿波 / 三角波发生器</div>
-            </div>
-
-            <!-- duplicate for seamless scroll -->
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/2.jpg" alt="光控报警器">
-              <div class="pcb-title">光控报警器</div>
-              <div class="pcb-sub">光敏检测 + 报警输出（基础模拟电路）</div>
-            </div>
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/1.jpg" alt="220V交流转9V直流">
-              <div class="pcb-title">220V交流转 9V直流电</div>
-              <div class="pcb-sub">整流滤波 + 稳压输出（电源模块）</div>
-            </div>
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/3.jpg" alt="多媒体音响功放">
-              <div class="pcb-title">多媒体音响（功率放大器）</div>
-              <div class="pcb-sub">音频放大 + 输出驱动（功放电路）</div>
-            </div>
-            <div class="pcb-card">
-              <img class="pcb-img" src="images/4.jpg" alt="小功率无线发射机">
-              <div class="pcb-title">小功率无线发射机</div>
-              <div class="pcb-sub">基础RF发射电路（低功率）</div>
-            </div>
-          </div>
+  <!-- ================= FOOTER ================= -->
+  <footer class="foot">
+    <div class="foot-in">
+      <div class="foot-cta reveal">
+        <div>
+          <div class="eyebrow">Contact</div>
+          <h2>想聊聊硬件、信号处理，或者内容合作？</h2>
         </div>
-
-        <p class="muted" style="margin-top:10px;">
-          注：图片展示区支持自动滚动，鼠标悬停可暂停，适合作为作品集快速预览。
-        </p>
-      </section>
+        <div class="btns" style="margin-top:0;">
+          <a class="btn primary" href="https://github.com/Lanlanpein" target="_blank" rel="noopener">GitHub</a>
+          <a class="btn ghost" href="https://space.bilibili.com/305579332" target="_blank" rel="noopener">B站主页</a>
+        </div>
+      </div>
+      <div class="foot-meta">
+        <span>© <span id="year">2026</span> 兰兰佩因 · 电子信息工程</span>
+        <span>Powered by GitHub Pages</span>
+      </div>
     </div>
+  </footer>
 
-    <div class="footer">
-      © <span id="year"></span> 兰兰佩因｜Powered by GitHub Pages
-    </div>
+</main>
 
-  </div>
+<script>
+(function () {
+  "use strict";
 
-  <script>
-    document.getElementById("year").innerText = new Date().getFullYear();
+  var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-    const tech = document.getElementById("tech");
-    const film = document.getElementById("film");
-    const btnTech = document.getElementById("btn-tech");
-    const btnFilm = document.getElementById("btn-film");
+  /* ---------- year ---------- */
+  var y = document.getElementById("year");
+  if (y) y.textContent = new Date().getFullYear();
 
-    btnTech.addEventListener("click", () => {
-      tech.classList.add("active");
-      film.classList.remove("active");
-      btnTech.classList.add("active");
-      btnFilm.classList.remove("active");
-      window.scrollTo({top: 0, behavior: "smooth"});
+  /* ---------- view switch ---------- */
+  var views = { tech: document.getElementById("view-tech"), film: document.getElementById("view-film") };
+  var switchBtns = Array.prototype.slice.call(document.querySelectorAll("[data-view]"));
+  var navLinks = Array.prototype.slice.call(document.querySelectorAll(".nav-links a[data-go]"));
+
+  function setView(name, scrollTo) {
+    if (!views[name]) return;
+    Object.keys(views).forEach(function (k) {
+      views[k].classList.toggle("on", k === name);
     });
-
-    btnFilm.addEventListener("click", () => {
-      film.classList.add("active");
-      tech.classList.remove("active");
-      btnFilm.classList.add("active");
-      btnTech.classList.remove("active");
-      window.scrollTo({top: 0, behavior: "smooth"});
+    switchBtns.forEach(function (b) {
+      var on = b.getAttribute("data-view") === name;
+      b.classList.toggle("on", on);
+      b.setAttribute("aria-selected", on ? "true" : "false");
     });
-  </script>
+    if (name === "tech") {
+      revealAll(views.tech);
+      revealAll(document.getElementById("pcb"));
+    }
+    if (scrollTo) {
+      var target = document.querySelector(scrollTo);
+      if (target) setTimeout(function () { target.scrollIntoView({ behavior: reduce ? "auto" : "smooth" }); }, 30);
+    }
+  }
+
+  switchBtns.forEach(function (b) {
+    b.addEventListener("click", function () {
+      setView(b.getAttribute("data-view"));
+    });
+  });
+
+  navLinks.forEach(function (a) {
+    a.addEventListener("click", function (e) {
+      var href = a.getAttribute("href");
+      if (!views.tech.classList.contains("on")) {
+        e.preventDefault();
+        setView("tech", href);
+      }
+    });
+  });
+
+  /* ---------- project filter ---------- */
+  var fbtns = Array.prototype.slice.call(document.querySelectorAll(".fbtn"));
+  var pcards = Array.prototype.slice.call(document.querySelectorAll("#pgrid .pcard"));
+  fbtns.forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var f = btn.getAttribute("data-filter");
+      fbtns.forEach(function (b) { b.classList.toggle("on", b === btn); });
+      pcards.forEach(function (card) {
+        var tags = (card.getAttribute("data-tags") || "").split(" ");
+        var show = f === "all" || tags.indexOf(f) !== -1;
+        card.classList.toggle("hide", !show);
+      });
+    });
+  });
+
+  /* ---------- reveal on scroll ---------- */
+  var revealEls = Array.prototype.slice.call(document.querySelectorAll(".reveal"));
+  function revealAll(scope) {
+    if (!scope) return;
+    Array.prototype.slice.call(scope.querySelectorAll(".reveal")).forEach(function (el) {
+      el.classList.add("in");
+    });
+  }
+  if (reduce || !("IntersectionObserver" in window)) {
+    revealEls.forEach(function (el) { el.classList.add("in"); });
+  } else {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) {
+        if (en.isIntersecting) {
+          en.target.classList.add("in");
+          io.unobserve(en.target);
+        }
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.08 });
+    revealEls.forEach(function (el) { io.observe(el); });
+  }
+
+  /* ---------- hero scope canvas ---------- */
+  var cvs = document.getElementById("scope");
+  if (cvs && cvs.getContext) {
+    var ctx = cvs.getContext("2d");
+    var w = 0, h = 0, dpr = 1, raf = null, start = null;
+
+    function resize() {
+      var r = cvs.getBoundingClientRect();
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      w = Math.max(1, Math.round(r.width));
+      h = Math.max(1, Math.round(r.height));
+      cvs.width = Math.round(w * dpr);
+      cvs.height = Math.round(h * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    function draw(ts) {
+      if (start === null) start = ts;
+      var t = (ts - start) / 1000;
+      ctx.clearRect(0, 0, w, h);
+
+      /* grid */
+      ctx.lineWidth = 1;
+      ctx.strokeStyle = "rgba(255,255,255,.055)";
+      for (var x = 0; x <= w; x += 34) {
+        ctx.beginPath(); ctx.moveTo(x + .5, 0); ctx.lineTo(x + .5, h); ctx.stroke();
+      }
+      for (var gy = 0; gy <= h; gy += 34) {
+        ctx.beginPath(); ctx.moveTo(0, gy + .5); ctx.lineTo(w, gy + .5); ctx.stroke();
+      }
+      ctx.strokeStyle = "rgba(255,255,255,.11)";
+      ctx.setLineDash([3, 5]);
+      ctx.beginPath(); ctx.moveTo(0, h * .5); ctx.lineTo(w, h * .5); ctx.stroke();
+      ctx.setLineDash([]);
+
+      /* analog trace */
+      var mid = h * 0.47;
+      ctx.beginPath();
+      for (var px = 0; px <= w; px += 2) {
+        var nx = px / w;
+        var env = 0.28 + 0.72 * Math.pow(Math.sin(nx * Math.PI), 2);
+        var vy = mid
+          - Math.sin(nx * 15 + t * 2.1) * h * 0.235 * env
+          - Math.sin(nx * 34 - t * 1.3) * h * 0.06 * env
+          - Math.sin(nx * 62 + t * 3.4) * h * 0.022 * env;
+        if (px === 0) ctx.moveTo(px, vy); else ctx.lineTo(px, vy);
+      }
+      ctx.strokeStyle = "rgba(61,220,151,.92)";
+      ctx.lineWidth = 1.6;
+      ctx.shadowColor = "rgba(61,220,151,.55)";
+      ctx.shadowBlur = 10;
+      ctx.stroke();
+      ctx.shadowBlur = 0;
+
+      /* digital trace */
+      var base = h * 0.82, step = 7;
+      ctx.beginPath();
+      var prevY = base;
+      for (var dx = 0; dx <= w; dx += step) {
+        var dn = dx / w;
+        var bit = Math.floor(dn * 18 + t * 1.5) % 2;
+        var dy = base - bit * 20;
+        if (dx === 0) { ctx.moveTo(dx, dy); }
+        else { ctx.lineTo(dx, prevY); ctx.lineTo(dx, dy); }
+        prevY = dy;
+      }
+      ctx.strokeStyle = "rgba(255,255,255,.3)";
+      ctx.lineWidth = 1;
+      ctx.stroke();
+
+      /* moving sample dot */
+      var sx = ((t * 60) % (w + 80)) - 40;
+      if (sx >= 0 && sx <= w) {
+        var snx = sx / w;
+        var senv = 0.28 + 0.72 * Math.pow(Math.sin(snx * Math.PI), 2);
+        var sy = mid - Math.sin(snx * 15 + t * 2.1) * h * 0.235 * senv;
+        ctx.beginPath();
+        ctx.arc(sx, sy, 2.4, 0, Math.PI * 2);
+        ctx.fillStyle = "#3ddc97";
+        ctx.fill();
+        ctx.beginPath();
+        ctx.arc(sx, sy, 7, 0, Math.PI * 2);
+        ctx.strokeStyle = "rgba(61,220,151,.35)";
+        ctx.lineWidth = 1;
+        ctx.stroke();
+      }
+    }
+
+    function loop(ts) {
+      draw(ts);
+      raf = window.requestAnimationFrame(loop);
+    }
+
+    function boot() {
+      resize();
+      if (reduce) {
+        draw(performance.now());
+      } else {
+        start = null;
+        if (raf) window.cancelAnimationFrame(raf);
+        raf = window.requestAnimationFrame(loop);
+      }
+    }
+
+    boot();
+
+    if ("ResizeObserver" in window) {
+      new ResizeObserver(function () {
+        resize();
+        if (reduce) draw(performance.now());
+      }).observe(cvs);
+    } else {
+      window.addEventListener("resize", function () {
+        resize();
+        if (reduce) draw(performance.now());
+      });
+    }
+  }
+})();
+</script>
 </body>
 </html>
