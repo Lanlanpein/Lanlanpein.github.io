@@ -268,6 +268,30 @@
   .media-item b{color:var(--text);font-weight:500;}
   .media-item small{display:block;color:var(--muted);font-size:13px;margin-top:3px;}
 
+  /* ---------- 新媒体创作观 · 整屏沉浸金句 ---------- */
+  .film-quote{
+    min-height:100vh;min-height:100dvh;padding:80px 28px;text-align:center;
+    display:flex;flex-direction:column;align-items:center;justify-content:center;
+    position:relative;max-width:none;
+    background:radial-gradient(900px 460px at 50% 50%, rgba(61,220,151,.07), transparent 70%);
+  }
+  .fq-mark{
+    font:600 96px/1 Georgia,serif;color:rgba(61,220,151,.38);
+    height:56px;letter-spacing:-.06em;user-select:none;
+  }
+  .fq-text{
+    font-size:clamp(24px,3.3vw,40px);font-weight:600;line-height:1.55;
+    letter-spacing:-.02em;color:var(--text);max-width:26em;margin:0 auto;
+    text-shadow:0 0 60px rgba(61,220,151,.16);
+  }
+  .fq-line{width:52px;height:2px;background:var(--accent);margin:36px auto 18px;border-radius:2px;opacity:.85;}
+  .fq-sign{font:500 12px var(--mono);letter-spacing:.18em;color:var(--muted);}
+  @media (max-width:560px){
+    .film-quote{padding:56px 20px;}
+    .fq-mark{font-size:72px;height:42px;}
+    .fq-text{font-size:clamp(22px,6vw,30px);}
+  }
+
   /* ---------- PCB ---------- */
   .pcb{margin-top:92px;}
   .marquee{
@@ -419,11 +443,11 @@
   .cat-digital{--cat:#5ec8f0;}
   .cat-practice{--cat:#f472b6;}
   .cat-mphoto{--cat:#3ddc97;}
-  .cat-mvideo{--cat:#6ea8fe;}
+  .cat-mcamera{--cat:#6ea8fe;}
+  .cat-mcut{--cat:#a78bfa;}
+  .cat-mdirector{--cat:#f2b45c;}
   .cat-mdesign{--cat:#f472b6;}
-  .cat-mwrite{--cat:#f2b45c;}
-  .cat-mops{--cat:#5ec8f0;}
-  .cat-mrule{--cat:#fb7185;}
+  .cat-mai{--cat:#5ec8f0;}
 
   /* ---------- READER ---------- */
   .reader{position:fixed;inset:0;z-index:100;display:none;}
@@ -684,6 +708,7 @@
             我是蓝蓝pein，电子信息工程方向，具备从<strong>算法与软件架构 → 嵌入式系统实现 → FPGA 射频链路</strong>的综合能力。
             熟悉 <em>STM32 / MicroPython</em> 嵌入式开发，可实现 PID 控制、运动控制等工程逻辑；
             具备 Python 数据分析、爬虫与 AI 大模型应用开发能力，MATLAB 用于数学建模与仿真验证。
+            <em>其中 FPGA 与射频是主攻方向</em>，熟悉 Zynq-7000 / AD9361、OFDM、DDS 上变频、DDC 下变频与遥测信号接收。
           </p>
           <p class="note">
             毕业设计聚焦 FPGA 遥测信号接收系统，课程设计完成了基于 FPGA 的函数信号发生器；
@@ -963,13 +988,13 @@
       <div class="sec-head reveal">
         <span class="sec-idx">05 / PLAYBOOK</span>
         <h2 class="sec-title">新媒体实战笔记</h2>
-        <p class="sec-sub">来自《新媒体通关全书》：把摄影、设计、剪辑、排版与红线的每一项讲透，零基础 → 规范依据 → 可直接抄的模板 → 怎么用。复习专用。</p>
+        <p class="sec-sub">摄影、摄像、剪辑、导演思维、平面设计与 AI 创作，每一项从零基础讲到能用，复习专用。</p>
       </div>
 
       <div class="notes-tools reveal">
         <label class="nsearch">
           <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg>
-          <input id="mq" type="search" placeholder="搜索笔记：曝光三角、秀米、版权…" autocomplete="off" />
+          <input id="mq" type="search" placeholder="搜索笔记：剪辑点、轴线、ControlNet、图生视频…" autocomplete="off" />
         </label>
         <div class="nfilters" id="mnfilters" role="group" aria-label="新媒体笔记分类"></div>
         <button class="nrandom" id="mnrandom" type="button" title="随机抽一篇复习">
@@ -980,6 +1005,14 @@
 
       <div class="ngrid" id="mngrid"></div>
       <div class="n-empty" id="mnempty">没有匹配的笔记，换个关键词试试。</div>
+    </section>
+
+    <!-- 新媒体观点 · 单独展示 -->
+    <section class="film-quote wrap reveal" id="film-quote">
+      <div class="fq-mark" aria-hidden="true">“</div>
+      <p class="fq-text">AI时代，唯有人独一无二的创意是无法被取代的。</p>
+      <div class="fq-line" aria-hidden="true"></div>
+      <div class="fq-sign">蓝蓝pein · 新媒体创作观</div>
     </section>
 
   </div><!-- /film view -->
@@ -5181,7 +5214,7 @@
   ];
 
   /* ---------- MEDIA NOTES (新媒体通关全书) ---------- */
-  var MCATS = [{"id": "all", "name": "全部"}, {"id": "mphoto", "name": "摄影"}, {"id": "mvideo", "name": "摄像剪辑"}, {"id": "mdesign", "name": "平面设计"}, {"id": "mwrite", "name": "文字"}, {"id": "mops", "name": "排版运营"}, {"id": "mrule", "name": "红线规范"}];
+  var MCATS = [{"id": "all", "name": "全部"}, {"id": "mphoto", "name": "摄影"}, {"id": "mcamera", "name": "摄像"}, {"id": "mcut", "name": "剪辑"}, {"id": "mdirector", "name": "导演思维"}, {"id": "mdesign", "name": "平面设计"}, {"id": "mai", "name": "AI 创作"}];
   var MNOTES = [
  {
   "id": "m_exposure",
@@ -5354,9 +5387,94 @@
   ]
  },
  {
+  "id": "m_white_balance",
+  "cat": "mphoto",
+  "levelText": "基础",
+  "read": 6,
+  "title": "白平衡与色温：为什么同一个场景拍出来偏黄或偏蓝",
+  "brief": "不是拍错了，是相机对「什么是白」的判断和你的眼睛不一样。搞懂色温，偏色一次调对。",
+  "tags": [
+   "白平衡",
+   "色温",
+   "K值",
+   "灰卡"
+  ],
+  "tldr": [
+   "白平衡就是告诉相机「把哪个颜色当成白」，其余颜色按这个基准整体校正",
+   "色温 K 值越低越暖（钨丝灯约 3200K），越高越冷（阴天约 7000K）；相机设的 K 要比环境「反着来」才中和",
+   "想稳就用灰卡 / 白纸自定义白平衡，或拍 RAW 后期无损调，别靠机内滤镜硬救"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>人眼会自动「脑补」白：白墙在钨丝灯下明明发黄，你还是觉得它是白的。相机没这个脑子，它老老实实记录偏黄，于是照片就黄了。<strong>白平衡</strong>就是你给相机的一句话：「这盏灯下，这张白纸就是白」——相机把黄往回减，其他颜色跟着一起校正回来。</p><svg viewBox=\"0 0 560 150\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<defs><linearGradient id=\"wb-g\" x1=\"0\" x2=\"1\"><stop offset=\"0\" stop-color=\"#ffd28a\"/><stop offset=\"0.5\" stop-color=\"#ffffff\"/><stop offset=\"1\" stop-color=\"#9ec5ff\"/></linearGradient></defs>\n<rect x=\"10\" y=\"20\" width=\"540\" height=\"54\" rx=\"8\" fill=\"url(#wb-g)\"/>\n<text x=\"280\" y=\"52\" text-anchor=\"middle\" font-family=\"monospace\" font-size=\"13\" fill=\"#0b1016\">色温 K 轴：暖 2500K ──────── 中性 5500K ──────── 冷 8000K</text>\n<g font-family=\"monospace\" font-size=\"11\" fill=\"#8b94a1\">\n<text x=\"90\" y=\"105\" text-anchor=\"middle\">钨丝灯</text><text x=\"90\" y=\"122\" text-anchor=\"middle\" fill=\"#f2b45c\">~3200K</text>\n<text x=\"280\" y=\"105\" text-anchor=\"middle\">日光/闪光灯</text><text x=\"280\" y=\"122\" text-anchor=\"middle\" fill=\"#e7eaee\">~5500K</text>\n<text x=\"470\" y=\"105\" text-anchor=\"middle\">阴天/阴影</text><text x=\"470\" y=\"122\" text-anchor=\"middle\" fill=\"#6ea8fe\">~7000K+</text>\n</g>\n<path d=\"M90 74 L90 88 M280 74 L280 88 M470 74 L470 88\" stroke=\"#8b94a1\" stroke-width=\"1.2\"/>\n<text x=\"280\" y=\"144\" text-anchor=\"middle\" font-family=\"sans-serif\" font-size=\"11\" fill=\"#8b94a1\">白平衡 = 告诉相机「哪个颜色该当成白」，其余颜色随之校正</text>\n</svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：色温与「反向补偿」",
+    "html": "<p>色温用开尔文（K）表示，源自「黑体加热到某温度发出的光色」：约 3200K 偏橙黄（钨丝灯），约 5500K 接近正午日光，7000K 以上偏蓝（阴影、阴天）。相机白平衡设置的是「我假设光源是多少 K」，然后<strong>朝相反方向补偿</strong>：环境偏暖（低 K），就往冷里拉；环境偏冷（高 K），就往暖里拉，让白色回到中性。</p><p>所以口诀是「<strong>环境偏黄，K 值调低；环境偏蓝，K 值调高</strong>」——很多人反着调，越调越黄。自动白平衡（AWB）在混合光、大面积纯色下容易误判，这时就需要手动或自定义。</p>"
+   },
+   {
+    "type": "code",
+    "title": "不同场景的 K 值起点与自定义步骤",
+    "html": "<h4>常用 K 值参考（起点，再微调）</h4><table><tr><th>场景</th><th>色温</th><th>建议</th></tr><tr><td>钨丝灯 / 室内暖光</td><td>3000–3400K</td><td>设低 K 中和黄</td></tr><tr><td>阴天 / 阴影</td><td>6500–7500K</td><td>设高 K 中和蓝</td></tr><tr><td>日光 / 闪光灯</td><td>5200–5600K</td><td>标准基准</td></tr><tr><td>荧光灯</td><td>4000–4500K</td><td>易偏绿，注意品红补偿</td></tr></table><h4>自定义白平衡三步</h4><ol><li>在当前光线下放一张白纸/灰卡，充满画面拍一张</li><li>相机菜单选「自定义白平衡」并指定这张照片为基准</li><li>锁定后用同一光线连拍，色调完全一致</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p><strong>优先拍 RAW</strong>：白平衡在 RAW 里只是「标签」，后期拖动色温/色调零画质损失；JPG 已经把颜色烘焙死，救回来会脏。拍活动、拍一组照片时，第一张先定好白平衡再连拍，避免每张色温乱跳。<strong>混合光源</strong>（窗外日光 + 室内暖灯）没有单一 K 值能同时照顾，要么关掉一种光，要么给主体补光压过环境光。</p>"
+   }
+  ],
+  "order": 5
+ },
+ {
+  "id": "m_lighting",
+  "cat": "mphoto",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "光线与布光：顺光、侧光、逆光各自决定了画面的什么情绪",
+  "brief": "摄影就是用光。方向决定立体感，软硬决定质感，先选方向再谈参数。",
+  "tags": [
+   "布光",
+   "顺光",
+   "侧光",
+   "逆光",
+   "柔光"
+  ],
+  "tldr": [
+   "光的方向比光强更重要：顺光平、侧光立体、逆光出轮廓和氛围",
+   "光源离主体越远、面积越大，光越「软」，阴影越淡；越近越小越「硬」",
+   "逆光拍人像要补光或点测光保脸，否则主体变黑剪影"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>同一张脸，光从正面打、侧面打、背后打，是完全三个人。正面打光把影子藏在身后，干净但扁；侧面打光一半亮一半暗，脸立刻有立体感；背后打光勾出一圈亮边，神秘又有氛围。<strong>先决定光从哪来，再决定光圈快门</strong>，顺序反了就本末倒置。</p><svg viewBox=\"0 0 560 170\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"11\">\n<rect x=\"10\" y=\"16\" width=\"170\" height=\"140\" rx=\"8\" fill=\"#0c1015\" stroke=\"#262d38\"/>\n<text x=\"95\" y=\"34\" text-anchor=\"middle\" fill=\"#3ddc97\">顺光 Front</text>\n<circle cx=\"95\" cy=\"92\" r=\"22\" fill=\"#3ddc97\" opacity=\"0.25\" stroke=\"#3ddc97\"/>\n<path d=\"M52 60 L95 86\" stroke=\"#f2b45c\" stroke-width=\"2\"/><text x=\"40\" y=\"55\" fill=\"#f2b45c\">灯</text>\n<text x=\"95\" y=\"142\" text-anchor=\"middle\" fill=\"#8b94a1\">平、清晰、少立体感</text>\n<rect x=\"195\" y=\"16\" width=\"170\" height=\"140\" rx=\"8\" fill=\"#0c1015\" stroke=\"#262d38\"/>\n<text x=\"280\" y=\"34\" text-anchor=\"middle\" fill=\"#3ddc97\">侧光 Side</text>\n<circle cx=\"280\" cy=\"92\" r=\"22\" fill=\"#3ddc97\" opacity=\"0.25\" stroke=\"#3ddc97\"/>\n<path d=\"M222 92 L258 92\" stroke=\"#f2b45c\" stroke-width=\"2\"/><text x=\"208\" y=\"86\" fill=\"#f2b45c\">灯</text>\n<text x=\"280\" y=\"142\" text-anchor=\"middle\" fill=\"#8b94a1\">明暗分界，最有质感</text>\n<rect x=\"380\" y=\"16\" width=\"170\" height=\"140\" rx=\"8\" fill=\"#0c1015\" stroke=\"#262d38\"/>\n<text x=\"465\" y=\"34\" text-anchor=\"middle\" fill=\"#3ddc97\">逆光 Back</text>\n<circle cx=\"465\" cy=\"92\" r=\"22\" fill=\"#3ddc97\" opacity=\"0.25\" stroke=\"#3ddc97\"/>\n<path d=\"M465 60 L465 72\" stroke=\"#f2b45c\" stroke-width=\"2\"/><text x=\"450\" y=\"55\" fill=\"#f2b45c\">灯</text>\n<text x=\"465\" y=\"142\" text-anchor=\"middle\" fill=\"#8b94a1\">轮廓光、氛围强、需补光</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：方向、软硬与光比",
+    "html": "<p>三个变量决定一切：<strong>方向</strong>（顺/侧/逆/顶）决定明暗分布和立体感；<strong>软硬</strong>由光源「相对面积」决定——柔光箱、阴天、白墙反光都是大面积光源，阴影边缘过渡柔和；裸灯、正午太阳是小面积硬光源，阴影边缘锐利。<strong>光比</strong>是亮部与暗部的亮度比，光比大反差强、戏剧化，光比小柔和、亲和。</p><p>人像常用的「三点布光」就是这套逻辑的具体化：<strong>主光</strong>定方向和造型，<strong>辅光</strong>把暗部提亮控制光比，<strong>轮廓光</strong>从后侧勾边把主体从背景里分离出来。</p>"
+   },
+   {
+    "type": "code",
+    "title": "三类光的拍摄清单",
+    "html": "<h4>顺光</h4><ul><li>适合：证件照、资料照、需要均匀还原的场景</li><li>注意：让人离背景远一点，避免影子贴墙</li></ul><h4>侧光（约 45°–90°）</h4><ul><li>适合：人像、产品、建筑，最出质感</li><li>暗部太死就用反光板或白墙补一点辅光</li></ul><h4>逆光</h4><ul><li>适合：剪影、发丝光、氛围感镜头</li><li>保脸：对人脸点测光 + 补光，或适当过曝背景压一档</li></ul><h4>没有灯时</h4><p>窗边就是最好的柔光箱：让人侧对窗户，背光一侧用白纸反光。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>拍室内活动别开机顶直闪：正面硬光会把人脸打平、眼下方出现难看阴影，还把背景压黑。把闪光灯<strong>离机、朝向天花板或墙面打反射光</strong>，立刻变成大面积柔光。逆光拍外景时收小光圈可拍出星芒，但要注意镜头眩光，必要时用手或遮光罩挡一下直射光。</p>"
+   }
+  ],
+  "order": 6
+ },
+ {
   "id": "m_cam_params",
-  "order": 5,
-  "cat": "mvideo",
+  "order": 7,
+  "cat": "mcamera",
   "levelText": "基础",
   "read": 7,
   "title": "摄像六项参数：为什么快门要是帧率的两倍",
@@ -5398,8 +5516,8 @@
  },
  {
   "id": "m_fixed_shot",
-  "order": 6,
-  "cat": "mvideo",
+  "order": 8,
+  "cat": "mcamera",
   "levelText": "基础",
   "read": 5,
   "title": "定点拍摄：一个稳镜头凭什么胜过十个晃镜头",
@@ -5440,8 +5558,8 @@
  },
  {
   "id": "m_shoot_script",
-  "order": 7,
-  "cat": "mvideo",
+  "order": 9,
+  "cat": "mcamera",
   "levelText": "基础",
   "read": 6,
   "title": "拍摄脚本：把「双输」变成「三赢」的一张表",
@@ -5482,8 +5600,8 @@
  },
  {
   "id": "m_camera_move",
-  "order": 8,
-  "cat": "mvideo",
+  "order": 10,
+  "cat": "mcamera",
   "levelText": "进阶",
   "read": 6,
   "title": "运镜七法与景别组接：动接动、静接静",
@@ -5524,8 +5642,8 @@
  },
  {
   "id": "m_audio",
-  "order": 9,
-  "cat": "mvideo",
+  "order": 11,
+  "cat": "mcamera",
   "levelText": "基础",
   "read": 5,
   "title": "声音采集：为什么「声音比画面更重要」",
@@ -5565,9 +5683,95 @@
   ]
  },
  {
+  "id": "m_stabilize",
+  "cat": "mcamera",
+  "levelText": "基础",
+  "read": 6,
+  "title": "稳定与持机：手持、稳定器、三脚架分别解决什么问题",
+  "brief": "画面一晃就显廉价，但「稳」不等于全上三脚架——三种工具解决的是不同的动与静。",
+  "tags": [
+   "稳定",
+   "安全快门",
+   "手持",
+   "稳定器",
+   "三脚架"
+  ],
+  "tldr": [
+   "安全快门 ≈ 1/焦距，手持低于它就容易糊；这是最便宜也最有效的稳定手段",
+   "三脚架管「绝对静止」，稳定器管「运动中的平滑」，手持靠姿势和贴身借力",
+   "电子防抖会裁切画面并产生涂抹，光学/机械稳定更干净"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>画面抖，观众出戏，再好的内容也像偷拍。 stabil 不是买最贵的设备，而是先搞清你要哪种「稳」：坐着不动的访谈用三脚架；边走边拍的跟拍用稳定器；临时抓拍就靠正确手持姿势 + 够快的快门。<strong>先守快门，再谈器材</strong>。</p><svg viewBox=\"0 0 560 140\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"11\" fill=\"#8b94a1\">\n<text x=\"20\" y=\"30\" fill=\"#3ddc97\">安全快门 ≈ 1 / 焦距</text>\n<line x1=\"20\" y1=\"64\" x2=\"540\" y2=\"64\" stroke=\"#262d38\" stroke-width=\"2\"/>\n<g fill=\"#6ea8fe\"><circle cx=\"80\" cy=\"64\" r=\"5\"/><circle cx=\"180\" cy=\"64\" r=\"5\"/><circle cx=\"280\" cy=\"64\" r=\"5\"/><circle cx=\"380\" cy=\"64\" r=\"5\"/><circle cx=\"480\" cy=\"64\" r=\"5\"/></g>\n<text x=\"80\" y=\"90\" text-anchor=\"middle\">24mm</text><text x=\"80\" y=\"106\" text-anchor=\"middle\" fill=\"#e7eaee\">1/25s</text>\n<text x=\"180\" y=\"90\" text-anchor=\"middle\">35mm</text><text x=\"180\" y=\"106\" text-anchor=\"middle\" fill=\"#e7eaee\">1/35s</text>\n<text x=\"280\" y=\"90\" text-anchor=\"middle\">50mm</text><text x=\"280\" y=\"106\" text-anchor=\"middle\" fill=\"#e7eaee\">1/50s</text>\n<text x=\"380\" y=\"90\" text-anchor=\"middle\">85mm</text><text x=\"380\" y=\"106\" text-anchor=\"middle\" fill=\"#e7eaee\">1/85s</text>\n<text x=\"480\" y=\"90\" text-anchor=\"middle\">200mm</text><text x=\"480\" y=\"106\" text-anchor=\"middle\" fill=\"#e7eaee\">1/200s</text>\n<text x=\"280\" y=\"132\" text-anchor=\"middle\">焦距越长越容易抖，快门就要越快；上稳定器仍要守住运动模糊</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：抖从哪来，怎么被抵消",
+    "html": "<p>手持抖动主要是低频的手臂摆动 + 高频的微小震颤。快门越慢，曝光期间画面移动越多，就糊成拖影，所以有「安全快门 ≈ 1/焦距」的经验（等效焦距越长越要快）。<strong>光学防抖（OIS/IBIS）</strong>移动镜片或传感器补偿抖动，不损画质；<strong>电子防抖（EIS）</strong>靠裁切画面边缘 + 软件插值对齐，会损失视角和细节，且快速运动时易果冻。<strong>三轴稳定器</strong>用电机物理隔离手的俯仰/横滚/偏航，拍运动镜头最平滑。</p>"
+   },
+   {
+    "type": "code",
+    "title": "按场景选稳定方案",
+    "html": "<table><tr><th>场景</th><th>方案</th><th>关键设置</th></tr><tr><td>固定机位 / 访谈</td><td>三脚架 + 关防抖</td><td>上脚架后关机身防抖，避免误判自抖</td></tr><tr><td>边走边拍 / 跟拍</td><td>稳定器 + 快门 1/50 或 1/60</td><td>校准平衡、小步屈膝走</td></tr><tr><td>抓拍 / 纪实</td><td>手持 + 安全快门</td><td>双手持机、手肘夹身、屏息按快门</td></tr><tr><td>手机拍摄</td><td>开防抖 + 双手持</td><td>锁定曝光避免明暗跳</td></tr></table><p>录像帧率 25/30fps 时快门取 <strong>1/50、1/60</strong>（180° 快门法则），既有自然运动模糊又不抖。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别一味追求「越快越稳」：快门过快会让运动失去自然模糊，走路和挥手看起来一顿一顿像卡顿，反而假。上三脚架一定要<strong>关掉光学/电子防抖</strong>，否则稳定器会以为脚架是抖动、自己「抗」出漂移。走位时膝盖微弯、小步慢移，比任何器材都管用。</p>"
+   }
+  ],
+  "order": 12
+ },
+ {
+  "id": "m_angle",
+  "cat": "mcamera",
+  "levelText": "进阶",
+  "read": 6,
+  "title": "机位与视角：平俯仰、推拉摇移如何改变观众的站位",
+  "brief": "把摄像机放高一点或低一点，同一件事就变了语气。机位不是随便找的位置，是态度。",
+  "tags": [
+   "机位",
+   "视角",
+   "俯拍",
+   "仰拍",
+   "推拉摇移"
+  ],
+  "tldr": [
+   "机位高度决定心理位置：俯拍显渺小/全局，仰拍显高大/压迫，平视最平等代入",
+   "推近是聚焦情绪、拉远是交代环境，摇/移决定观众是「扫视」还是「跟随」",
+   "每次换机位都要有叙事理由，别为了动而动"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>同样一个人站在台上，你蹲在地上仰着拍，他显得高大有气势；你从二楼俯着拍，他显得渺小、台下人山人海；你和他对着眼睛平着拍，最像「你在现场」。摄像机放在哪，其实是在替观众选<strong>站在哪、用什么心情看</strong>。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：视角的心理语法 + 运镜的空间信息",
+    "html": "<p>机位包含三个维度：<strong>高度</strong>（平/俯/仰）决定权力关系——仰拍把主体抬到「强者」位置，俯拍反之下压，平视建立平等与代入；<strong>距离</strong>（远/中/近/特）决定信息量与情绪强度，越近越主观；<strong>方向/运动</strong>（推、拉、摇、移、升、降）决定空间怎么被揭示。</p><p>推镜（dolly in）把观众一步步带进人物内心；拉镜（dolly out）常用来「抽离」、揭示孤单一人或环境全貌；摇镜是机位不动、镜头转，模拟转头扫视；移镜是机位整体平移，产生视差、更有临场感。配合前面的<strong>180° 轴线</strong>，机位始终在轴线一侧，空间方向才不会乱。</p>"
+   },
+   {
+    "type": "code",
+    "title": "机位意图对照清单",
+    "html": "<table><tr><th>机位/运动</th><th>观众感受</th><th>典型用途</th></tr><tr><td>平视</td><td>平等、代入</td><td>对话、人物采访</td></tr><tr><td>仰拍</td><td>高大、崇敬或压迫</td><td>建筑、主角登场、反派气势</td></tr><tr><td>俯拍</td><td>渺小、全局、掌控</td><td>开场交代环境、人群</td></tr><tr><td>推近</td><td>聚焦、逼近情绪</td><td>关键台词、情绪转折</td></tr><tr><td>拉远</td><td>抽离、揭示</td><td>结尾、孤独感、真相揭晓</td></tr><tr><td>横移</td><td>视差、跟随</td><td>跟拍行走、展示空间纵深</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>一个镜头只做一件事：别边推边摇边变焦，观众的注意力会被晃散。少用纯数码变焦（等于裁切、画质掉），逻辑上的「靠近」优先用机位真的往前移。<strong>轴线别乱越</strong>：两人对话一旦从一侧跳到另一侧，左右位置瞬间对调，观众会懵——要么守住一侧，要么用「越过轴线」的镜头明确交代走位。</p>"
+   }
+  ],
+  "order": 13
+ },
+ {
   "id": "m_cut_flow",
-  "order": 10,
-  "cat": "mvideo",
+  "order": 14,
+  "cat": "mcut",
   "levelText": "进阶",
   "read": 8,
   "title": "粗剪与精剪：先做加法再做减法的两个检查点",
@@ -5608,8 +5812,8 @@
  },
  {
   "id": "m_emotion_music",
-  "order": 11,
-  "cat": "mvideo",
+  "order": 15,
+  "cat": "mcut",
   "levelText": "基础",
   "read": 6,
   "title": "情感基调与音乐先行：剪辑动手前的第一件事",
@@ -5650,8 +5854,8 @@
  },
  {
   "id": "m_export",
-  "order": 12,
-  "cat": "mvideo",
+  "order": 16,
+  "cat": "mcut",
   "levelText": "进阶",
   "read": 6,
   "title": "字幕规范与导出参数：不同用途的规格怎么选",
@@ -5692,8 +5896,786 @@
   ]
  },
  {
+  "id": "m_cut_point",
+  "cat": "mcut",
+  "levelText": "核心",
+  "read": 7,
+  "title": "剪辑点：动作、视线、声音，在哪一帧下剪刀最顺",
+  "brief": "剪辑最难的不是操作软件，是「这一刀该切在哪一帧」。切对了行云流水，切错一帧就膈应。",
+  "tags": [
+   "剪辑点",
+   "动作剪",
+   "视线剪",
+   "声音剪",
+   "落点"
+  ],
+  "tldr": [
+   "最稳的剪辑点是「动作中」：在运动的起势或极值处切，观众脑内自动补全连续感",
+   "视线剪靠「看 → 看到」的因果把两个镜头缝起来，是叙事推进的隐形胶水",
+   "宁可晚切一两帧也别早切：动作没交代完就切，会让观众觉得被硬拽走"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>把两段素材接起来，常有「咔」一下的顿挫感，问题多半不在素材，而在<strong>切早了或切晚了</strong>。人抬手这个动作，如果上一镜手刚抬一半就切走，下一镜手已经放下，观众就觉得跳；但如果你在「手抬到最高、正要往下」那一瞬切，下一镜从最高处接住往下落，看起来就是一个完整动作。<strong>在动作里下刀，别在静止处下刀。</strong></p><svg viewBox=\"0 0 560 150\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"11\">\n<text x=\"20\" y=\"26\" fill=\"#3ddc97\">动作剪：在动作的「极值 / 起势」处下刀最顺</text>\n<rect x=\"20\" y=\"42\" width=\"240\" height=\"46\" rx=\"6\" fill=\"#0c1015\" stroke=\"#6ea8fe\"/>\n<rect x=\"300\" y=\"42\" width=\"240\" height=\"46\" rx=\"6\" fill=\"#0c1015\" stroke=\"#6ea8fe\"/>\n<path d=\"M40 78 Q100 78 150 52 Q200 78 250 78\" fill=\"none\" stroke=\"#f2b45c\" stroke-width=\"2\"/>\n<path d=\"M310 78 Q360 78 410 52 Q460 78 510 78\" fill=\"none\" stroke=\"#f2b45c\" stroke-width=\"2\"/>\n<line x1=\"280\" y1=\"34\" x2=\"280\" y2=\"100\" stroke=\"#3ddc97\" stroke-width=\"2\" stroke-dasharray=\"4 3\"/>\n<text x=\"280\" y=\"114\" text-anchor=\"middle\" fill=\"#3ddc97\">切点</text>\n<text x=\"20\" y=\"138\" fill=\"#8b94a1\">上一镜头「抬手到顶」 → 下一镜头「从顶落下」，观众脑内自动补全连续动作</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「动作中切」不跳",
+    "html": "<p>这靠的是<strong>运动连续性</strong>与「闭合原则」：观众看运动镜头时，大脑会根据速度和方向预测下一瞬的位置；在动作进行中切断，预测被自然延续到下一镜头，缝合几乎无感。而静止画面没有动量可借，硬切就只能靠「相似构图」或「明显的时间跳跃」来成立，否则会被读成失误。</p><p>三类经典剪辑点：<strong>动作剪</strong>（在动作极值/起势切，最通用）、<strong>视线剪</strong>（A 看向画外 → 切 B 正在被看的东西，靠视线因果推进）、<strong>声音剪</strong>（在鼓点、台词尾音、环境声转折处切，用听觉掩盖视觉跳变）。此外还有「L/J-cut」把声画错开，进一步柔化接缝。</p>"
+   },
+   {
+    "type": "code",
+    "title": "找剪辑点的操作流程",
+    "html": "<ol><li><strong>先粗剪出故事</strong>：不管精不精确，先把顺序排对、把废话删掉</li><li><strong>逐点逐帧微调</strong>：把播放头放在接缝，前后各退 5–10 帧，一帧一帧找动作的「起势 / 最高点 / 落定」</li><li><strong>三类点依次试</strong>：能不能卡在动作上？不行就借视线，再不行借声音鼓点</li><li><strong>闭眼听一遍</strong>：只听声音顺不顺，很多视觉顿挫其实是声音断了</li><li><strong>退远看一遍</strong>：隔十分钟再看，还膈应的点一律重切</li></ol><p>快捷键：时间线上用 <code>←/→</code> 逐帧、<code>Shift+←/→</code> 逐秒，配合「波纹删除」保持后续对齐。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最常见的坑是「怕切晚」：新手总在动作刚开始就切，生怕拖沓，结果每个动作都缺半截。经验是<strong>让动作多跑几帧再切</strong>，观众反而觉得利落。采访里别在对方一句话的中间硬切（除非做跳切风格），等一个语义落点再换机位，否则既失礼又难接。</p>"
+   }
+  ],
+  "order": 17
+ },
+ {
+  "id": "m_montage",
+  "cat": "mcut",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "蒙太奇：两个镜头并在一起，为什么能生出第三种意思",
+  "brief": "1 + 1 > 2 的剪辑魔法。同样的镜头换一种并置顺序，就能从「可怜」变成「可恨」。",
+  "tags": [
+   "蒙太奇",
+   "库里肖夫效应",
+   "叙事蒙太奇",
+   "表现蒙太奇",
+   "并置"
+  ],
+  "tldr": [
+   "蒙太奇的核心不是「剪得快」，而是「并置」：两个镜头放一起会碰撞出单个镜头没有的新含义",
+   "库里肖夫效应证明：同一张脸接不同画面，观众会读出完全不同的情绪",
+   "分叙事蒙太奇（推动情节）与表现蒙太奇（制造隐喻/对比/节奏），别只会堆快切"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>有个著名实验：把演员一张没有表情的脸，分别接上「一碗汤」「棺材」「孩子玩耍」三个画面。观众居然读出「他饿了」「他悲伤」「他慈爱」——脸其实一点没变。这就是<strong>蒙太奇</strong>：意义不在单个镜头里，而在<strong>两个镜头并排时</strong>被观众自己脑补出来的。所以剪辑不是把素材排顺，是在「造意思」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：并置如何生成意义",
+    "html": "<p>苏联电影理论家爱森斯坦把蒙太奇概括为「<strong>碰撞</strong>」：两个独立镜头 A 与 B 并置，不是 A+B，而是产生一个全新的概念 C。相反，巴赞主张「长镜头 + 景深」保持现实的完整与暧昧，反对把观众逼向单一解读——两条路线至今仍是剪辑美学的两极。</p><p>实操上分两大类：<strong>叙事蒙太奇</strong>按时间/因果推进故事（连续剪、平行剪、交叉剪、重复剪），目标是「让观众看懂」；<strong>表现蒙太奇</strong>靠对比、隐喻、联想、节奏制造情绪与观点（如把繁华街景接上孤身背影，生出孤独感），目标是「让观众感受到」。快切只是节奏手段之一，不等于蒙太奇。</p>"
+   },
+   {
+    "type": "code",
+    "title": "四种常用蒙太奇的组接公式",
+    "html": "<table><tr><th>类型</th><th>组接方式</th><th>作用</th></tr><tr><td>平行蒙太奇</td><td>两条线交替出现</td><td>同时推进、制造对照或悬念</td></tr><tr><td>交叉蒙太奇</td><td>两条线越来越快地交替</td><td>「最后一分钟营救」的紧张感</td></tr><tr><td>隐喻蒙太奇</td><td>A 画面 + 形态相似的 B</td><td>用物象比喻人或处境</td></tr><tr><td>对比蒙太奇</td><td>强反差两镜头相接</td><td>贫/富、静/闹，放大冲突</td></tr></table><p>练习：挑 3 个空镜，用不同顺序各排一遍，写下每版让观众产生的联想。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别为了「高级」硬塞隐喻：含义太绕，观众读不出来就变成自嗨，短视频里尤其要克制，先保证叙事清楚。平行/交叉剪辑要守住<strong>时间关系</strong>（同时发生）和<strong>清晰的空间区分</strong>（不同地点光色、机位要有区别），否则两条线会糊成一条。</p>"
+   }
+  ],
+  "order": 18
+ },
+ {
+  "id": "m_match_cut",
+  "cat": "mcut",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "匹配剪辑与转场：用形状、动作、声音把两个时空缝起来",
+  "brief": "最好的转场不是特效，是「接得让你没察觉」。匹配剪辑让两个不相干的画面自然咬合。",
+  "tags": [
+   "匹配剪辑",
+   "转场",
+   "图形匹配",
+   "动作匹配",
+   "声音桥"
+  ],
+  "tldr": [
+   "匹配剪辑靠相似的形状/动作/位置/声音把两个镜头无缝接上，比花哨转场更高级",
+   "常见三类：图形匹配（构图相似）、动作匹配（运动方向一致）、声音匹配（声音搭桥）",
+   "「无缝」的秘诀是让观众的注意力被连续性带走，而不是被转场特效提醒「这里切了」"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>为什么电影里从「一个圆的时钟」能一下跳到「一个圆的太阳」，一点不突兀？因为两个画面里有个一模一样的「圆」，观众的眼睛被这个形状牵着走，就忘了中间切了一刀。这就是<strong>匹配剪辑</strong>：不靠特效遮掩，而是靠两个镜头之间「长得像 / 动得一样 / 声音连着」把缝抹掉。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「相似」能骗过大脑",
+    "html": "<p>观众看镜头时注意力集中在<strong>显著元素</strong>（一个形状、一股运动、一个声音）上。若下一镜在同一屏幕位置给出相似元素，视觉系统会把两者当成「同一个东西的延续」，从而忽略剪辑点本身，这叫「注意力连续性」。它本质上是把观众的心理预期当作缝合线，比叠化、划像这类「宣告式转场」更隐晦、更电影化。</p><p>三种主力：<strong>图形/构图匹配</strong>（圆接圆、门框接门框、相同色块）、<strong>动作匹配</strong>（上一镜挥手向右、下一镜另一个人同样向右挥，或同一个转身接住）、<strong>声音匹配 / 声音桥（sound bridge）</strong>（前一场的声音先响进后一场，或共同的环境音把两地连起来）。「摔跤→摔跤」「眨眼→关灯」都属于动作/图形匹配的经典。</p>"
+   },
+   {
+    "type": "code",
+    "title": "设计一次匹配转场的步骤",
+    "html": "<ol><li>确定两个镜头各自最显眼的「锚点」：形状、运动方向或声音</li><li>让锚点在画面中的位置、大小、运动方向尽量对齐（可用裁剪微调构图）</li><li>在锚点最「像」的那一帧下刀，不要拖到动作结束</li><li>试一次无特效硬切；只有实在接不上时才叠一个极轻的遮罩/白闪</li></ol><h4>转场选择顺序（从干净到花哨）</h4><p>硬切 → 匹配剪 → J/L-cut → 声音桥 → 极简遮罩 →（尽量少用）叠化/划像/预设特效</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>剪辑软件自带的一大堆「炫酷转场」是新手最常见的坑：每个镜头都来个翻页、抖动、粒子，只会显得廉价、拖节奏。<strong>能用硬切就用硬切，接不上再考虑匹配。</strong>匹配也别太「卡通」——形状相似度太刻意会像特效演示，配合动作和叙事动机才自然。</p>"
+   }
+  ],
+  "order": 19
+ },
+ {
+  "id": "m_jl_cut",
+  "cat": "mcut",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "J-cut 与 L-cut：让声音先于画面、或后于画面进场",
+  "brief": "画面和声音不必同时切。错开那么零点几秒，剪辑立刻从「生硬」变「会呼吸」。",
+  "tags": [
+   "J-cut",
+   "L-cut",
+   "声画错位",
+   "声音先行",
+   "分轨剪辑"
+  ],
+  "tldr": [
+   "J-cut：下一段的声音先响，画面后切过去 → 制造期待、自然引出下一场",
+   "L-cut：画面已切到下一镜头，上一段的声音还留着 → 承接余韵、不硬截断",
+   "声画错位的前提是分轨剪辑：把视频轨和音频轨解开，各自独立下刀"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>如果每次都是「画面一切、声音跟着一起咔」，看久了就像幻灯机配广播，特别机械。生活里其实不是这样：你还没走进房间，就先听见里面有人说话；人已经走了，声音还留在走廊回响。<strong>J-cut / L-cut</strong> 就是把这种「声音和画面不同步」的真实感还回去。</p><svg viewBox=\"0 0 560 160\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"11\">\n<text x=\"20\" y=\"22\" fill=\"#3ddc97\">J-cut（声音先进）</text><text x=\"300\" y=\"22\" fill=\"#3ddc97\">L-cut（声音后走）</text>\n<rect x=\"20\" y=\"34\" width=\"240\" height=\"20\" rx=\"3\" fill=\"#6ea8fe\" opacity=\"0.55\"/><text x=\"28\" y=\"48\" fill=\"#e7eaee\">画面 A</text>\n<rect x=\"150\" y=\"60\" width=\"110\" height=\"20\" rx=\"3\" fill=\"#f2b45c\" opacity=\"0.7\"/><text x=\"158\" y=\"74\" fill=\"#0b1016\">声音 B</text>\n<rect x=\"300\" y=\"34\" width=\"120\" height=\"20\" rx=\"3\" fill=\"#6ea8fe\" opacity=\"0.55\"/><text x=\"308\" y=\"48\" fill=\"#e7eaee\">画面 A</text>\n<rect x=\"355\" y=\"60\" width=\"185\" height=\"20\" rx=\"3\" fill=\"#f2b45c\" opacity=\"0.7\"/><text x=\"363\" y=\"74\" fill=\"#0b1016\">声音 A 延后</text>\n<rect x=\"420\" y=\"34\" width=\"120\" height=\"20\" rx=\"3\" fill=\"#6ea8fe\" opacity=\"0.55\"/><text x=\"428\" y=\"48\" fill=\"#e7eaee\">画面 B</text>\n<text x=\"20\" y=\"112\" fill=\"#8b94a1\">J：先听到下一段的人声/环境音，画面才切过去 → 制造期待、顺滑引入</text>\n<text x=\"20\" y=\"132\" fill=\"#8b94a1\">L：画面已切到 B，A 的声音还留着 → 承接余韵、不生硬截断</text>\n<text x=\"20\" y=\"150\" fill=\"#8b94a1\">口诀：声画错位，比「声画同时硬切」高级得多</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：用听觉引导注意力",
+    "html": "<p>命名来自时间线形状：在剪辑软件里，若音频轨的入点比视频轨早、整体像字母 <strong>J</strong>，就是 J-cut（声音先进）；若音频轨的出点比视频轨晚、像 <strong>L</strong>，就是 L-cut（声音后走）。</p><p>它有效的原理是<strong>听觉预期先于视觉</strong>：先听见下一个场景的开门声、车流声或某句台词，大脑已经预测「要切了」，画面再跟上时就不突兀；反过来，画面先切、旧声音延后几帧，给上一个情绪留了余韵，避免话被打断。两者也是对话剪辑的主力——拍 A 说话时给 B 一个倾听反应，用 J/L-cut 把声画错开，比「谁说话就拍谁」生动得多。</p>"
+   },
+   {
+    "type": "code",
+    "title": "两种接法的参数与场景",
+    "html": "<h4>J-cut（声音先行）</h4><ul><li>提前量：语音通常提前 <strong>0.3–0.8 秒</strong>；环境音可提前 1–2 秒铺底</li><li>适合：转场预告、下一段人物开口前、用声音吊胃口</li></ul><h4>L-cut（声音后走）</h4><ul><li>延后量：台词尾音/环境余响留 <strong>0.3–1 秒</strong></li><li>适合：对话反应镜头、情绪收尾、避免生硬掐断</li></ul><h4>操作前提</h4><p>时间线上先「解除视音频链接」，再把音频轨向左(J)或向右(L)拖出画面轨范围，最后修掉多余波形。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>错开幅度要克制：提前一两秒还行，提前半分钟观众会以为音画不同步出故障了。对话场景里，别让 A 的台词拖到 B 已经开始说，声音叠在一起听不清——要么错开的是环境音/呼吸声，要么确保语义不打架。<strong>先保证台词干净，再玩错位。</strong></p>"
+   }
+  ],
+  "order": 20
+ },
+ {
+  "id": "m_pacing",
+  "cat": "mcut",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "节奏与留白：平均镜头长度（ASL）怎么控制观众的呼吸",
+  "brief": "不是切得越快越燃。节奏是「张」与「弛」的 alternating，留白和快切一样重要。",
+  "tags": [
+   "节奏",
+   "ASL",
+   "平均镜头长度",
+   "留白",
+   "剪辑密度"
+  ],
+  "tldr": [
+   "节奏由镜头长度与剪辑密度决定，用 ASL（平均镜头长度）可量化：ASL 越短越紧张",
+   "全片一个节奏会疲劳，要靠「快—慢—留白」的起伏带出情绪曲线",
+   "留白不是失误：一个镜头多留一两秒，让情绪沉下来，往往比补三个镜头更有力"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>很多人以为「剪得密 = 有节奏」，于是全程快切，观众看得喘不过气，反而什么都没记住。真正的节奏像呼吸：有吸有呼。紧张处镜头短、切得密；动情处镜头长、甚至不动，让画面停在那儿给你时间感受。<strong>敢留白</strong>，是剪辑从熟练到成熟的标志。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：ASL 与剪辑密度曲线",
+    "html": "<p><strong>ASL（Average Shot Length，平均镜头长度）</strong>= 总时长 ÷ 镜头数，是衡量节奏最常用的量化指标：动作片/预告片 ASL 常只有 1–2 秒，文艺片可达 8–15 秒。更细的做法是画「<strong>剪辑密度曲线</strong>」：把每个镜头时长按时间轴排开，一眼看出哪里密、哪里疏，从而有意识地设计张力起伏，而不是凭感觉一路剪到底。</p><p>节奏不只是长短，还由<strong>画面内部运动</strong>（推拉摇移快慢）、<strong>音乐节拍</strong>（BPM 与卡点）、<strong>声音密度</strong>（对白/环境音/留静）共同决定。一个静止长镜头配安静环境音，和同样长的镜头配急促鼓点，节奏完全不同。留白（沉默、静止、空镜）之所以有力，是因为它制造了「期待落空」与情绪沉淀的空间。</p>"
+   },
+   {
+    "type": "code",
+    "title": "按段落设计 ASL 的参考表",
+    "html": "<table><tr><th>段落</th><th>参考 ASL</th><th>目的</th></tr><tr><td>开场 / 悬念</td><td>3–5s，渐短</td><td>建立信息与好奇</td></tr><tr><td>叙事推进</td><td>3–6s</td><td>清楚、不催</td></tr><tr><td>冲突 / 高潮</td><td>0.8–2s，渐密</td><td>拉高心率、制造紧迫</td></tr><tr><td>情绪 / 收束</td><td>6–12s 或长镜头</td><td>留白、让人回味</td></tr></table><p>自检：导出后把每个镜头时长记到表格，画出折线；若全片是一条平线，说明节奏没设计。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>短视频前 3 秒确实要快抓人，但接下来的高潮若还是同一密度，观众就麻了——<strong>对比才有节奏</strong>。别怕「这一秒什么都没发生」：人物一个眼神、一个沉默、一个空镜，多留一秒，情绪才进得去。唯一要避免的是「无意义的拖沓」：留白必须承载情绪或信息，否则就是没剪干净。</p>"
+   }
+  ],
+  "order": 21
+ },
+ {
+  "id": "m_sound_design",
+  "cat": "mcut",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "声音设计：环境音、音效、BGM 与对白的层次怎么摆",
+  "brief": "观众能原谅画质差，很难忍受声音糊。声音占了「一半的电影」，却最容易被新手忽略。",
+  "tags": [
+   "声音设计",
+   "对白",
+   "环境音",
+   "音效",
+   "BGM",
+   "响度"
+  ],
+  "tldr": [
+   "声音分四层：对白最优先、环境音铺真实感、音效点动作、BGM 定情绪，按重要性分音量",
+   "对白要干净清晰，BGM 在人说话时自动让位（闪避 ducking），别互相打架",
+   "别只留一条干巴人声：铺一层底噪/环境音，画面立刻「活」过来"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>把视频静音再看一遍，你会发现「好看」瞬间塌了一半。声音其实在偷偷干四件事：让人听清<strong>说了什么</strong>（对白）、告诉你<strong>这是在哪</strong>（环境音，风声、教室嘈杂）、强调<strong>发生了什么</strong>（音效，关门、脚步）、替你<strong>定心情</strong>（BGM）。新手常只留人声 + 一首从头放到尾的歌，听起来就「薄」。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：频段分工与响度标准",
+    "html": "<p>四层能同时清晰，靠的是<strong>频段与音量的分工</strong>：对白集中在人声主频（约 300Hz–3kHz），必须最靠前；BGM 尽量避开这个频段或用 EQ 挖个「中频坑」，并在有对白时压低 6–12dB（<strong>闪避 / ducking</strong>）；环境音铺在底层极低音量，负责填补「绝对安静」的假感；音效短促、点状，用来打动作落点。</p><p>还有<strong>响度标准化</strong>：不同平台有参考目标，网络视频常以约 <strong>−14 LUFS</strong>（部分平台 −16 LUFS）为准，峰值不超过 −1 dBTP 防爆音。用响度计统一后，各段素材音量才不会忽大忽小。</p>"
+   },
+   {
+    "type": "code",
+    "title": "混音层级与处理清单",
+    "html": "<table><tr><th>层级</th><th>优先级</th><th>处理</th></tr><tr><td>对白</td><td>最高</td><td>降噪、EQ 去浑浊、压缩、−6~−8dB 起调</td></tr><tr><td>音效</td><td>高</td><td>对齐动作落点、短促、别过响</td></tr><tr><td>BGM</td><td>中</td><td>对白处闪避、避开人声频段、淡入淡出</td></tr><tr><td>环境音</td><td>低</td><td>铺底 −25dB 左右、首尾延长避免断层</td></tr></table><ol><li>先清对白（降噪 → 高通切掉 80Hz 以下隆隆声 → 轻压缩）</li><li>铺环境音补「真空感」</li><li>点音效</li><li>最后进 BGM 并开自动闪避</li><li>总轨响度归一化到平台目标</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最大的坑是 BGM 盖过人声：宁可音乐小到「几乎注意不到」，也别让观众费力听台词。音量单位看 <strong>LUFS 不是波形高度</strong>，波形看着满不一定响。切镜头时环境音别跟着一刀断，首尾各延长半秒重叠，否则每切一下耳朵都「咯噔」一下。</p>"
+   }
+  ],
+  "order": 22
+ },
+ {
+  "id": "m_color_grade",
+  "cat": "mcut",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "调色流程：从一级校正到二级风格化，LUT 怎么用才不脏",
+  "brief": "调色不是套个滤镜。先把不同素材「拉齐」，再谈风格，顺序反了怎么调都花。",
+  "tags": [
+   "调色",
+   "一级校正",
+   "二级调色",
+   "LUT",
+   "示波器",
+   "色轮"
+  ],
+  "tldr": [
+   "先一级校正（把素材拉到统一、正确的曝光与白平衡），再二级风格化（定色调氛围）",
+   "LUT 是「预设映射表」，用在拉齐之后当起点，直接全套上去容易偏色、断层",
+   "用示波器看曝光/色度，别只靠眼睛：不同屏幕会骗人"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>拍了一天，上午阴天、下午出太阳、室内钨丝灯，三段素材放一起颜色乱七八糟。这时候先别急着套「电影感滤镜」，得先<strong>把它们拉到同一个基准</strong>——就像做饭先要把食材都洗净切齐，再放调料。<strong>拉齐</strong>叫一级校正，<strong>上风格</strong>叫二级调色，两步不能颠倒。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：从线性校正到风格映射",
+    "html": "<p><strong>一级校正（Primary）</strong>解决「对不对」：曝光、对比、白平衡、高光/阴影回收，目标是让所有镜头亮度、色温一致，肤色自然。工具是色轮/曲线 + <strong>示波器</strong>（波形图看亮度分布、矢量示波器看色相与饱和度），它比肉眼可靠，因为显示器、环境光都会骗人。</p><p><strong>二级调色（Secondary）</strong>解决「好不好看」：局部限定（只调天空、只提肤色、只压某色）、色调分离（阴影偏青、高光偏暖）、晕影与颗粒，建立统一视觉风格。<strong>LUT（Look-Up Table）</strong>本质是一张「输入色 → 输出色」的查找映射表：技术型 LUT 用来把 log 灰片正确还原（如 S-Log→Rec.709），风格型 LUT 用来套某种色调。两者差别很大，别拿风格 LUT 当还原用。</p>"
+   },
+   {
+    "type": "code",
+    "title": "标准调色顺序",
+    "html": "<ol><li><strong>素材归一化</strong>：log/raw 先套对应「转换 LUT」还原到标准色彩空间</li><li><strong>一级校正</strong>：先定曝光（不要裁掉高光/压死黑）、再校白平衡、再微调对比</li><li><strong>逐镜拉齐</strong>：用示波器把同场景各镜头亮度/色温对齐</li><li><strong>二级风格化</strong>：色调分离、局部压提、肤色保护</li><li><strong>上风格 LUT</strong>：不透明度降到 30–70% 当起点，再手调回 Pull</li><li><strong>收尾</strong>：晕影、轻微颗粒、输出前核对不同设备</li></ol><p>快捷键习惯：调完一镜用「复制调色 → 粘贴到同场景镜头」再逐镜微调，效率最高。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别把风格 LUT 拉到 100%： preset 是按别人的素材调的，直接套常出现肤色发橙、暗部发绿、天空断层。<strong>先拉齐再套、套完往回收</strong>。调色时盯肤色和白色——这两个一旦偏，整片就脏。手机/电脑屏幕色差大，重要成片至少在两个设备上过一眼，并确认导出色彩空间（Rec.709）别选错。</p>"
+   }
+  ],
+  "order": 23
+ },
+ {
+  "id": "m_visual_lang",
+  "cat": "mdirector",
+  "levelText": "基础",
+  "read": 7,
+  "title": "视听语言：画面和声音各自在替故事说什么话",
+  "brief": "导演不靠旁白讲道理，而是靠「让你看到什么、听到什么、看不到什么」把意思种进你脑子里。",
+  "tags": [
+   "视听语言",
+   "画面叙事",
+   "声音叙事",
+   "导演思维",
+   " Show don't tell"
+  ],
+  "tldr": [
+   "视听语言 = 用画面（构图/景别/光线/运动）和声音（对白/环境/音乐/静默）共同叙事，而不是靠台词直说",
+   "核心是「Show, don't tell」：情绪与事实尽量让观众自己从画面里读出来",
+   "画面给「看得见的事实」，声音补「看不见的心理与空间」，二者配合或故意错位都能造意义"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>同一句「他很失落」，笨办法是让角色对镜头说「我好失落」；导演办法是拍他一个人坐在空教室里，灯还没开，窗外人声渐远，镜头慢慢拉远。你没听到「失落」两个字，却全懂了。这就是<strong>视听语言</strong>：不把答案说破，而是把画面和声音摆好，让观众自己得出答案——自己读出来的，才最有力量。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：两套符号系统如何合力",
+    "html": "<p>视听语言由<strong>视觉</strong>与<strong>听觉</strong>两套系统组成，各有不可替代的分工。视觉侧：景别决定距离与情绪强度，构图决定谁被强调、谁被边缘化，光线与色彩定氛围，机位与运动定视角和态度，留白与遮挡决定「给不给你看」。听觉侧：对白推进信息，环境音建立真实空间，音乐点情绪，而<strong>静默</strong>往往比音乐更有压迫感。</p><p>两者关系有三种：<strong>声画同步</strong>（真实、稳妥）、<strong>声画对位/错位</strong>（声音与画面表达相反内容，制造反讽或深层含义，如画面喜庆、配乐悲凉）、<strong>声画分离</strong>（声音跨场搭桥，见 J/L-cut）。导演的功力，很大程度体现在「什么时候让画面说话、什么时候交给声音、什么时候故意让两者打架」。</p>"
+   },
+   {
+    "type": "code",
+    "title": "把「tell」改写成「show」的对照表",
+    "html": "<table><tr><th>直说（tell）</th><th>视听化（show）</th><th>用到的手段</th></tr><tr><td>他很紧张</td><td>不停搓手指、反复看表、咽口水</td><td>特写 + 动作细节</td></tr><tr><td>气氛很压抑</td><td>冷色调、窄构图、门缝里的一束光、几乎没声音</td><td>光线 + 构图 + 静默</td></tr><tr><td>时间过了很久</td><td>窗外光影移动、桌上咖啡从满到空</td><td>空镜 + 物件变化</td></tr><tr><td>两人疏远了</td><td>同框却隔得很远、中间隔着门框或人群</td><td>构图遮挡 + 距离</td></tr></table><p>练习：写一句带情绪的台词，强制不用任何对白/旁白，只用 3 个镜头把它拍出来。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>「Show don't tell」不是绝对禁令：交代时间地点、复杂背景信息时，一句简洁旁白或字幕反而高效，硬用画面铺半天会拖沓。关键是<strong>情绪和主题交给视听，事实信息可以直给</strong>。拍之前先问自己：这一段观众该「知道」什么、该「感受到」什么？前者用信息，后者用画面和声音。</p>"
+   }
+  ],
+  "order": 24
+ },
+ {
+  "id": "m_theme",
+  "cat": "mdirector",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "主题与立意：一部片子到底要让观众带走什么",
+  "brief": "技巧再好，没有立意也是空壳。先想清楚「一句话说尽是什么」，再决定每个镜头拍不拍。",
+  "tags": [
+   "主题",
+   "立意",
+   "母题",
+   "叙事动机",
+   "导演思维"
+  ],
+  "tldr": [
+   "主题不是题材（「拍校园」是题材，「成长就是不断告别」才是主题），要写成一句能被反驳的观点",
+   "立意决定取舍：每个镜头、每段音乐都要能回答「它在为主题服务吗」，答不上就删",
+   "主题靠人物选择和结局兑现，不靠旁白喊口号"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>别人问「你这片子拍啥」，答「拍我们社团招新」——那是<strong>题材</strong>，不是主题。主题是「你想让人看完之后心里冒出的一句话」，比如「热闹散场后，留下的才是真朋友」。题材是盒子，主题是盒子里那颗果子。没想清楚果子是什么就开拍，素材再漂亮也像一桌没主菜的席。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：主题如何落到人物与结构",
+    "html": "<p>主题之所以不能靠喊，是因为观众只在<strong>人物的选择与代价</strong>里真正相信一个道理。人物在两难中选了 A 而放弃 B，并为之付出代价，主题才被「演」出来，而不是「说」出来。结构上，主题常以<strong>母题</strong>反复出现：一个物件、一句话、一种构图在不同阶段以不同含义重现（开头是负担、结尾成了牵挂），观众自己会串起变化。</p><p>一个实用检验法：把主题写成一句「<strong>虽然……但是……</strong>」或带张力的判断句（如「虽然拼命追赶，但真正的变化发生在停下来的那一刻」）。若这句话太平、无法引发认同或反驳，说明还没挖到位。接着做<strong>取舍测试</strong>：逐个镜头问「删掉它，主题会不会弱一点」，不会的统统删。</p>"
+   },
+   {
+    "type": "code",
+    "title": "一页纸立意工作单",
+    "html": "<ol><li><strong>题材</strong>：一句话说清拍什么（人/事/场合）</li><li><strong>主题句</strong>：看完希望观众心里冒出哪一句？写成有张力的判断句</li><li><strong>人物欲望</strong>：主角想要什么？<strong>障碍</strong>是什么？</li><li><strong>关键选择</strong>：他在哪一刻必须二选一？选了什么、放弃了什么？</li><li><strong>代价与兑现</strong>：这个选择让他失去了什么、又得到了什么？结尾如何回应主题句？</li><li><strong>母题清单</strong>：用哪 1–2 个物件/句式/画面反复出现来串联？</li></ol><p>每个镜头存档命名时标一句「服务主题哪一条」，后期取舍会快得多。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最常见的坑是「主题贪多」：一个 3 分钟短片又想讲友谊、又想讲奋斗、还想致敬青春，结果每条都浅尝辄止。<strong>一个片子只钉一个主题</strong>，其余都是它的注脚。另一个坑是结尾用一句煽情字幕硬拔高——如果前面的人物选择没铺垫出这个主题，再点睛也会显得假、像喊口号。</p>"
+   }
+  ],
+  "order": 25
+ },
+ {
+  "id": "m_axis",
+  "cat": "mdirector",
+  "levelText": "核心",
+  "read": 7,
+  "title": "180° 轴线与空间连续性：为什么「跳轴」会让观众瞬间出戏",
+  "brief": "两个人说话，上一镜他在左、下一镜突然跑到右，明明没动，观众却懵了。背后是一条看不见的线。",
+  "tags": [
+   "180度轴线",
+   "越轴",
+   "空间连续性",
+   "关系轴线",
+   "运动轴线"
+  ],
+  "tldr": [
+   "轴线是连接两个主体（或运动方向）的假想线，机位必须保持在同侧 180° 内，左右关系才稳定",
+   "越过轴线叫「跳轴」，会让A/B左右对调、运动方向反转，观众瞬间迷失空间",
+   "真要越轴有正规方法：镜头越过轴线移动、插入中性镜头、或明确交代走位"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>想象 A 和 B 面对面聊天，你站在他俩连线的一侧看：A 在左、B 在右。只要你不绕到连线另一边去，怎么挪机位，A 都还在左、B 还在右。可一旦你绕到对面拍，画面里 A 就跑到右边、B 到左边了——观众明明没听说两人换座，却看到位置对调，脑子「咯噔」一下，这就是<strong>跳轴</strong>。</p><svg viewBox=\"0 0 560 160\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"11\">\n<line x1=\"60\" y1=\"80\" x2=\"500\" y2=\"80\" stroke=\"#f2b45c\" stroke-width=\"2\" stroke-dasharray=\"6 5\"/>\n<text x=\"280\" y=\"70\" text-anchor=\"middle\" fill=\"#f2b45c\">关系轴线（两人连线）</text>\n<circle cx=\"150\" cy=\"80\" r=\"14\" fill=\"#3ddc97\" opacity=\"0.3\" stroke=\"#3ddc97\"/><text x=\"150\" y=\"84\" text-anchor=\"middle\" fill=\"#e7eaee\">A</text>\n<circle cx=\"410\" cy=\"80\" r=\"14\" fill=\"#6ea8fe\" opacity=\"0.3\" stroke=\"#6ea8fe\"/><text x=\"410\" y=\"84\" text-anchor=\"middle\" fill=\"#e7eaee\">B</text>\n<g fill=\"#3ddc97\"><rect x=\"120\" y=\"20\" width=\"16\" height=\"10\" rx=\"2\"/><rect x=\"180\" y=\"28\" width=\"16\" height=\"10\" rx=\"2\"/><rect x=\"240\" y=\"24\" width=\"16\" height=\"10\" rx=\"2\"/></g>\n<text x=\"190\" y=\"16\" text-anchor=\"middle\" fill=\"#3ddc97\">✓ 同一侧机位：A 始终在左、B 始终在右</text>\n<g fill=\"#fb7185\"><rect x=\"330\" y=\"126\" width=\"16\" height=\"10\" rx=\"2\"/><rect x=\"390\" y=\"132\" width=\"16\" height=\"10\" rx=\"2\"/></g>\n<text x=\"370\" y=\"150\" text-anchor=\"middle\" fill=\"#fb7185\">✗ 越轴：左右对调，观众方向错乱</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：银幕方向感是怎么建立的",
+    "html": "<p><strong>轴线（axis of action / 180° line）</strong>是剪辑连续性的基石：对话场景是两人之间的「关系轴线」，运动场景是行进方向的「运动轴线」。机位锁在轴线一侧的半圆内拍，银幕空间就获得稳定的「左/右」「进/出」方向，观众据此在脑中搭出一张不自觉的空间地图。越轴会推翻这张地图：对话双方位置互换、车突然掉头、人明明朝右走却像朝左走。</p><p>但 180° 不是死规矩，越轴反而能制造刻意的失序（表现混乱、关系破裂）。正规越轴有四种：<strong>① 移动镜头越过轴线</strong>（用一个连续运动镜头带观众绕过去，亲眼看见换位）；<strong>② 中性镜头</strong>（机位正对轴线、人物正对镜头，没有左右指向，插在两镜之间做缓冲）；<strong>③ 空镜/特写插入</strong>（用一个无方向感的画面隔断）；<strong>④ 人物自己走位越过轴线</strong>（并拍出走的过程）。</p>"
+   },
+   {
+    "type": "code",
+    "title": "守住轴线 / 合法越轴速查",
+    "html": "<h4>拍摄时</h4><ul><li>在地面用胶带或记下「轴线在哪一侧」，全组机位守同侧</li><li>对话常用「过肩镜头（OTS）」成对拍：A 过 B 肩、B 过 A 肩，天然同侧</li></ul><h4>剪辑时若发现跳轴，三选一补救</h4><ol><li>删掉越轴的那个镜头，换同侧备用机位</li><li>中间插一个正面中性镜头或空镜做「隔断」</li><li>若素材只有越轴镜，水平镜像翻转（仅适用于无文字、无不对称背景的镜头）</li></ol><h4>刻意越轴</h4><p>配一个移动越轴镜头或走位交代，并让情绪/冲突与「空间失序」呼应。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最容易翻车的是「双人对话 + 临时加一个侧面机位」：图好看，却悄悄越了轴。拍前把轴线画在分镜上，比后期补救省十倍力气。多人对话（三人以上）可两两各定轴线，但别在同一段里连换两条相反的轴线。运动镜头（跑步、行车）同理：守住行进方向的「朝左/朝右」，观众才不会觉得人突然倒着走。</p>"
+   }
+  ],
+  "order": 26
+ },
+ {
+  "id": "m_shot_size",
+  "cat": "mdirector",
+  "levelText": "基础",
+  "read": 6,
+  "title": "景别的功能：远景、中景、特写各自在递什么信息",
+  "brief": "景别不是「拍多近」，是在替观众决定「此刻该看大局、看人、还是看一颗眼泪」。",
+  "tags": [
+   "景别",
+   "远景",
+   "中景",
+   "特写",
+   "景别序列"
+  ],
+  "tldr": [
+   "景别由远到近（远/全/中/近/特）是「环境 → 人物关系 → 动作 → 情绪 → 细节」的信息递进",
+   "越近越主观、越强情绪；越远越客观、越交代空间，一次组接靠景别变化制造节奏与重点",
+   "同一场景先给一个远景定空间，再切中近景，观众才不会「不知道人在哪」"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>景别就是「镜头离人多远」。站得远，看见整条街、知道这是在哪；走近点，看清两个人怎么互动；再近，看清表情；贴到脸上，连睫毛在抖都看得见。导演像带着观众的眼睛一步步<strong>走近</strong>：先给你地图，再带你进屋，最后凑到你耳边说句悄悄话。什么时候退、什么时候凑，就是叙事的呼吸。</p><svg viewBox=\"0 0 560 160\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"10\" text-anchor=\"middle\">\n<rect x=\"10\" y=\"20\" width=\"100\" height=\"90\" rx=\"6\" fill=\"#0c1015\" stroke=\"#3ddc97\"/><circle cx=\"60\" cy=\"70\" r=\"4\" fill=\"#3ddc97\"/><text x=\"60\" y=\"128\" fill=\"#3ddc97\">远景</text><text x=\"60\" y=\"144\" fill=\"#8b94a1\">交代环境</text>\n<rect x=\"120\" y=\"20\" width=\"100\" height=\"90\" rx=\"6\" fill=\"#0c1015\" stroke=\"#3ddc97\"/><circle cx=\"170\" cy=\"72\" r=\"9\" fill=\"#3ddc97\"/><text x=\"170\" y=\"128\" fill=\"#3ddc97\">全景</text><text x=\"170\" y=\"144\" fill=\"#8b94a1\">全身+空间</text>\n<rect x=\"230\" y=\"20\" width=\"100\" height=\"90\" rx=\"6\" fill=\"#0c1015\" stroke=\"#3ddc97\"/><circle cx=\"280\" cy=\"72\" r=\"15\" fill=\"#3ddc97\"/><text x=\"280\" y=\"128\" fill=\"#3ddc97\">中景</text><text x=\"280\" y=\"144\" fill=\"#8b94a1\">对话/动作</text>\n<rect x=\"340\" y=\"20\" width=\"100\" height=\"90\" rx=\"6\" fill=\"#0c1015\" stroke=\"#3ddc97\"/><circle cx=\"390\" cy=\"72\" r=\"24\" fill=\"#3ddc97\"/><text x=\"390\" y=\"128\" fill=\"#3ddc97\">近景</text><text x=\"390\" y=\"144\" fill=\"#8b94a1\">表情/情绪</text>\n<rect x=\"450\" y=\"20\" width=\"100\" height=\"90\" rx=\"6\" fill=\"#0c1015\" stroke=\"#3ddc97\"/><circle cx=\"500\" cy=\"72\" r=\"38\" fill=\"#3ddc97\" opacity=\"0.85\"/><text x=\"500\" y=\"128\" fill=\"#3ddc97\">特写</text><text x=\"500\" y=\"144\" fill=\"#8b94a1\">细节/强调</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：景别与心理距离、信息量",
+    "html": "<p>景别同时编码两层信息：<strong>空间信息量</strong>（越远包含的环境越多）与<strong>心理距离</strong>（越近越亲密、越有压迫感或代入感）。经典五档：远景交代环境与规模、 establishing shot 定场；全景展示人物全身与空间关系；中景（腰/膝以上）最适合对话与动作，是叙事主力；近景（胸以上）聚焦表情与情绪；特写放大细节（手、眼神、物件），起强调、隐喻、制造悬念的作用，大特写（眼睛/嘴唇）则极具主观张力。</p><p>一组的<strong>景别序列</strong>决定节奏：同景别连切多个镜头会显得平、跳（「同级剪」易露馅），常按「远→中→近」逐步逼近制造递进，或在对话中用「中景→过肩→特写」交替维持视觉变化。所谓「30° 法则」也与此相关：相邻两镜机的夹角与景别至少变一档，否则画面太像会被读成剪辑失误。</p>"
+   },
+   {
+    "type": "code",
+    "title": "常用景别与用途对照",
+    "html": "<table><tr><th>景别</th><th>取景范围</th><th>主要功能</th></tr><tr><td>远景</td><td>大环境、人很小</td><td>定场、交代规模、结尾抽离</td></tr><tr><td>全景</td><td>人物全身</td><td>展示姿态与空间关系</td></tr><tr><td>中景</td><td>膝/腰以上</td><td>对话、动作，叙事主力</td></tr><tr><td>近景</td><td>胸以上</td><td>表情、情绪代入</td></tr><tr><td>特写</td><td>面部局部/物件/手</td><td>强调、隐喻、悬念、转场锚点</td></tr></table><p>组接口诀：先远后近定空间，景别换档避同级，情绪高处上特写。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>短视频别一上来全是大头近景：观众连「这是在哪、几个人」都不知道，信息悬空。开篇给一个中/远景定场，再进近景。也别全程同景别平铺，画面会呆。特写要「有理由」——只在该强调的物件或情绪落点用，滥用的特写会让人分不清重点。</p>"
+   }
+  ],
+  "order": 27
+ },
+ {
+  "id": "m_pov",
+  "cat": "mdirector",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "视点与视角：主观、客观、上帝视角怎么操纵代入感",
+  "brief": "同一件事，用谁的眼睛看，决定了观众站哪一边、同情谁。视角是导演最隐蔽的立场。",
+  "tags": [
+   "视点",
+   "主观镜头",
+   "客观镜头",
+   "POV",
+   "上帝视角",
+   "越肩"
+  ],
+  "tldr": [
+   "客观视角（第三人称）让人旁观，主观 POV（第一人称）把观众塞进角色眼睛里，代入感最强",
+   "视点还暗含道德立场：让观众跟谁同视点，就更容易认同谁",
+   "越肩镜头在客观与主观之间，既看见说话人、又保留「我在对面」的在场感"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>打架的场面，如果架在远处平着拍，你像路过围观；如果镜头变成其中一人的眼睛，摇晃着、被人一拳逼近，你心跳立刻跟上。镜头「借谁的眼睛」，就在悄悄替你选位置：<strong>跟着谁，就容易同情谁</strong>。所以视角不只是技术，是立场。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：叙事视角与认同机制",
+    "html": "<p>影视视点可分三档：<strong>客观（零度/第三人称）</strong>——摄影机是隐形旁观者，观众看「发生的事」，理性、有距离；<strong>主观 POV（第一人称）</strong>——镜头即角色之眼，带他的晃动、视线高度与遮挡，代入与情绪最强，也常配合「角色看不到自己」制造盲点；<strong>越肩 / 过肩（over-the-shoulder）</strong>——越过 A 的肩膀看 B，既交代 B 的表情，又保留 A 的在场与反应，是对话戏平衡视点的主力。</p><p>还有「<strong>上帝视角 / 全知视角</strong>」：观众比角色知道得更多（如先看到门后有人、角色却推门而入），由此生出<strong>悬念与戏剧反讽</strong>；反之「观众比角色知道得少」则是悬疑。视点切换还能制造误导与反转：先让观众长期绑定某人 POV 建立共情，再揭示其不可靠，是最有力的叙事诡计之一。</p>"
+   },
+   {
+    "type": "code",
+    "title": "按叙事目标选视点",
+    "html": "<table><tr><th>想要的效果</th><th>视点选择</th></tr><tr><td>冷静交代、不站队</td><td>客观第三人称</td></tr><tr><td>强代入、紧张、沉浸</td><td>主观 POV（加手持晃动/视线高度）</td></tr><tr><td>对话平衡、带对方反应</td><td>越肩镜头成对使用</td></tr><tr><td>悬念、让观众替角色着急</td><td>上帝视角（观众知道、角色不知道）</td></tr><tr><td>反转、不可靠叙述</td><td>绑定单一 POV 后打破它</td></tr></table><p>规则：同一场对话，A 说话用「越 A 肩看 B」，B 说话用「越 B 肩看 A」，视点交替、轴线不破。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>POV 别乱切：一段戏里频繁在「客观」和「主观」之间跳，观众会分不清「这到底是谁在看」，代入感全毁。主观镜头要贴角色的<strong>真实视线高度与身体状态</strong>（坐着就低、醉了就晃），否则不像他的眼睛。想让观众同情谁，就把越肩和特写更多给「看着他」的那一侧。</p>"
+   }
+  ],
+  "order": 28
+ },
+ {
+  "id": "m_storyboard",
+  "cat": "mdirector",
+  "levelText": "核心",
+  "read": 7,
+  "title": "分镜脚本：开拍前把每个镜头画成可执行的一格",
+  "brief": "分镜不是画得多好看，是让摄影、灯光、剪辑在开拍前对「每个镜头到底拍什么」达成一致。",
+  "tags": [
+   "分镜脚本",
+   "故事板",
+   "镜头表",
+   "机位图",
+   "拍摄清单"
+  ],
+  "tldr": [
+   "分镜 = 把脚本拆成一个个镜头，每格写清景别、机位、运动、画面内容、台词/声音、时长",
+   "价值在「纸上先剪一遍」：开拍前就能发现逻辑漏洞、重复镜头和拍不到的画面，省现场时间",
+   "不会画画完全没关系，火柴人 + 箭头 + 文字标注就够，能沟通即可"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>很多人觉得分镜得会画画，其实完全不用。分镜就是<strong>把脑袋里的片子，一格一格摊在纸上给团队看</strong>：这一格拍全景、人从左边进；下一格切特写、手去开门；配一句什么声音、大概几秒。它最大的好处是「没花一分拍摄成本，就已经把片子预演、预剪了一遍」——发现不对，改张纸就行，不用重拍一整天。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：从文字到可执行镜头的转译",
+    "html": "<p>剧本是「文字」，分镜是「视听方案」，中间要做三件事：<strong>① 拆镜</strong>——把一段文字动作拆成若干个「一个镜头只能干一件事」的单元；<strong>② 定参数</strong>——每格标景别（远/全/中/近/特）、机位与轴线侧别、运镜（固定/推/拉/摇/移）、时长；<strong>③ 定声画</strong>——台词、环境音、音乐起止与转场方式（硬切/J-cut/匹配）。</p><p>专业分镜还会附一张<strong>俯视机位图</strong>（标出人物走位、轴线、各机位 A/B/C 与灯光方向），现场照着摆机器，谁都不会问「到底从哪边拍」。分镜的颗粒度按项目调：广告/剧情片逐镜画，活动/纪实只需列「必拍镜头清单 + 景别配比」，留现场机动。</p>"
+   },
+   {
+    "type": "code",
+    "title": "单格分镜表模板（可直接抄）",
+    "html": "<table><tr><th>镜号</th><th>景别/机位</th><th>运镜</th><th>画面内容</th><th>声音/台词</th><th>时长</th><th>转场</th></tr><tr><td>01</td><td>远景·轴线左</td><td>固定</td><td>教学楼全景，人从右侧入画</td><td>环境音：风、远处人声</td><td>3s</td><td>硬切</td></tr><tr><td>02</td><td>中景·过肩</td><td>缓慢推</td><td>A 看向门口，B 背影在前景</td><td>A：「他来了」</td><td>2.5s</td><td>J-cut</td></tr><tr><td>03</td><td>特写</td><td>固定</td><td>门把手被缓缓按下</td><td>音效：咔哒；BGM 起</td><td>1.5s</td><td>匹配剪</td></tr></table><h4>一格怎么画</h4><ol><li>方框定画幅，简单线条标人/物位置与朝向</li><li>箭头标运动方向与运镜</li><li>框外写镜号、景别、时长、声画备注</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别把分镜画成美术作业、耗掉两天：目的是<strong>沟通与预演</strong>，火柴人够了。也别排得太死、现场一点不改：纪实和突发场景要留「必拍清单」而非逐镜锁定。拍前务必按轴线把机位侧别标清楚，能提前消灭掉一大半后期跳轴的返工。</p>"
+   }
+  ],
+  "order": 29
+ },
+ {
+  "id": "m_mise_en_scene",
+  "cat": "mdirector",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "场面调度：机位、走位、视线匹配怎么一起服务叙事",
+  "brief": "一个场景里谁站哪、什么时候动、镜头怎么跟着走，合起来就是「调度」，它让画面自己讲故事。",
+  "tags": [
+   "场面调度",
+   "走位",
+   "视线匹配",
+   "构图",
+   "关系变化"
+  ],
+  "tldr": [
+   "场面调度 = 在同一场景内统筹人物走位、机位、构图与视线，用空间关系表达人物关系与情绪变化",
+   "人物靠近/远离、同框/分框、高/低位置，都是不用台词就能说清的关系变化",
+   "调度要服务叙事：关系转变时，让人物在画面里的距离/位置也跟着变"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>两个人从「生疏」到「和好」，不一定要写台词。可以让开头他俩隔着一整张长桌、各坐一头；中间慢慢挪到同一侧；结尾并肩靠在窗边看外面。<strong>人没说一句话，观众已经看懂关系近了</strong>。这种「用位置和走动讲关系」的本事，就是场面调度。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：把人物关系写进空间",
+    "html": "<p>「Mise-en-scène（场面调度）」原指「把一切摆进镜头里」，涵盖<strong>布景、灯光、服装、道具、演员走位与机位</strong>。其中与导演思维最相关的是<strong>走位（blocking）</strong>：人物在画面里的距离、朝向、高度与相对位置，都是关系的可视化。距离近=亲密或对抗，隔着障碍物=隔阂，居高临下=权力，背对=回避或决裂，同框共享一个空间=同盟，分处两镜=割裂。</p><p>调度与<strong>视线匹配（eyeline match）</strong>配合：A 看向画外某点，下一镜给出他看的 B，且 B 的位置与视线方向与前一镜吻合，观众才相信两人在同一空间对视。高级的调度会在一个连续镜头里让人物走过不同位置，<strong>光靠走位就完成情绪转折</strong>（如从门边走到光里 = 从犹豫到下定决心），这正是长镜头魅力的来源。</p>"
+   },
+   {
+    "type": "code",
+    "title": "用调度表达关系的设计表",
+    "html": "<table><tr><th>关系/情绪</th><th>走位与构图</th></tr><tr><td>亲密、同盟</td><td>靠近、并肩、同一方向、共享前景</td></tr><tr><td>隔阂、冷战</td><td>拉远、中间隔门框/桌/人群、分框</td></tr><tr><td>权力、压制</td><td>一人居高、另一人仰视；一人占据大半画幅</td></tr><tr><td>对峙、冲突</td><td>面对面、轴线两侧、近距对切</td></tr><tr><td>关系转变</td><td>让距离/高低在镜头内连续变化，与台词同步</td></tr></table><p>排练时先「走位不带机」，把人与人的距离关系走顺，再架机位找角度。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别让人物「为动而动」：每次移动都要有动机（去拿东西、躲开目光、靠近对方），否则像在背舞台剧。走位变化时同步检查<strong>轴线与视线</strong>，一挪位置就容易越轴、眼神对不上。活动/纪实没法精确调度，但至少可以安排「站哪、朝哪、谁在哪一侧」，并主动抓人物自然靠近或分开的瞬间。</p>"
+   }
+  ],
+  "order": 30
+ },
+ {
+  "id": "m_long_take",
+  "cat": "mdirector",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "长镜头与镜头内部调度：一个镜头不切，靠什么留住观众",
+  "brief": "不剪，反而更难。一个镜头内要把视线、节奏、信息全都安排好，这是导演的「硬功夫」。",
+  "tags": [
+   "长镜头",
+   "景深",
+   "内部调度",
+   "巴赞",
+   "一镜到底"
+  ],
+  "tldr": [
+   "长镜头靠「镜头内部的运动与调度」制造张力，而不是靠切换，保留时空的完整与真实感",
+   "大景深让前中后景都清晰，观众能自己选择看哪，信息更丰富、更可信",
+   "长镜头不等于炫技：要有明确的视线引导与节奏变化，否则就是「扛着机器发呆」"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>普通片子靠「切」来换视角、带节奏；长镜头偏不切，让摄影机一个人从头走到尾。厉害在哪？它不替你决定看哪，而是把一整个真实时空摊开，你自己去扫、去发现——那种「我像真的站在现场」的沉浸感，是切碎了给不了的。但也更险：镜头里每一秒都得有看点，一点没安排好就露怯。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：时空完整性与内部节奏",
+    "html": "<p>长镜头理论的代表巴赞认为，蒙太奇把现实切碎、替观众下判断，而<strong>长镜头 + 大景深</strong>保留现实的「暧昧与完整」，把选择权交还观众。技术上它依赖两样：<strong>大景深</strong>（小光圈 + 广角 + 对焦在超焦距附近，让前中后景同时清晰，观众视线可在多层间游走）与<strong>内部调度</strong>（靠人物走位、机位推拉摇移、前景遮挡与景别变化，在「不切」的前提下完成「远→近」「全局→重点」的转换）。</p><p>所以长镜头内部依然有「剪辑感」：一次缓慢推近就是一次「软切」，一个人从前景走过挡住镜头再让开，就是一次天然的「遮挡转场」。张力来自<strong>镜头内的变化</strong>（距离、光线、位置、关系的连续演变），而非外部剪切。明星镜头（如跟踪人物穿过数个房间、场景层层展开）本质都是「把一整段蒙太奇藏进一个连续运动里」。</p>"
+   },
+   {
+    "type": "code",
+    "title": "设计一条长镜头的检查清单",
+    "html": "<ol><li><strong>起始帧给什么</strong>：定场信息或悬念锚点</li><li><strong>视线怎么引</strong>：靠运动、光线、人物朝向或前景引导，别让观众不知看哪</li><li><strong>内部节奏</strong>：规划 2–3 个变化点（靠近、转折、揭示），避免匀速平推到底</li><li><strong>景深与焦点</strong>：需要多层信息用大景深；需要转移重点可「移焦（rack focus）」</li><li><strong>结束帧落哪</strong>：情绪或信息要收在一个明确落点，再接下一镜</li><li><strong>退路</strong>：现场一定补拍「切碎版」备用机位，长镜头一条过不了还有得救</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别为炫「一镜到底」硬上：如果这段用三个中近景切更清楚、更有力，就别扛着稳定器苦走二十秒。长镜头最怕<strong>匀速、平淡、没焦点</strong>——一定要设计镜头内部的距离或关系变化。技术上提前排走位、试焦点、定好步速与呼吸，必要时用稳定器/滑轨保证平滑，并记得录一条干净的环境/同期声。</p>"
+   }
+  ],
+  "order": 31
+ },
+ {
+  "id": "m_structure",
+  "cat": "mdirector",
+  "levelText": "核心",
+  "read": 7,
+  "title": "叙事结构：起承转合与「三幕式」在短片里的压缩用法",
+  "brief": "素材再好，排不对顺序就是一盘散沙。结构决定观众什么时候被钩住、什么时候被release。",
+  "tags": [
+   "叙事结构",
+   "三幕式",
+   "起承转合",
+   "铺垫",
+   "高潮",
+   "叙事弧"
+  ],
+  "tldr": [
+   "三幕式 = 建置（铺人物与目标）→ 对抗（障碍升级、冲突）→ 解决（高潮与落点），是最通用的骨架",
+   "起承转合是它的中式表达：起=设、承=推、转=变、合=收",
+   "短片/短视频要「早进冲突」：铺垫压到最短，把最抓人的矛盾前置，别慢慢热身"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>一个好故事像坐过山车：先慢慢爬升让你入座（铺垫），到顶猛地俯冲（冲突升级），最刺激那一秒（高潮），再缓缓刹回站台（收尾）。太早俯冲观众没准备好，爬升太久又无聊。三幕式/起承转合，说的就是这台过山车<strong>先爬多高、在哪冲、怎么刹</strong>。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：三幕式与关键情节点",
+    "html": "<p>经典<strong>三幕式</strong>：第一幕「建置」约 25%——交代谁、想要什么、什么触发了故事（激励事件）；第二幕「对抗」约 50%——目标受阻，障碍层层加码，人物被迫成长，中点常有一次反转；第三幕「解决」约 25%——最终对决/抉择（高潮）与结局余韵。两个分界点叫「<strong>情节点</strong>」：第一情节点把主角推离日常、踏上旅程，第二情节点把他逼入不能再退的绝境。</p><p>中式「<strong>起承转合</strong>」与之呼应：起（设情境与人物）、承（顺着推进、积累）、转（关键转折、出乎意料）、合（回收主题、给落点）。短视频/活动片的压缩诀窍是<strong>把「起」压到极短</strong>：前 3–5 秒先抛冲突或最精彩结果（「钩子」），再回补背景，把传统顺序折成「结果前置 + 倒叙/插叙」，以防观众划走。</p>"
+   },
+   {
+    "type": "code",
+    "title": "3 分钟短片的时间分配模板",
+    "html": "<table><tr><th>段落</th><th>时间</th><th>要完成的事</th></tr><tr><td>钩子（前置）</td><td>0–5s</td><td>抛最抓人的画面/矛盾/结果</td></tr><tr><td>起·建置</td><td>5–30s</td><td>谁、想要什么、触发事件</td></tr><tr><td>承·推进</td><td>30s–1m40s</td><td>障碍 1、2，逐步升级</td></tr><tr><td>转·中点反转</td><td>~1m40s</td><td>一次出乎意料，局势改变</td></tr><tr><td>高潮·抉择</td><td>1m40s–2m30s</td><td>最关键的选择与代价</td></tr><tr><td>合·落点</td><td>2m30s–3m</td><td>回应主题，留余味</td></tr></table><p>自检：把每段一句话写在卡片上排开；若某段删掉故事照样成立，那段就是冗余。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最常见的毛病是「铺垫太长、高潮太赶」：前 1 分钟还在交代背景，最后 10 秒草草收尾。宁可少交代信息，也要给高潮留足时间。另一个坑是「只有事件没有转折」：一路顺到底不叫故事，叫流水账——一定要在「转」里让局势或人物发生变化。活动纪实片不必套完整戏剧弧，但至少要有「缘起 → 过程起伏 → 成果与回响」的起承转合。</p>"
+   }
+  ],
+  "order": 32
+ },
+ {
+  "id": "m_emotion_arc",
+  "cat": "mdirector",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "情绪曲线与全片节奏：哪里该憋、哪里该放",
+  "brief": "结构管「发生什么」，情绪曲线管「观众什么时候该紧张、什么时候该松一口气」。两张图要一起画。",
+  "tags": [
+   "情绪曲线",
+   "张力",
+   "节奏设计",
+   "张弛",
+   "高点"
+  ],
+  "tldr": [
+   "情绪曲线把全片的紧张/情绪强度画成一条线，设计成「渐升—起伏—高点—回落」，而非一路平推",
+   "张弛对比才有节奏：高潮前先压低、留白，才衬得起爆发",
+   "情绪由画面、剪辑密度、声音、音乐共同抬升，要用多种手段同向发力"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>一首歌如果从头到尾都是一个音量，再好听也催眠；片子也一样。得有平缓铺垫、一点点吊起来、到最狠的地方炸开、最后慢慢落下让人喘口气。把这条「什么时候紧、什么时候松」画成一条线，就是<strong>情绪曲线</strong>。它和结构图是搭档：结构管「讲什么」，曲线管「观众此刻该是什么心情」。</p><svg viewBox=\"0 0 560 170\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"10\">\n<line x1=\"30\" y1=\"140\" x2=\"530\" y2=\"140\" stroke=\"#262d38\"/><line x1=\"30\" y1=\"20\" x2=\"30\" y2=\"140\" stroke=\"#262d38\"/>\n<path d=\"M30 120 Q90 118 140 100 T250 78 T350 40 T430 28 T530 108\" fill=\"none\" stroke=\"#3ddc97\" stroke-width=\"2.5\"/>\n<path d=\"M30 120 Q90 118 140 100 T250 78 T350 40 T430 28 T530 108 L530 140 L30 140 Z\" fill=\"#3ddc97\" opacity=\"0.08\"/>\n<g fill=\"#8b94a1\"><text x=\"60\" y=\"156\">铺垫</text><text x=\"170\" y=\"156\">发展</text><text x=\"290\" y=\"156\">冲突升级</text><text x=\"410\" y=\"156\">高潮</text><text x=\"495\" y=\"156\">回落</text></g>\n<text x=\"30\" y=\"14\" fill=\"#f2b45c\">情绪张力</text>\n<text x=\"530\" y=\"14\" text-anchor=\"end\" fill=\"#8b94a1\">时间 →</text>\n</g></svg>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：张力如何被多手段叠加",
+    "html": "<p>情绪曲线（tension arc）描述观众心理张力随时间的变化。经典形态是<strong>阶梯式上升 + 一次主高峰 + 收束回落</strong>：每次小冲突把张力抬高一档，中间用「缓冲段」（留白、日常、舒缓音乐）短暂放下，为下一波蓄力；主高潮前常刻意「憋一下」（静默、慢镜、长镜头），落差越大爆发越有力。</p><p>张力由多个通道<strong>同向叠加</strong>：剪辑密度（ASL 变短）、镜头运动（推近/手持晃动）、景别（逼近特写）、声音（音乐渐强、低频压迫、静默骤停）、光线色彩（转冷/对比加大）、表演强度。反过来，放（release）就是这些通道一起往回撤。导演思维的关键，是<strong>先定曲线再拍再剪</strong>，让每个部门往同一个情绪目标使劲，而不是各剪各的、全片一个温度。</p>"
+   },
+   {
+    "type": "code",
+    "title": "情绪曲线设计工作表",
+    "html": "<ol><li>横轴按时间段分段（如每 30 秒一格），纵轴标张力 1–5</li><li>每段填「目标张力分」与「决定性手段」：景别 / 剪辑密度 / 声音 / 光线各怎么配合</li><li>标出全片唯一的「主高点」在哪一段，前后是否有压低与缓冲</li><li>检查：是否至少有两处「张→弛」的起伏？若一路平直或一路紧绷，重排</li></ol><h4>抬张力 / 放张力的手段对照</h4><table><tr><th>通道</th><th>抬（张）</th><th>放（弛）</th></tr><tr><td>剪辑</td><td>ASL 变短、快切</td><td>长镜头、留白</td></tr><tr><td>景别/运动</td><td>推近、手持、特写</td><td>拉远、固定、远景</td></tr><tr><td>声音</td><td>音乐渐强、节奏密、低频</td><td>静默、单一环境音</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最常见的错是「全程高能」：怕观众走，从头紧到尾，结果没有高点、也累。要有意识地<strong>敢在中间放慢</strong>，观众松下来，下一波才接得住。另一个错是各通道打架：画面在煽情、音乐却欢快，情绪直接抵消（除非是刻意反讽）。剪完把声音关掉看一遍，再只听声音一遍，分别检查两条曲线是否都在按设计走。</p>"
+   }
+  ],
+  "order": 33
+ },
+ {
+  "id": "m_film_analysis",
+  "cat": "mdirector",
+  "levelText": "基础",
+  "read": 7,
+  "title": "拉片：把一部好片子拆成能复用的镜头与声画表",
+  "brief": "看一百遍不如拉一遍。拉片是把别人的功夫拆成零件，变成自己下次能直接抄的方法。",
+  "tags": [
+   "拉片",
+   "镜头表",
+   "视听分析",
+   "逐镜拆解",
+   "学习方法"
+  ],
+  "tldr": [
+   "拉片 = 逐镜头记录一部片子的景别、机位、运动、时长、声音、转场与叙事作用，把「好看」翻译成「怎么做到的」",
+   "重点不是抄内容，是总结一下「手法」：他怎么开场、怎么转场、怎么抬情绪、怎么收尾",
+   "一次只拉 1–3 分钟的高光段落，配 ASL 与声画对位标注，比泛泛看全片有效十倍"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>刷到一条特别抓人的片子，光说「好厉害」没用，得把它<strong>拆开</strong>：第一秒为什么先给这个画面？第几个镜头开始上音乐？每次转场是怎么接的？把它一格一格记下来，你会发现「厉害」其实是由一堆具体选择堆出来的——而这些选择，下次你也能用。这就是拉片，最便宜也最有效的进步方式。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：从「感受」到「可复用手法」",
+    "html": "<p>拉片的核心是把直觉层面的「好看」转译成可操作的参数。逐镜记录这些维度：<strong>镜号、时长、景别、机位/轴线、运镜、画面内容、对白/环境音/音乐、剪辑点与转场、叙事功能</strong>。统计后能看出很多门道：这段的 ASL 是多少、什么时候开始变密、音乐在哪个情节点切入、转场用硬切还是匹配、对话戏的越肩怎么交替。</p><p>再往上一步是<strong>声画对位图谱</strong>：把环境音、对白重叠、音乐起止画在时间轴上，与画面并排对照，能看清导演怎么用声音先于画面引导情绪。拉片的产出不是复刻别人，而是沉淀成自己的「<strong>手法库</strong>」：开场怎么钩人、冲突怎么升级、情绪怎么落——攒够几十条，自己拍时就有存货可调。</p>"
+   },
+   {
+    "type": "code",
+    "title": "一页拉片表模板",
+    "html": "<table><tr><th>镜号</th><th>时长</th><th>景别/机位</th><th>运镜</th><th>画面</th><th>声音</th><th>转场/作用</th></tr><tr><td>01</td><td>2.0s</td><td>远景·轴线左</td><td>固定</td><td>空教室、光斜射</td><td>环境音、无音乐</td><td>硬切·定场</td></tr><tr><td>02</td><td>1.2s</td><td>特写</td><td>缓推</td><td>手指停在键盘上</td><td>BGM 单音进入</td><td>动作剪·起悬念</td></tr></table><h4>拉完要回答的 5 个问题</h4><ol><li>这段的 ASL 怎么变化？和情绪起伏是否同步？</li><li>转场主要靠什么（硬切/匹配/声音桥）？</li><li>音乐在哪一秒进、哪一秒停？之前是静默还是环境音？</li><li>景别序列怎么走？高潮用了什么景别？</li><li>哪 1–2 个手法我下次能直接用？记进手法库</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别贪多拉整部两小时电影：先挑<strong>1–3 分钟的高光段落</strong>逐镜拉，收益最高。也别只记「拍了什么」，要记「<strong>为什么这么拍、起了什么作用</strong>」，否则只是复述剧情。拉完一定要动手模仿一版（同结构换个题材重拍），看不懂的地方一拍就暴露，这步最关键。</p>"
+   }
+  ],
+  "order": 34
+ },
+ {
   "id": "m_design4",
-  "order": 13,
+  "order": 35,
   "cat": "mdesign",
   "levelText": "基础",
   "read": 6,
@@ -5736,7 +6718,7 @@
  },
  {
   "id": "m_cmyk_rgb",
-  "order": 14,
+  "order": 36,
   "cat": "mdesign",
   "levelText": "进阶",
   "read": 6,
@@ -5779,7 +6761,7 @@
  },
  {
   "id": "m_ps_core",
-  "order": 15,
+  "order": 37,
   "cat": "mdesign",
   "levelText": "进阶",
   "read": 8,
@@ -5821,9 +6803,96 @@
   ]
  },
  {
-  "id": "m_ai_image",
-  "order": 16,
+  "id": "m_type_hierarchy",
   "cat": "mdesign",
+  "levelText": "基础",
+  "read": 6,
+  "title": "字体与排版层级：字重、字号、行距如何建立阅读秩序",
+  "brief": "一张图里所有字都一样大，等于没排。层级就是替读者决定「先看哪、后看哪、哪些可以不看」。",
+  "tags": [
+   "字体层级",
+   "字号",
+   "字重",
+   "行距",
+   "对比"
+  ],
+  "tldr": [
+   "层级靠「对比」建立：主标题最大最重，正文次之，注释最小最淡，一般控制在 3 档以内",
+   "中文正文行距约 1.5–1.8 倍字号、字距略收紧；英文段落左对齐比居中更好读",
+   "字号差要「明显」（如 1.618 倍或跨档 jump），差一点点反而显得像没排齐"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>打开一张海报，如果标题、副标题、正文、落款全都一样大，你眼睛会不知道往哪放，得从头到尾慢慢猜哪句重要。排版层级就是给文字分「等级」：最重要的一句话用最大最粗的字先砸过来，次要信息小一号，细节再小一号、颜色淡一点。<strong>读者三秒内的视线顺序，是你排出来的，不是他自己找的。</strong></p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：对比、节奏与阅读动线",
+    "html": "<p>层级本质是<strong>制造可感知的差异</strong>，维度包括字号、字重（粗细）、颜色/明度、字距、位置与留白。差异必须「跨得够明显」：字号只差 2px 会被当成没对齐的失误，跨档（如 14→20→32px 或按 1.5–1.618 倍放大）才被读成「有意的等级」。一屏内层级不宜超过 3–4 档，档位太多等于没有层级。</p><p>中文排版的关键参数：<strong>行距</strong>约字号的 1.5–1.8 倍（字密、方块字需要更多呼吸），<strong>字距</strong>正文可略收紧、大标题适度放松；正文每行车数约 25–40 字最舒适。<strong>对齐</strong>建立秩序感，左对齐最稳、居中适合短标题与仪式感、两端对齐易在中文里拉出难看的字间距。留白不是浪费，是让层级「透气」、让重点被孤立出来。</p>"
+   },
+   {
+    "type": "code",
+    "title": "常用字号层级配方（可直接套）",
+    "html": "<h4>公众号封面 / 海报（相对比例）</h4><table><tr><th>层级</th><th>字号</th><th>字重</th><th>要点</th></tr><tr><td>主标题</td><td>1 档(最大)</td><td>Bold/Heavy</td><td>一句、最多两行，可压字距</td></tr><tr><td>副标题</td><td>主标题的 ~55%</td><td>Medium</td><td>补充信息，色稍淡</td></tr><tr><td>正文/说明</td><td>副标题的 ~70%</td><td>Regular</td><td>行距 1.6，左对齐</td></tr><tr><td>角标/落款</td><td>最小</td><td>Regular</td><td>低对比而不消失</td></tr></table><h4>自检三问</h4><ol><li>眯起眼看，最先跳出来的是不是主标题？</li><li>相邻两档字号是否一眼分得出大小？</li><li>把所有文字设成同一灰阶，层级还成立吗？（检验是否只靠颜色撑层级）</li></ol>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>最常见的坑是「全靠放大」：字不够醒目就一味加字号，塞不下又硬缩，破坏版式。也别在同一行混用三四种字体，<strong>一个作品最多两套字</strong>（一套标题、一套正文，或同族不同字重）。中文别直接用西文字体的默认行距，务必手动调到 1.5 倍以上。导出前缩到手机尺寸看一眼，层级在小屏上还分得清才算过关。</p>"
+   }
+  ],
+  "order": 38
+ },
+ {
+  "id": "m_color_system",
+  "cat": "mdesign",
+  "levelText": "进阶",
+  "read": 6,
+  "title": "配色体系：主色、辅助色、点缀色与对比度的克制用法",
+  "brief": "配色不是挑几个好看的颜色，是分配「谁主导、谁陪衬、谁点睛」，比例一乱整张就花。",
+  "tags": [
+   "配色",
+   "主色",
+   "辅助色",
+   "点缀色",
+   "60-30-10",
+   "对比度"
+  ],
+  "tldr": [
+   "经典配比 60-30-10：主色占约 60%、辅助色 30%、点缀色仅 10%，点缀色一多就乱",
+   "颜色靠色相环关系组织（邻近色稳、互补色跳），别凭感觉随手凑",
+   "文字与背景对比度要够（正文建议 ≥4.5:1），好看之前先保证看得清"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>很多人配色是「觉得这个蓝好看、那个橙也好看，全放上去」，结果像打翻颜料盒。会配色的人先定一个<strong>主角色</strong>占大面积，再找个<strong>配角色</strong>陪着，最后只撒一点点<strong>点睛色</strong>把视线钉到最关键的按钮或标题上。比例大概是 6:3:1——点睛色贪多，整张就俗了。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：色相关系与可访问对比度",
+    "html": "<p>配色先定<strong>色相关系</strong>：邻近色（色相环相邻 30–60°）和谐统一、最稳；互补色（相对 180°）对比强烈、适合点睛但要降饱和度免刺眼；三角色丰富但需要严格控制比例。定色时用 HSL 统一调：先定主色的色相 H，辅助色取邻近或互补并降饱和，点缀色提高饱和/明度做焦点；再把明度拉开层次，避免「同明度不同色」糊在一起。</p><p><strong>对比度</strong>是可读性底线：正文文字与背景的对比度建议不低于 <strong>4.5:1</strong>（大标题 ≥3:1），可用对比度检测工具核验。深色背景上别用纯黑字、浅底别用亮黄字。整套视觉还应跨媒介一致：同一品牌在海报、封面、推文里用同一组色值（记下 HEX/RGB），才形成辨识度。</p>"
+   },
+   {
+    "type": "code",
+    "title": "从零搭一套配色的步骤",
+    "html": "<ol><li><strong>定主色</strong>：按情绪选一个色相（科技=蓝/青，活力=橙，沉稳=墨绿），占约 60%</li><li><strong>定辅助色</strong>：取邻近色或中性灰，降饱和，占约 30%</li><li><strong>定点缀色</strong>：取主色互补色、提饱和，只占约 10%，用在最想让人点的地方</li><li><strong>拉明度</strong>：加一深一浅做背景与文字，保证正文对比度 ≥4.5:1</li><li><strong>记色卡</strong>：把 4–5 个 HEX 值存成色板，全项目统一调用</li></ol><h4>快速安全组合</h4><p>深色底 #0c1015 + 主色青绿 #3ddc97 + 辅助蓝 #6ea8fe + 点缀琥珀 #f2b45c（点缀仅用于关键强调）。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别用纯黑 #000 配纯白 #fff：对比过猛、观感生硬，用近黑近白更舒服。渐变别一次混三四个色相，容易脏；同色相不同明度的渐变最干净。做封面/海报时先看<strong>缩略图</strong>：小尺寸下主色是否主导、点缀是否还醒目，比放大看更能暴露配色失衡。</p>"
+   }
+  ],
+  "order": 39
+ },
+ {
+  "id": "m_ai_image",
+  "order": 40,
+  "cat": "mai",
   "levelText": "进阶",
   "read": 7,
   "title": "AI 辅助生图：三条死线与「AI 出图、后期加字」的分工",
@@ -5864,387 +6933,608 @@
   ]
  },
  {
-  "id": "m_news_lead",
-  "order": 17,
-  "cat": "mwrite",
-  "levelText": "基础",
-  "read": 6,
-  "title": "新闻稿结构与导语五要素：全篇最重要的一段怎么落笔",
-  "brief": "读者往往只看第一段就决定要不要往下读。导语把五要素一次说清，全文就立住了，最忌「金秋十月、丹桂飘香」。",
+  "id": "m_diffusion",
+  "cat": "mai",
+  "levelText": "底层",
+  "read": 8,
+  "title": "扩散模型原理：AI 生图是怎么从一堆噪声里「长」出画面的",
+  "brief": "不背公式也能懂：先学会把图一步步搅成雪花，再反过来把雪花一步步擦回一张画。",
   "tags": [
-   "新闻稿",
-   "导语",
-   "五要素",
-   "倒金字塔"
+   "扩散模型",
+   "Diffusion",
+   "去噪",
+   "潜空间",
+   "U-Net"
   ],
   "tldr": [
-   "新闻稿四段式：标题 → 导语 → 主体 → 结尾，主体按重要性递减（倒金字塔）",
-   "导语第一段说清五要素：何时、何地、何人、何事、何以，全篇最重要",
-   "导语不要抒情，「金秋十月、丹桂飘香」直接删掉改成事实"
+   "训练 = 往真图上不断加噪，让模型学会「每一步该去掉多少噪声」；生成 = 从纯噪声反向一步步去噪",
+   "文字通过文本编码器（CLIP/T5）变成「引导信号」，每一步告诉模型往哪种画面去噪",
+   "在潜空间（Latent）里做去噪而非像素级，才够快——这就是 Stable Diffusion 的核心提速"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>新闻稿不是散文，读者没时间等你铺垫。第一段就该把「什么时候、在哪、谁、干了啥、为什么」一口气交代清楚，这叫<strong>导语</strong>。后面的内容按重要性从高到低排：先主要环节、再领导讲话要点、再具体内容、最后参与者反响。哪怕读者只看了第一段，也已经知道了核心信息。</p>"
+    "html": "<p>想象一张照片被不断撒上雪花点，撒到最后变成一屏纯雪花，谁都认不出原样。如果我们训练一个特别会「擦雪花」的助手：给它看「加了点雪花的图 + 一句文字描述」，让它学着把雪花擦掉一点、往描述的方向还原。用的时候，先给它一屏纯雪花，再告诉它「我要一只戴墨镜的猫」，它就一步、一步、再一步地把雪花擦成那只猫。<strong>AI 生图不是「拼贴素材」，是「从噪声里长出来」。</strong></p><svg viewBox=\"0 0 560 130\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"10\" text-anchor=\"middle\">\n<rect x=\"10\" y=\"24\" width=\"92\" height=\"64\" rx=\"6\" fill=\"#1a2230\"/><text x=\"56\" y=\"58\" fill=\"#8b94a1\">纯噪声</text><text x=\"56\" y=\"74\" fill=\"#fb7185\">t=T</text>\n<text x=\"114\" y=\"60\" fill=\"#3ddc97\">→</text>\n<rect x=\"126\" y=\"24\" width=\"92\" height=\"64\" rx=\"6\" fill=\"#2a3a4a\"/><text x=\"172\" y=\"58\" fill=\"#8b94a1\">去噪</text><text x=\"172\" y=\"74\" fill=\"#f2b45c\">逐步</text>\n<text x=\"230\" y=\"60\" fill=\"#3ddc97\">→</text>\n<rect x=\"242\" y=\"24\" width=\"92\" height=\"64\" rx=\"6\" fill=\"#3a5560\"/><text x=\"288\" y=\"58\" fill=\"#8b94a1\">显轮廓</text><text x=\"288\" y=\"74\" fill=\"#6ea8fe\">+文字引导</text>\n<text x=\"346\" y=\"60\" fill=\"#3ddc97\">→</text>\n<rect x=\"358\" y=\"24\" width=\"92\" height=\"64\" rx=\"6\" fill=\"#3ddc97\" opacity=\"0.7\"/><text x=\"404\" y=\"58\" fill=\"#04120c\">清晰图</text><text x=\"404\" y=\"74\" fill=\"#04120c\">t=0</text>\n<text x=\"280\" y=\"112\" fill=\"#8b94a1\">每一步都问「往哪挪一点，能更像提示词描述的画面？」——重复几十步</text>\n</g></svg>"
    },
    {
     "type": "deep",
-    "title": "底层：为什么是「倒金字塔」",
-    "html": "<p>倒金字塔结构把最关键的事实放在最前，是给<strong>删改和速读</strong>留余地：编辑从末尾往前砍，砍掉任何一段都不损失核心信息；手机端读者划两屏就走，最重要的在最上面才不会白写。五要素（5W）则是一条「信息完整性检查表」——缺了哪个，读者就会卡住或脑补。抒情开头之所以要删，是因为它占掉了最黄金的第一屏却没提供任何事实。</p>"
+    "title": "底层：前向加噪、反向去噪与Classifier-Free Guidance",
+    "html": "<p><strong>前向过程</strong>：对真实图像 x₀ 按时间表 βₜ 逐步注入高斯噪声，得到 xₜ，直到 T 步近似纯标准正态噪声。每一步有闭式解 xₜ = √(ᾱₜ)·x₀ + √(1−ᾱₜ)·ε，可直接跳步加噪。<strong>训练目标</strong>极简：给模型 (xₜ, t, 文本条件 c)，让它预测这一步加进去的噪声 ε̂，损失是 ‖ε−ε̂‖²——学会「认出噪声」，就能把它减掉。</p><p><strong>反向生成</strong>：从 x_T∼N(0,I) 出发，用训练好的网络（通常是 U-Net + 注意力）迭代预测噪声并逐步去噪回到 x₀。文字经文本编码器变成 embedding，通过交叉注意力注入每一步，引导画面语义。<strong>CFG（Classifier-Free Guidance）</strong>把「有条件预测」与「无条件预测」做外推：ε_guided = ε_uncond + w·(ε_cond − ε_uncond)，guidance  scale w 越大越贴合提示词但多样性越低、易过饱和。<strong>潜扩散（LDM）</strong>先用 VAE 把图压到低维潜空间再扩散，计算量降一个数量级，才让消费级显卡跑得动。</p>"
    },
    {
     "type": "code",
-    "title": "导语填空模板",
-    "html": "<h4>可直接套用的导语句式</h4><p><code>［年月日］，［学院全称］在［地点］举办［活动全称］。［职务+姓名］等出席，［范围］共［数量］人参加。</code></p><h4>全文骨架</h4><ol><li><strong>标题</strong>：主标题写事实，必要时加副标题</li><li><strong>导语</strong>：第一段说清五要素（何时/何地/何人/何事/何以）</li><li><strong>主体</strong>：主要环节 → 领导讲话要点 → 具体内容 → 参与者反响，按重要性递减</li><li><strong>结尾</strong>：意义、影响或展望，一到两句</li></ol>"
-   },
-   {
-    "type": "use",
-    "title": "交稿前自查清单",
-    "html": "<ul><li>五要素齐全</li><li>所有姓名、职务、时间、地点、数字已逐一核对</li><li>无错别字（通读或用工具查一遍）</li><li>无「我」「我们」等第一人称（消息类）</li><li>段落不超过五行（推文类）</li><li>文体与用途匹配</li></ul><p><strong>最容易出事的地方</strong>：职务在前、姓名在后（如「院长张三」）；多人并列按职务高低、同级按官方名单排序，不按熟悉程度；姓名逐字核对，同音字最伤人。</p>"
-   }
-  ]
- },
- {
-  "id": "m_genres",
-  "order": 18,
-  "cat": "mwrite",
-  "levelText": "进阶",
-  "read": 6,
-  "title": "消息、通讯、新媒体文案：同一件事的三种写法",
-  "brief": "用消息的写法写推文，读起来像公告没人看完；用推文的写法写上报稿，会被直接打回。先分清文体再动笔。",
-  "tags": [
-   "文体",
-   "消息",
-   "通讯",
-   "新媒体文案",
-   "标题"
-  ],
-  "tldr": [
-   "三种文体用途不同：消息求准确完整（300–600字）、通讯求可读（1000–2500字）、新媒体文案求好读",
-   "最常见的错误是混用文体；消息客观克制无形容词，推文口语化短段落可用网感",
-   "上报标题要平实写清事实；公众号标题 20 字以内，避免连续同一句式"
-  ],
-  "sections": [
-   {
-    "type": "zero",
-    "title": "把问题说人话",
-    "html": "<p>同一场活动，报给学校的「消息」、人物专题的「通讯」、发在公众号的「推文」，写法完全不同：消息要像公文一样客观准确，通讯可以有细节有情绪有场景，推文要口语化、短段落、读起来轻松。动笔前先问「这篇给谁看、发在哪」，文体选错了，写得再好也白写。</p>"
-   },
-   {
-    "type": "deep",
-    "title": "底层：文体由「用途与读者」决定",
-    "html": "<p>消息承担<strong>记录与存档</strong>功能，要求可核验、无歧义，所以客观克制、不用形容词、篇幅短；通讯承担<strong>传播与感染</strong>功能，允许细节描写和叙事节奏，所以更长、有场景；新媒体文案承担<strong>吸引与完读</strong>功能，手机屏幕阅读需要短段落、强节奏、口语化，甚至可用网感。标题同理：上报标题服务「归档检索」要平实，公众号标题服务「信息流里被点开」要抓人但不能标题党到货不对板。</p>"
-   },
-   {
-    "type": "code",
-    "title": "三种文体对照表",
-    "html": "<table><tr><th>文体</th><th>用途</th><th>篇幅</th><th>语气</th></tr><tr><td>消息</td><td>常规活动记录，求准确完整</td><td>300–600 字</td><td>客观、克制、无形容词</td></tr><tr><td>通讯 / 特稿</td><td>重要活动、人物故事，求可读</td><td>1000–2500 字</td><td>有细节、有场景、可有情绪</td></tr><tr><td>新媒体文案</td><td>推文正文，求好读</td><td>不限，短段落</td><td>口语化、有节奏、可用网感</td></tr></table><h4>标题要点</h4><ul><li>上报稿件标题平实写清事实</li><li>公众号标题 20 字以内（手机显示不全＝没写）</li><li>避免连续使用「XX 学院举办 XX 活动」同一句式，读者会自动屏蔽</li></ul>"
+    "title": "关键参数怎么对应到原理",
+    "html": "<table><tr><th>参数</th><th>影响哪一步</th><th>调参直觉</th></tr><tr><td>Steps（采样步数）</td><td>反向去噪迭代次数</td><td>20–40 通常够，太少细节糊、太多收益递减</td></tr><tr><td>CFG Scale</td><td>文字引导强度 w</td><td>5–8 稳；过高过饱和、变形</td></tr><tr><td>Sampler（采样器）</td><td>反向求解的数值方法</td><td>DPM++ / Euler a 常用，速度质量权衡</td></tr><tr><td>Seed（种子）</td><td>初始噪声</td><td>固定种子 + 微调提示词 = 可控对比</td></tr><tr><td>Denoising Strength</td><td>图生图从第几步开始加噪</td><td>越低越保留原图，越高改动越大</td></tr></table><p>最小可运行思路（伪代码）：<code>for t in reversed(steps): eps = unet(x_t, t, text_emb); x_{t-1} = denoise(x_t, eps)</code>。</p>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<p>写之前先确认投稿渠道与用途，再选定文体，全程保持语气一致。<strong>避坑</strong>：别把一句「金秋十月丹桂飘香」塞进消息；别把上报稿写得像公众号；推文标题活泼可以，但不能与内容不符。</p>"
+    "html": "<p>出图「崩了」（多手多指、文字乱码）的根因是扩散在语义组合与空间精确性上仍弱，不是参数没调对：靠<strong>拆简单提示词 + 固定种子 + 局部重绘(Inpaint)</strong>修，比一味堆形容词有效。别迷信步数越高越好，30 步后大多只是耗时。想稳定复现就锁 Seed，改一处看一处的变化。</p>"
    }
-  ]
+  ],
+  "order": 41
  },
  {
-  "id": "m_interview",
-  "order": 19,
-  "cat": "mwrite",
-  "levelText": "进阶",
-  "read": 5,
-  "title": "采访追问：把「很开心」问成「腿都在抖」",
-  "brief": "「很开心」「很激动」没有信息量，追问细节才有。采访的关键不是照着问题念，而是把问题包进对方的回答里。",
-  "tags": [
-   "采访",
-   "追问",
-   "细节",
-   "引导"
-  ],
-  "tldr": [
-   "提前列问题但不要照着念；引导对方把问题包进回答里（「这次活动我觉得……」）",
-   "追问细节：「很开心」没用，「跑完最后一圈腿都在抖」才有用",
-   "当场记下并核对受访者的姓名、年级、专业写法"
-  ],
-  "sections": [
-   {
-    "type": "zero",
-    "title": "把问题说人话",
-    "html": "<p>采访最怕问出「你感觉怎么样」「开不开心」，对方回一句「挺开心的」，稿子里就没东西可写。好的采访是<strong>把抽象感受逼成具体画面</strong>：不问「激不激动」，而问「冲过终点那一刻你看到了什么、身体什么感觉」，答案才会从「很激动」变成「腿都在抖」。</p>"
-   },
-   {
-    "type": "deep",
-    "title": "底层：为什么「把问题包进回答」有用",
-    "html": "<p>直接问「你觉得这次活动怎么样」，摘出来单独成句没有上下文，也容易产生套话。引导对方用「这次活动我觉得……」起头，回答自带主语和语境，引用时可以直接成段、不会断章取义。追问细节则是把<strong>情绪词还原成可感知的感官事实</strong>（动作、画面、数字、触感），这正是通讯和推文最需要的「有细节、有场景」素材。</p>"
-   },
-   {
-    "type": "code",
-    "title": "采访动作清单",
-    "html": "<ol><li>提前列好问题，但按对话自然推进，不照着念。</li><li>把问题包进回答：引导「这次活动我觉得……」，便于直接引用。</li><li>追问细节：遇到「很开心」「很感动」就追「具体是哪个瞬间、当时在做什么」。</li><li>当场记下并核对受访者姓名、年级、专业的写法，别事后凭印象。</li></ol>"
-   },
-   {
-    "type": "use",
-    "title": "怎么用与避坑",
-    "html": "<p>采访前先了解活动背景，问题才问得到点上；录音前先征求同意。<strong>避坑</strong>：别问能用「是/否」回答的封闭问题，别替对方把话说完，别把受访者的原意改得面目全非。</p>"
-   }
-  ]
- },
- {
-  "id": "m_xiumi",
-  "order": 20,
-  "cat": "mops",
+  "id": "m_prompt",
+  "cat": "mai",
   "levelText": "基础",
   "read": 7,
-  "title": "秀米排版规范：字号、字距、行距与「先定主色」",
-  "brief": "公众号推文在秀米里排，数字都是硬性的。最容易被忽略又最影响观感的一条，是开工前先定全篇主色。",
+  "title": "提示词结构：主体、风格、光影、镜头语言怎么描述才听话",
+  "brief": "把「帮我画个好看的图」换成结构化描述，出图质量能差一个档次。提示词是给模型的分镜单。",
   "tags": [
-   "秀米",
-   "字号",
-   "字间距",
-   "行间距",
-   "主色"
+   "提示词",
+   "Prompt",
+   "权重",
+   "负面提示词",
+   "镜头语言"
   ],
   "tldr": [
-   "正文 16 号、小标题 18–20 号、字间距 1.6、行间距 1.8、首行缩进",
-   "开始排版前先定主颜色，全篇统一；关于党的内容一定要用红色；推文必须在「我的图文」里做不是「我的H5」",
-   "删干净模板自带的多余图标，图片要有多样性，结尾放二维码+署名+责编老师"
+   "结构化顺序：主体 + 动作/细节 → 环境/背景 → 光影 → 风格/画质 → 镜头与构图",
+   "具体胜过抽象：「金色逆光、浅景深、35mm」远好过「好看、高级、唯美」",
+   "负面提示词（Negative Prompt）显式排除不想要的元素，权重语法用来强调或压低某词"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>秀米排版有一组固定参数，照着设就不会出错：正文 16 号、小标题 18–20 号、字间距 1.6、行间距 1.8、首行缩进。比参数更常被忘的是<strong>先定主色</strong>——一开头选定一个颜色，之后所有小标题、分割线、强调都跟着它走；边排边换色，出来的东西一定花。</p>"
+    "html": "<p>跟 AI 说「画个帅哥」，它只能猜，出图看运气；换成「一个穿深色夹克的年轻人，站在雨夜霓虹街头，侧脸被蓝色招牌光照亮，浅景深，电影质感，35mm 镜头」——画面立刻清晰。区别在于：你给了它<strong>主体、在哪、什么光、什么风格、什么镜头</strong>，等于给摄影师开了一张具体的拍摄单。</p>"
    },
    {
     "type": "deep",
-    "title": "底层：参数与规范背后的原因",
-    "html": "<p>手机屏幕上字太小读着累、行距太挤眼睛累，16 号 + 1.6 字距 + 1.8 行距是移动端长文的可读性甜点；主色统一让整篇有「一个声音」，颜色杂则像拼贴。关于党的内容用红色是<strong>硬性政治规范</strong>而非审美选择。「我的图文」才能导出到公众号，「我的 H5」是另一套产品、导不进去，这是新人第一遍排版最容易踩的坑。结尾署名与责编老师则是<strong>责任可追溯</strong>——出问题知道找谁，做得好知道是谁。</p>"
+    "title": "底层：为什么「具体 + 分块」更有效",
+    "html": "<p>文本编码器把提示词映射成引导向量，<strong>越具体、越可视觉化的词，对应的语义信号越明确</strong>；「高级、氛围感」这类抽象形容词在训练里没有稳定对应，几乎不产生引导力。各要素也并非平等：模型对<strong>主体与画面描述</strong>最敏感，对「画质增强词（8k、masterpiece）」影响很小。顺序上把核心主体放前、修饰放后，可配合权重语法 <code>(词:1.2)</code> 强调、<code>[词]</code> 或降权压低。</p><p><strong>负面提示词</strong>走的是反向引导：把「低画质、畸形手、多余手指、文字、水印、过曝」等高频崩坏项列进去，等于在去噪时主动把这些方向推开。不同模型词表不同：Midjourney 用 <code>--no</code> 参数，SD 系有独立 Negative 栏，视频模型多用自然语言正面描述。</p>"
    },
    {
     "type": "code",
-    "title": "秀米排版参数表",
-    "html": "<table><tr><th>项目</th><th>规范</th></tr><tr><td>正文字号</td><td>16 号</td></tr><tr><td>小标题字号</td><td>18–20 号</td></tr><tr><td>字间距</td><td>1.6</td></tr><tr><td>行间距</td><td>1.8</td></tr><tr><td>首行缩进</td><td>要缩进</td></tr><tr><td>主色</td><td>先定主色、全篇统一（严肃内容用红色；关于党的内容必须用红色）</td></tr><tr><td>图片</td><td>要插图且有多样性，不要一整篇同一类图</td></tr><tr><td>清理</td><td>删光模板自带的多余图标</td></tr></table><h4>结尾三件套</h4><ul><li>二维码</li><li>竖杠后备注自己的姓名</li><li>注明责编老师</li></ul>"
+    "title": "可直接套用的提示词骨架",
+    "html": "<h4>万能结构</h4><p><code>[主体 + 动作/外貌细节], [场景/环境], [光线与氛围], [风格参考], [镜头/构图/画质], [画面比例参数]</code></p><h4>示例（影视感）</h4><p><code>一位穿米色风衣的女生背对镜头站在空旷站台，晨雾，柔和的金色侧逆光穿过站台顶棚，胶片质感，浅景深，35mm 电影镜头，安静克制的构图 --ar 16:9 --no 文字, 水印, 多余人物</code></p><h4>负面通用清单</h4><p>低分辨率，模糊，畸形肢体，多余手指/脚趾，脸部扭曲，水印，文字，logo，过曝，杂乱背景</p><h4>迭代法</h4><ol><li>先锁 Seed，只写「主体 + 场景」跑一版定构图</li><li>固定 Seed 逐步加「光影 → 风格 → 镜头」，每次只改一处</li><li>满意后用局部重绘修细节，别推倒重来</li></ol>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<ol><li>首图在创客贴挑模板改 → 秀米「我的图文」排正文 → 先定主色 → 结尾三件套。</li><li>排完导出到微信公众平台，做标题预览，再走部长初审、老师终审。</li></ol><p><strong>避坑</strong>：千万别做到「我的 H5」里（导不进公众号只能重做）；封面大图 900×383、小图 200×200，大图会被裁切；摘要不填会自动截正文前 54 字，建议手填；订阅号每天只能群发一次，用完就没了。</p>"
+    "html": "<p>别堆砌几十个形容词：互相冲突的词（「写实」+「动漫」、「白天」+「夜晚」）会让引导向量打架，出图四不像。也别把提示词当搜索关键词一股脑逗号堆，重点放前、按模块排更稳。生成视频时尤其要<strong>克制镜头运动描述</strong>（一次只说一种运镜），否则画面剧烈变形。</p>"
    }
-  ]
+  ],
+  "order": 42
  },
  {
-  "id": "m_publish_flow",
-  "order": 21,
-  "cat": "mops",
-  "levelText": "基础",
-  "read": 6,
-  "title": "一条推文的完整生命周期：从选题到手机预览",
-  "brief": "排完不等于发完。导出、标题预览、部长初审、主席复审、老师终审、手机预览——每一步都是为了防止「不可逆」的事故。",
+  "id": "m_controlnet",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "ControlNet 与可控生成：用线稿、深度图、姿态锁住构图",
+  "brief": "纯文字生成像开盲盒，ControlNet 给你一张「骨架」，让 AI 只在骨架里填内容，构图不再靠赌。",
   "tags": [
-   "推文生命周期",
-   "审核链路",
-   "终审",
-   "订阅号限制"
+   "ControlNet",
+   "可控生成",
+   "线稿",
+   "深度图",
+   "姿态",
+   "Canny"
   ],
   "tldr": [
-   "审核上行链路：撰稿排版 → 部长初审 → 主席复审 → 老师终审确认后才能发布",
-   "老师终审要有明确回复，「没回复就当默认同意」是禁止的",
-   "发布前必须用「预览」发到自己手机上看一遍，电脑和手机上看到的是两回事"
+   "ControlNet 把一张条件图（线稿/深度/姿态/法线）注入去噪每一步，强制成图遵守其结构",
+   "线稿(Canny/Lineart)锁轮廓、深度图(Depth)锁空间层次、姿态(OpenPose)锁人物动作",
+   "它是「结构约束 + 文字管风格内容」的分工，适合需要精确构图的商业/系列创作"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>一条推文从「有个想法」到「发出去」要经过一串关卡，不是排好版点「发送」就结束。每一关都有人从不同角度把关：写的人管事实与排版，部长管写法与规范，主席管整体，老师管口径与终审。听起来繁琐，是因为<strong>公众号发出去就不可逆</strong>——只能删除重发，而重发意味着阅读量归零、所有转发链接失效。</p>"
+    "html": "<p>只靠打字让 AI 画「一个人坐在窗边读书，姿势和构图跟我给的一模一样」，基本靠运气。ControlNet 的做法是：先给它一张<strong>骨架图</strong>（可以是手绘线稿、照片提取的轮廓、甚至一个火柴人姿态），再告诉它「按这个骨架，画成水彩风」。骨架把人物的位置、姿势、物体的轮廓钉死，AI 只能在里面发挥颜色和细节。<strong>从「开盲盒」变成「照着描」。</strong></p><svg viewBox=\"0 0 560 140\" width=\"100%\" style=\"max-width:560px;display:block;margin:14px 0\">\n<g font-family=\"monospace\" font-size=\"11\">\n<rect x=\"10\" y=\"20\" width=\"140\" height=\"44\" rx=\"6\" fill=\"#0c1015\" stroke=\"#6ea8fe\"/><text x=\"80\" y=\"46\" text-anchor=\"middle\" fill=\"#6ea8fe\">条件图：线稿/深度/姿态</text>\n<rect x=\"10\" y=\"76\" width=\"140\" height=\"44\" rx=\"6\" fill=\"#0c1015\" stroke=\"#f2b45c\"/><text x=\"80\" y=\"102\" text-anchor=\"middle\" fill=\"#f2b45c\">提示词：风格/内容</text>\n<path d=\"M150 42 L235 66 M150 98 L235 74\" stroke=\"#3ddc97\" stroke-width=\"2\"/>\n<rect x=\"235\" y=\"40\" width=\"130\" height=\"60\" rx=\"6\" fill=\"#143026\" stroke=\"#3ddc97\"/><text x=\"300\" y=\"66\" text-anchor=\"middle\" fill=\"#3ddc97\">生成过程</text><text x=\"300\" y=\"86\" text-anchor=\"middle\" fill=\"#8b94a1\">每一步注入约束</text>\n<path d=\"M365 70 L420 70\" stroke=\"#3ddc97\" stroke-width=\"2\"/>\n<rect x=\"420\" y=\"40\" width=\"130\" height=\"60\" rx=\"6\" fill=\"#3ddc97\" opacity=\"0.25\" stroke=\"#3ddc97\"/><text x=\"485\" y=\"72\" text-anchor=\"middle\" fill=\"#e7eaee\">构图被锁住的成图</text>\n<text x=\"280\" y=\"132\" text-anchor=\"middle\" fill=\"#8b94a1\">ControlNet = 给自由生成套上「结构骨架」，只许在骨架内发挥</text>\n</g></svg>"
    },
    {
     "type": "deep",
-    "title": "底层：为什么审核要「逐级 + 明确回复」",
-    "html": "<p>信息在层级传递中会衰减，逐级审核把不同性质的风险分层拦截：事实与错别字在撰稿/初审层解决，风格与规范在部长层解决，政治口径、领导排序、版权等<strong>事故级风险</strong>在老师终审层兜底。「必须有明确回复」是为了消除「我以为你同意了」的责任真空。手机预览这一步不可省，是因为微信在电脑端与手机端的字号、行距、图片裁切呈现确实不同，且订阅号一天仅一次群发机会，没有试错额度。</p><svg viewBox='0 0 560 120' xmlns='http://www.w3.org/2000/svg'><defs><marker id='mLifeA' viewBox='0 0 10 10' refX='8' refY='5' markerWidth='6' markerHeight='6' orient='auto-start-reverse'><path d='M2 1L8 5L2 9' fill='none' stroke='#3ddc97' stroke-width='1.5'/></marker></defs><rect x='6' y='38' width='82' height='42' rx='7' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='47' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>选题撰稿</text><line x1='90' y1='59' x2='110' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='112' y='38' width='82' height='42' rx='7' fill='rgba(61,220,151,.08)' stroke='#3ddc97' stroke-width='.8'/><text x='153' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>秀米排版</text><line x1='196' y1='59' x2='216' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='218' y='38' width='74' height='42' rx='7' fill='rgba(96,165,250,.10)' stroke='#6ea8fe' stroke-width='.8'/><text x='255' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>部长初审</text><line x1='294' y1='59' x2='314' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='316' y='38' width='74' height='42' rx='7' fill='rgba(96,165,250,.10)' stroke='#6ea8fe' stroke-width='.8'/><text x='353' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>主席复审</text><line x1='392' y1='59' x2='412' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='414' y='38' width='66' height='42' rx='7' fill='rgba(242,180,92,.10)' stroke='#f2b45c' stroke-width='.8'/><text x='447' y='63' text-anchor='middle' fill='#e7eaee' font-size='11'>老师终审</text><line x1='482' y1='59' x2='500' y2='59' stroke='#3ddc97' marker-end='url(#mLifeA)'/><rect x='502' y='38' width='52' height='42' rx='7' fill='rgba(61,220,151,.14)' stroke='#3ddc97' stroke-width='.8'/><text x='528' y='63' text-anchor='middle' fill='#3ddc97' font-size='11'>发布</text></svg>"
+    "title": "底层：条件如何注入去噪过程",
+    "html": "<p>ControlNet 的思路是给预训练好的扩散主干（如 U-Net / DiT）复制出一份「可训练分支」，并在每一层通过<strong>零卷积（1×1 卷积且初始化为 0）</strong>把条件特征加到原网络上：训练初期零卷积输出为 0，不会破坏原模型能力，随后逐步学会把条件图的约束编码进去。推理时，条件编码器（如 Canny 边缘检测、MiDaS 深度估计、OpenPose 骨架提取）把输入图变成结构特征，在<strong>每一步去噪</strong>持续注入，因此每一步都被往该结构方向拉。</p><p>不同预处理器管不同维度的结构：<strong>Canny / Lineart</strong> 管边缘轮廓，<strong>Depth</strong> 管前后远近与空间，<strong>OpenPose</strong> 管人体关键点与姿态，<strong>Normal</strong> 管表面朝向与光影起伏，<strong>Scribble</strong> 管粗略涂鸦构图。还可叠多个 ControlNet（如 Depth + Pose）同时锁空间与动作，用权重 control_weight 与生效区间 control_start/end 控制约束强弱。</p>"
    },
    {
     "type": "code",
-    "title": "完整步骤",
-    "html": "<ol><li>选题、撰稿、配图、排版（秀米「我的图文」）。</li><li>导出到微信公众平台，做标题预览，确认显示无误。</li><li>发给部长审核 → 通过后再往上走（主席复审）。</li><li><strong>老师终审明确确认</strong>后才能发布。</li><li>发布前用「预览」发到自己手机上核对一遍，确认定时或手动发送。</li></ol>"
+    "title": "按需求选条件类型",
+    "html": "<table><tr><th>想锁住什么</th><th>用哪种 ControlNet</th><th>输入从哪来</th></tr><tr><td>物体轮廓/线稿</td><td>Canny / Lineart</td><td>手绘草图或照片提边缘</td></tr><tr><td>空间纵深/前后关系</td><td>Depth</td><td>照片估深度图</td></tr><tr><td>人物姿势/动作</td><td>OpenPose</td><td>照片或摆好的骨架</td></tr><tr><td>光影与立体起伏</td><td>Normal</td><td>照片估法线</td></tr><tr><td>大致构图位置</td><td>Scribble / Tile</td><td>随手涂几笔</td></tr></table><p>调参起点：control_weight 0.8–1.0；想留更多发挥空间降到 0.5–0.7；多条件叠加时给主约束更高权重。</p>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<p>把审核当成协作而不是刁难：越早把草稿给上级看，返工越便宜。<strong>避坑</strong>：订阅号每天一次群发，大活动建议定时发送避免漏时间；原创内容务必开原创声明（可开留言与赞赏）；「没回复＝默认同意」绝不允许。</p>"
+    "html": "<p>约束太死会「僵」：权重拉满、条件图又太细，成图就像给线稿上色、缺乏生气，适当降权或提高 denoise 给模型留点自由度。条件图越干净越稳，先把草图/边缘提干净再送进去。做<strong>系列图/角色多视角</strong>时，ControlNet + 固定种子 + 角色 LoRA 组合，是保持一致性最实用的三件套。</p>"
    }
-  ]
+  ],
+  "order": 43
  },
  {
-  "id": "m_qq_space",
-  "order": 22,
-  "cat": "mops",
-  "levelText": "基础",
-  "read": 5,
-  "title": "QQ 空间与公众号后台：话题标签、定时说说与群发限制",
-  "brief": "「安大电院青年」每天发的早安晚安、通知、节日内容各有固定话题格式和出处要求，标签写错同学就搜不到。",
+  "id": "m_consistency",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 8,
+  "title": "角色与风格一致性：让同一个人在几十张图里长得一样",
+  "brief": "单张惊艳不难，难的是一整个故事里「他还是他」。一致性的本质是「把特征钉住、把随机放开」。",
   "tags": [
-   "QQ 空间",
-   "话题标签",
-   "定时说说",
-   "via 出处",
-   "群发限制"
+   "一致性",
+   "角色设定",
+   "LoRA",
+   "种子",
+   "IP-Adapter",
+   "参考图"
   ],
   "tldr": [
-   "早安/晚安用 #早安电院# #晚安电院#，08:00 / 23:30 用定时说说提前一天设好",
-   "活动通知 #小e通知# 要素齐全；节日重大新闻照抄官方通稿并在末尾标 via 人民日报/央视新闻",
-   "订阅号每天一次群发、原创声明、封面大图 900×383 小图 200×200 是排期最硬的约束"
+   "一致性靠「固定特征锚」：角色 LoRA / 身份参考(IP-Adapter) / 详尽外貌描述三者之一或组合",
+   "固定 Seed + 固定基础提示词骨架，只改场景与动作，能显著减少漂移",
+   "风格一致性用统一风格词 + 风格 LoRA / 统一后期调色，比逐张调提示词更稳"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>日常运营有一堆「格式活」：早安晚安该带什么话题、几点发、句子不能重复、节日内容不能自己编、要标出处。这些看似琐碎，但标签写错同学就搜不到、认不出是官方发的，节日表述自己编一个字就是事故。把它们做成固定表格照着执行最省心。</p>"
+    "html": "<p>第一天画的男主是短发圆脸，第二天换个提示词就成高鼻梁长脸了——这是 AI 最让人头疼的地方。想让「他一直是他」，得给他办一张<strong>身份证</strong>：要么用几张他的图专门「训练/微调」出一个角色 LoRA，要么每次都挂着他的参考图，再把描述他长相的那句话一字不改地固定下来。锚钉住了，只换背景和动作，人就认得出来了。</p>"
    },
    {
     "type": "deep",
-    "title": "底层：话题标签与「via 出处」的作用",
-    "html": "<p>话题标签是<strong>检索入口与身份标识</strong>：统一格式让同学能按标签聚合查看、一眼认出是中心发布的；定时说说是为了消除「手动一定会漏」的人为波动。重大事件与节日<strong>照抄官方通稿 + 标注 via</strong>，既是政治口径安全（一个字都不能自己编、周年数字要算准），也是版权与免责需要。群发次数限制则是平台硬约束，直接决定推文排期。</p>"
+    "title": "底层：为什么角色会漂移，怎么锁住身份",
+    "html": "<p>扩散模型的随机性来自初始噪声与文本引导的高维空间：只要提示词或种子一变，人脸这种「细节多、约束弱」的区域就容易被重新采样，导致身份漂移。<strong>一致性方案分三档</strong>：</p><p>① <strong>描述锚</strong>：把角色外貌写成一段固定、具体、每次原样复用的「角色 token」（发色发型、脸型、眼睛、标志服饰），放提示词最前并给更高权重——最省事但精度有限。</p><p>② <strong>身份参考</strong>：IP-Adapter / InstantID / FaceID 等把参考图的人脸/身份特征经独立编码器注入交叉注意力，不训练即可跨图复用，出图快、换场景方便。</p><p>③ <strong>角色 LoRA</strong>：用 10–20 张同角色多角度图做轻量微调，把「这个角色」写进一小层权重里，配合触发词调用，一致性最强、可控性最好，适合连载/分镜。<strong>风格一致性</strong>同理：统一风格 LoRA 或统一风格描述 + 出图后统一调色/后期，往往比在提示词里反复堆「同一种风格」更可靠。</p>"
    },
    {
     "type": "code",
-    "title": "日常发布规范表",
-    "html": "<table><tr><th>类型</th><th>话题格式</th><th>要点</th></tr><tr><td>早安 / 晚安</td><td>#早安电院# #晚安电院#</td><td>话题后空一行加一句励志语；08:00 / 23:30 定时说说，提前一天设好，句子一学期不重复</td></tr><tr><td>活动通知</td><td>#小e 通知#</td><td>什么活动、时间、地点、怎么参加，时间地点逐字核对，配海报</td></tr><tr><td>节日 / 节气 / 重大新闻</td><td>#节日/事件名#</td><td>照抄《人民日报》《央视新闻》官方表述，末尾标（via 人民日报 / 央视新闻），当天值班人负责</td></tr></table><h4>公众号后台硬约束</h4><ul><li>封面大图 900×383、小图 200×200（大图会被裁切）</li><li>摘要建议手填（不填自动截正文前 54 字）</li><li>订阅号每天群发一次；原创内容开原创声明</li></ul>"
+    "title": "角色一致性工作流",
+    "html": "<ol><li><strong>定角色卡</strong>：一段一字不改的外貌描述 + 3–5 张标准定妆参考图</li><li><strong>选锚</strong>：快速试 → IP-Adapter；系列/高精度 → 训练角色 LoRA</li><li><strong>锁骨架</strong>：固定 Seed、固定「角色描述 + 风格描述」，提示词只改「动作 + 场景 + 光线」</li><li><strong>锁构图</strong>：需要指定姿势/机位时叠 ControlNet(OpenPose/Depth)</li><li><strong>统一后期</strong>：整组套同一 LUT / 调色参数，抹平模型间的色调漂移</li></ol><h4>提示词分层模板</h4><p><code>[固定角色描述, 权重1.2] + [固定风格词] + （可变：动作/场景/光线/镜头）</code></p>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<p>节气与节日提前排进日历，这些日子固定，没有理由临时抱佛脚。<strong>避坑</strong>：纪念类「XX 周年」数字务必算准；重大历史事件表述一个字都不自己改、不缩写、不加形容词；账号密码不写进任何公开资料，换届后当面交接并立即改密。</p>"
+    "html": "<p>参考图别用角度太刁、光照太怪的：信息越清晰、正脸越多，身份锚越稳。LoRA 训练图要<strong>多角度、多背景、同一人</strong>，别全用同姿势，否则换个动作就崩。别指望纯靠提示词达到「一模一样」——描述再细也有采样随机，系列创作建议至少上 IP-Adapter 或 LoRA。</p>"
    }
-  ]
+  ],
+  "order": 44
  },
  {
-  "id": "m_checklist",
-  "order": 23,
-  "cat": "mrule",
-  "levelText": "基础",
-  "read": 6,
-  "title": "发布前检查清单：为什么「发布是不可逆的」",
-  "brief": "这是最该打印出来贴在电脑旁的一页。每次发布逐项过、一项不落——多花五分钟检查，好过第二天全员道歉。",
+  "id": "m_ai_video_principle",
+  "cat": "mai",
+  "levelText": "底层",
+  "read": 8,
+  "title": "AI 生视频原理：从「生成一张图」到「生成一段动起来的画面」",
+  "brief": "视频不是把图片一张张单独画，而是要让几十帧「是同一个世界在连续变化」——难点全在「时间一致性」。",
   "tags": [
-   "发布前检查",
-   "不可逆",
-   "自查清单",
-   "非撰稿人通读"
+   "AI视频",
+   "时序一致性",
+   "DiT",
+   "潜空间",
+   "帧间连贯"
   ],
   "tldr": [
-   "公众号发出后只能删除重发，重发意味着阅读量归零、所有转发链接失效",
-   "清单分内容、格式、结尾、流程四组逐项过，尤其别漏「我的图文 vs 我的H5」「老师明确回复」「手机预览」",
-   "全文由「非撰稿人」通读一遍，最容易发现作者自己看不见的错"
+   "生视频在图像扩散基础上多一个「时间维度」，让相邻帧共享信息、运动连贯，而不只是各自好看",
+   "主流从 U-Net 走向 DiT（Diffusion Transformer），用时空 patch 建模长距离运动与时长",
+   "最大难题是时序一致性：物体变形、闪烁、背景漂移，靠时序注意力 + 运动约束缓解"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>发布是<strong>不可逆</strong>的：点出去后改一个错字只能删掉重发，而重发会让阅读量清零、别人转发的链接全部失效。所以发布前必须有一张「逐项打勾」的清单，不靠记忆、不靠「应该没问题」。其中一条很妙：<strong>让没写这篇的人来通读</strong>，因为作者盯着自己写的内容，最容易对错别字和漏项「视而不见」。</p>"
+    "html": "<p>生图是「画一张」，生视频是「画一整段连续动作」，而且这几十张图里的人得是同一个人、衣服不能变、背景不能抖。如果每一帧各画各的，连起来就会闪、会变形，像坏掉的胶片。所以 AI 生视频的核心不只是「画得好看」，而是<strong>让所有帧记得彼此，是同一个世界在动</strong>——这就叫时序一致性。</p>"
    },
    {
     "type": "deep",
-    "title": "底层：清单为什么比「凭感觉检查」可靠",
-    "html": "<p>人在重复、疲惫、赶时间时，工作记忆会漏项，尤其是「默认已做」的步骤（比如以为自己在「我的图文」里，其实建到了 H5）。清单把隐性经验固化成<strong>外化的逐项确认动作</strong>，把「我记得做了吧」变成「我看着这一行打勾了」，是低成本防事故最有效的工具。分四组则对应四类不同风险：内容（事实与政治）、格式（排版观感）、结尾（署名与可追溯）、流程（审核与预览）。</p>"
+    "title": "底层：从 2D 扩散到时空建模",
+    "html": "<p>图像扩散在二维潜空间去噪；视频把时间 T 帧一起送进网络，特征变为 <strong>(Batch, Channels, Frames, H, W)</strong>，除了空间注意力还加入<strong>时间注意力（temporal attention）</strong>，让第 t 帧能「看」到第 t−1、t+1 帧，从而共享外观、保持运动连续。视频 VAE 先在时空维度一起压缩，降低显存与计算量。</p><p>架构上，近两年的模型（Sora、可灵、即梦 Seedance、CogVideoX 等）普遍从 U-Net 转向 <strong>DiT（Diffusion Transformer）</strong>：把视频切成 spacetime patch token 序列，用 Transformer 建模长距离时空依赖，更容易扩时长、提分辨率与保持全局一致。条件方面，文本、首帧/首尾帧、运镜、参考视频都可作为引导；控制类方法（视频 ControlNet，用 Canny/Depth 做时序约束）进一步锁住运动轨迹。即便如此，<strong>长时长、剧烈运动、手部/文字</strong>仍是易崩区，常需分段生成再剪接。</p>"
    },
    {
     "type": "code",
-    "title": "发布前检查清单（建议打印）",
-    "html": "<h4>内容</h4><ul><li>标题无错别字、20 字以内</li><li>姓名、职务、时间、地点、数字已核对</li><li>政治性表述、领导排序无误；关于党的内容已用红色</li><li>转载/引用已标 via 来源</li><li>无未打码个人信息；图片、字体版权无问题</li><li>由非撰稿人全文通读一遍</li></ul><h4>格式</h4><ul><li>正文 16、小标题 18–20，字距 1.6、行距 1.8、首行缩进</li><li>主色统一无杂色；模板多余图标已删</li><li>图片已插且有多样性</li><li>封面大小图已设且裁切正常；摘要已手填</li></ul><h4>结尾</h4><ul><li>二维码已放</li><li>竖杠后已写自己姓名</li><li>责编老师已注明</li></ul><h4>流程</h4><ul><li>是在「我的图文」不是「我的 H5」</li><li>标题预览无误</li><li>已过部长初审、主席复审</li><li>已获老师终审<strong>明确回复</strong></li><li>已用手机预览正常；原创声明已开；发送时间已确认</li></ul>"
+    "title": "影响视频质量的关键 knob",
+    "html": "<table><tr><th>维度</th><th>作用</th><th>实操建议</th></tr><tr><td>首帧/首尾帧</td><td>锁定起点(与终点)外观</td><td>有明确画面就用图生视频，一致性最好</td></tr><tr><td>运动幅度</td><td>镜头内动得多剧烈</td><td>幅度越大越易变形，先小后大</td></tr><tr><td>时长/帧率</td><td>单段秒数与流畅度</td><td>2026 主流单段可达数十秒，但越短越稳</td></tr><tr><td>运镜描述</td><td>推拉摇移等镜头运动</td><td>一次只给一种运镜，别堆</td></tr><tr><td>随机种子</td><td>初始噪声</td><td>锁种子便于复现与局部重生成</td></tr></table><p>工程做法：把长镜头拆成若干 4–8 秒片段，首尾帧衔接生成，再在剪辑软件里拼，比一次硬生成长视频稳得多。</p>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<p>把这张清单贴在工位，每次发布从上到下逐条打勾，不要跳项。<strong>避坑</strong>：最容易漏的三项是「建到了我的 H5」「没等老师明确回复」「只在电脑上看没用手机预览」，而它们每一个都足以让整条推文返工或出事故。</p>"
+    "html": "<p>别让 AI 凭空生成复杂多人打斗或快速转身：时序一致性最容易在这些场景崩，改用「首帧图 + 小幅运镜 + 局部动态」更可控。文字、logo、手指是重灾区，需要的是画面就尽量用后期加字幕/贴图，别指望模型画对。<strong>把 AI 当「生成可剪的镜头素材」而非「一次成片」</strong>，配合导演思维和剪辑，产出才专业。</p>"
    }
-  ]
+  ],
+  "order": 45
  },
  {
-  "id": "m_copyright",
-  "order": 24,
-  "cat": "mrule",
+  "id": "m_img2video",
+  "cat": "mai",
   "levelText": "基础",
   "read": 7,
-  "title": "版权红线：图片、字体、音乐哪些能用哪些绝对不能",
-  "brief": "字体侵权是学生组织最容易踩也最会被追责的坑。素材来源分「能用的」和「绝对不能用」两栏，照着选就不会出事。",
+  "title": "图生视频与运镜控制：让静图动起来，并规定镜头怎么走",
+  "brief": "手里有一张满意的图，让它「活」过来最省事：给首帧、给一种运镜、给一点动态，其余交给模型。",
   "tags": [
+   "图生视频",
+   "首帧",
+   "首尾帧",
+   "运镜控制",
+   "动态幅度"
+  ],
+  "tldr": [
+   "图生视频以你的图为起点（首帧），外观一致性远高于纯文生视频，是创作者最实用的入口",
+   "用「一种运镜 + 一两处动态」描述变化，比塞满动作更稳、更像实拍",
+   "首尾帧功能可指定起止两张图，让模型补出中间过渡，适合精确控制镜头转场"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>纯打字生视频，人物长相全靠赌；但如果你已经有一张特别满意的照片，把它当<strong>第一帧</strong>喂给模型，说「镜头缓缓向前推，头发和衣角被风吹动」，它就会从这张图出发、让画面动起来——人还是那个人，场景还是那个场景。这是目前最可控、最容易出好片的 AI 视频玩法。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：以图像为条件如何提升一致性",
+    "html": "<p>图生视频把首帧图经 VAE 编码成潜变量，作为去噪的强条件注入（常与文本、运镜信号一起），相当于把生成轨迹的起点钉死：后续帧在时间注意力里持续参考首帧，因此身份、配色、构图远比纯文本稳。<strong>首尾帧（first-last frame）</strong>再钉一个终点，模型需在两端约束下生成一条合理的时间插值路径，特别适合做「从 A 状态过渡到 B 状态」的精确镜头或转场。</p><p><strong>运镜控制</strong>本质是对相机位姿/光流的条件：常见「推、拉、摇、移、升、降、环绕」对应不同的空间变换；部分工具还支持上传参考视频提取运动轨迹（motion transfer）。描述要遵循「<strong>一镜一动</strong>」：同时要求「推进 + 环绕 + 人物转身 + 下雨」，多重运动叠加会互相冲突、导致形变。</p>"
+   },
+   {
+    "type": "code",
+    "title": "图生视频提示词配方",
+    "html": "<h4>结构</h4><p><code>[保持首帧主体与外观不变] + [一种运镜] + [1–2 处局部动态] + [光线/氛围微调]</code></p><h4>可直接用的例子</h4><ul><li><code>镜头极缓慢向前推近，仅让发丝与窗帘被风轻轻吹动，人物保持静止微笑，光线不变</code></li><li><code>固定机位，水面泛起细微涟漪，远处云缓慢移动，其余保持不变</code></li><li><code>首尾帧：从「闭眼」平滑过渡到「睁眼微笑」，机位与构图保持一致</code></li></ul><h4>动态幅度选择</h4><table><tr><th>想要</th><th>设置</th></tr><tr><td>几乎静的「活照片」</td><td>低运动幅度 + 只描述微动（呼吸、风）</td></tr><tr><td>有镜头感</td><td>单一缓推/缓移 + 少量环境动态</td></tr><tr><td>动作镜头</td><td>提高幅度，但拆短段、配首尾帧分段生成</td></tr></table>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别让主体「动太猛」：大幅转身、走路、手部精细动作最容易变形，先做「微动 + 运镜」最接近实拍。首帧图尽量<strong>干净、清晰、主体明确</strong>，图里有文字或多余杂物会被一起「动」坏。生成的片段当素材用，进剪辑软件配声音、卡点、调色，比单看 AI 裸片专业得多。</p>"
+   }
+  ],
+  "order": 46
+ },
+ {
+  "id": "m_ai_voice_edit",
+  "cat": "mai",
+  "levelText": "底层",
+  "read": 7,
+  "title": "AI 配音、口型与智能剪辑：AIGC 怎么嵌进后期工作流",
+  "brief": "AI 在后期最实在的价值不是「一键成片」，是把配音、字幕、粗剪这些重复活先干掉，把时间留给你做创意。",
+  "tags": [
+   "AI配音",
+   "TTS",
+   "口型同步",
+   "智能字幕",
+   "AI剪辑"
+  ],
+  "tldr": [
+   "AI 配音（TTS/声音克隆）出稿快、音色多，但要校情感与断句，且声音授权必须合规",
+   "口型同步（Lip-sync）让角色嘴型对齐配音，适合多语种/改词后补拍困难的场景",
+   "智能字幕、自动卡点、素材检索、粗剪助手能大幅提速，但「定结构与定情绪」仍归人"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>后期里最耗时间的往往不是创意，是「给一分钟视频打字幕、录一遍旁白、把废镜头挑出来」。这些重复活现在 AI 能先帮你做一版：自动识字出字幕、把稿子念成配音、按鼓点粗排素材。你不用从头熬夜，而是站在 AI 出的草稿上<strong>改、挑、定</strong>——省下的时间拿去磨节奏和情绪，这才是它真正的价值。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：几类 AIGC 后期技术怎么工作",
+    "html": "<p><strong>语音合成（TTS）</strong>从文本经声学模型生成梅尔频谱再 vocoder 合成波形；现代大模型 TTS 支持情感、语速、停顿控制与<strong>声音克隆</strong>（少量样本复刻音色）。<strong>口型同步</strong>（如 Wav2Lip 类）以语音音频与人物帧为输入，预测每帧嘴部区域并融合回原脸，让改词/译制不必重拍。<strong>自动字幕</strong>= ASR 语音识别 + 时间戳对齐 + 分行断句；<strong>智能粗剪</strong>用镜头/语音/场景检测剔除废帧、按节拍或语义初排。</p><p>要清醒看待边界：AI 擅长「<strong>可枚举、有明确目标</strong>」的重复任务，不擅长「这段留白一秒更有力」「这个转场该用匹配而非叠化」这类需要叙事判断与审美取舍的决定。所以正确姿势是<strong>AI 做加法与草稿，人做减法与定调</strong>。</p>"
+   },
+   {
+    "type": "code",
+    "title": "把 AI 嵌进后期的分工表",
+    "html": "<table><tr><th>环节</th><th>交给 AI</th><th>人把关</th></tr><tr><td>字幕</td><td>ASR 自动转写 + 时间戳</td><td>错字、断句、专有名词、样式</td></tr><tr><td>配音</td><td>TTS 生成初版/多音色试听</td><td>情感、重音、断句、音色授权</td></tr><tr><td>口型</td><td>改词后自动对齐嘴型</td><td>边缘融合与正脸大特写效果</td></tr><tr><td>粗剪</td><td>剔废帧、按鼓点初排</td><td>叙事顺序、取舍、结构</td></tr><tr><td>调色/降噪</td><td>一键降噪、初版校正</td><td>风格统一、肤色、主题</td></tr></table><h4>合规红线</h4><p>声音克隆、他人肖像口型须有<strong>明确授权</strong>；商用素材看清平台生成内容的授权条款。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>AI 配音默认常「平」：拿到后务必手动调重音、加停顿、分段录再拼，不然一听就机器味。自动字幕一定通读改错字，尤其人名、术语。别把「一键成片」当成品交：模板化的转场、配乐和节奏千篇一律，正是观众一眼看穿「AI 做的」的地方——<strong>创意和取舍，才是你的不可替代</strong>。</p>"
+   }
+  ],
+  "order": 47
+ },
+ {
+  "id": "m_ai_boundary",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "AI 时代的创作边界：工具会迭代，创意与审美为什么不可替代",
+  "brief": "工具越来越强，真正拉开差距的反而回归到「你到底想表达什么」。这是每个内容创作者的定心丸。",
+  "tags": [
+   "创作边界",
    "版权",
-   "可商用字体",
-   "无版权音乐",
-   "洗稿",
-   "授权"
+   "署名",
+   "审美",
+   "人独有创意"
   ],
   "tldr": [
-   "图片：自己拍/正版图库/明确可商用免费图库可以用；百度图片直接搜的绝对不能用",
-   "字体：系统自带、开源字体（思源、站酷、阿里巴巴普惠）、已购授权可用；未授权商业字体最易被追责",
-   "音乐：无版权音乐库、剪映授权曲库可用；流行歌曲直接用于对外发布视频绝对不能"
+   "AI 能生成「像样的画面」，但「为何而拍、为谁而拍、取舍什么」仍是人的决定",
+   "合规三条：训练/素材授权、生成内容商用条款、真实性与署名透明（尤其新闻/纪实）",
+   "把 AI 定位成「放大创意的生产力」，而非「替代判断的作者」，作品才有灵魂与可信度"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>「网上搜到的图/字体/音乐」不等于「能拿来用」。对外发布的内容代表学院，一旦用了没授权的素材，被追责的是中心。最危险的不是图片，而是<strong>字体</strong>——很多人随手下一个「好看的字体」装进电脑，商用发布就可能收到维权，这是学生组织最高频的侵权。记牢「能用 / 不能用」两栏就够了。</p>"
+    "html": "<p>现在一句话就能出图、出视频，很多人慌：那学构图、学剪辑、学导演还有意义吗？其实正好相反。当「把画面做出来」越来越便宜，值钱的就越发是<strong>「知道该做什么画面、为什么这么做、哪一刀不切」</strong>。工具能替你画一百张，但选哪一张、讲一个什么故事、为谁而讲，还得是你。工具会换，这套判断力不会过时。</p>"
    },
    {
     "type": "deep",
-    "title": "底层：为什么「明确标注可商用」才算数",
-    "html": "<p>版权默认<strong>归创作者所有</strong>，「网上能下载」只代表可获取，不代表可授权使用。免费图库也要看具体授权条款（是否允许商用、是否需署名），「明确标注可商用」才是安全依据。字体厂商对商业使用（含对外宣传）有专门授权，开源字体（思源、站酷、阿里巴巴普惠等）则明确免费可商用，所以行政主席应整理一份「可用字体清单」发给大家，只用清单内的。转载与洗稿的区别在于<strong>是否获授权并注明出处</strong>。</p>"
+    "title": "底层：能力在迁移，价值在上移",
+    "html": "<p>每次技术革命都把「执行层」自动化，把价值推到「决策层」：摄影术没杀死绘画，反而把画家从「写实记录」推向「表达与观念」；AI 同理，正在把「画出来/剪出来/念出来」变成低成本能力，于是<strong>选题、立意、叙事结构、情绪节奏、审美取舍、真诚与立场</strong>这些高位能力权重陡增。AI 生成的是「统计上的平均好看」，而动人往往来自具体的、有温度的选择——一个克制的留白、一次真实的停顿、一个只属于你的视角。</p><p>同时必须正视<strong>边界与责任</strong>：① <strong>版权与授权</strong>——参考图、声音克隆、他人肖像需授权，商用前核对模型/平台条款；② <strong>真实性与透明</strong>——新闻、纪实、实录活动严禁以 AI 冒充真实，必要时标明「AI 生成」；③ <strong>署名与责任</strong>——AI 是工具，内容的最终责任与署名归人。把这些守住，AI 才是助力而非隐患。</p>"
    },
    {
     "type": "code",
-    "title": "可用 / 禁用对照表",
-    "html": "<table><tr><th>素材</th><th>可以用</th><th>绝对不能用</th></tr><tr><td>图片</td><td>自己拍摄；正版图库；明确标注可商用的免费图库</td><td>百度图片直接搜的图；他人作品未经授权</td></tr><tr><td>字体</td><td>系统自带；开源字体（思源、站酷、阿里巴巴普惠等）；已购授权</td><td>未授权商业字体（最常见侵权且会被追责）</td></tr><tr><td>音乐</td><td>无版权音乐库；剪映等平台曲库内授权音乐</td><td>流行歌曲直接用于对外发布视频</td></tr><tr><td>他人内容</td><td>注明出处的转载（需授权）</td><td>洗稿、搬运、去水印</td></tr></table>"
+    "title": "AI 辅助创作的自律清单",
+    "html": "<ol><li><strong>先有立意再开工具</strong>：一句话说清「我想让人带走什么」，再决定用不用 AI、用在哪</li><li><strong>分级标注</strong>：纯实拍 / AI 辅助（局部生成/配音）/ 全 AI 生成，按平台与场景透明说明</li><li><strong>授权核对</strong>：素材、音色、肖像、商用条款逐项确认，不用未授权的他人身份</li><li><strong>真实性底线</strong>：新闻与纪实类不虚构人物、场景、引语</li><li><strong>人的最后一道工序</strong>：结构、节奏、取舍、调性由人拍板，不直接交「一键成片」</li></ol><p>自检：如果去掉所有 AI 生成的画面，这个作品还有没有「只有你想说」的东西？有，就没丢掉内核。</p>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<p>建一份「可用字体 + 可用图库/音乐库」清单团队共用，从源头杜绝。<strong>避坑</strong>：别以为「非营利就没关系」，对外发布依然可能侵权；别用「去水印」的工具处理别人作品；转载务必先拿授权并标出处。</p>"
+    "html": "<p>别把 AI 当「省事的捷径」，越省事越容易被模板吞掉个性；也别排斥它，把重复劳动外包给 AI，正好腾出手打磨创意。真正稳妥的定位是：<strong>AI 负责「更快做出更多可能」，你负责「选出那个对的、并把它讲真诚」</strong>。工具年年换代，而审美、叙事与真诚，是你一直带得走的竞争力。</p>"
    }
-  ]
+  ],
+  "order": 48
  },
  {
-  "id": "m_portrait_politics",
-  "order": 25,
-  "cat": "mrule",
-  "levelText": "红线",
+  "id": "m_tool_jianying",
+  "cat": "mai",
+  "levelText": "基础",
   "read": 7,
-  "title": "肖像隐私与政治口径：发布前最容易出事故的两条线",
-  "brief": "技术可以慢慢学，红线必须第一天就知道。领导排序写错、个人信息没打码、官方表述自己编，这些不是返工而是事故。",
+  "title": "剪映 AI：智能字幕、AI 配音、一键成片与多轨编辑",
+  "brief": "国内剪辑最普及的全流程工具，AI 功能几乎铺满后期每个环节，新手到进阶都能用。",
   "tags": [
-   "政治口径",
-   "领导排序",
-   "肖像权",
-   "隐私打码",
-   "敏感事件"
+   "剪映",
+   "CapCut",
+   "智能字幕",
+   "AI配音",
+   "多轨剪辑"
   ],
   "tldr": [
-   "领导姓名、职务、排序必须准确，以官方文件或老师名单为准，不凭记忆",
-   "涉及党和国家用规范提法、地图国旗党徽用官方标准素材；未核实数据与「全国第一/唯一」不能用",
-   "单人特写/状态不佳照要征得同意、个人信息（学号手机身份证成绩住址）必须打码、撤图请求先撤再谈"
+   "剪映定位是「一站式全流程剪辑」：剪辑 + 字幕 + 配音 + 调色 + 特效 + AI 都在一个软件里",
+   "最实用的 AI：识别字幕、文本朗读配音、智能去噪、自动卡点、一键成片",
+   "适合短视频与日常产出；追求精细视听语言时，反而要警惕它的模板化预设"
   ],
   "sections": [
    {
     "type": "zero",
     "title": "把问题说人话",
-    "html": "<p>有些错不是「改一下就行」，而是<strong>事故</strong>：把领导职务或排序写错、把党和国家的表述自己改了一个字、把同学的学号手机号露在截图里、把别人打瞌睡的照片发出去。这些跟排版好不好看无关，是原则和安全问题。记住一句话：<strong>宁可多问一次老师，不可少问一次。</strong></p>"
+    "html": "<p>如果只装一个剪辑软件，多数国内创作者会装剪映：把素材拖进去，点一下「识别字幕」字就自动出来了，打个文案点「朗读」就有配音，连配乐都能按鼓点自动卡好。它把以前要好几个软件、折腾半天的活塞进一个界面，门槛极低。但「方便」也有代价——用默认模板和一键成片，很容易做出一眼就认得出的「剪映味」。</p>"
    },
    {
     "type": "deep",
-    "title": "底层：为什么「宁可多问」是唯一正确策略",
-    "html": "<p>这类内容发布后影响的是学院形象与当事人权益，且往往不可逆（截图会扩散）。官方文件、老师名单、官方通稿是<strong>唯一权威信源</strong>，凭记忆和「网上看到的」都有出错风险；个人信息一旦公开就可能被截图滥用，所以打码必须在发布前逐帧检查，尤其截图类素材最容易漏；收到撤图请求「先撤再讨论」是把当事人权益放在第一位，先止损再厘清事实。</p>"
+    "title": "底层：它在工作流里的位置",
+    "html": "<p>剪映（海外版 CapCut）的核心竞争力是<strong>功能整合 + AI 自动化</strong>：底层是多轨时间线（视频/音频/文本/贴纸/特效轨），上层叠了一整套 AI 能力——ASR 自动字幕与逐字动画、TTS 文本朗读与音色库、音频降噪与人声分离、智能抠像、自动卡点、图文成片/一键成片、以及基于模板的调色与转场。对短视频而言，这套「从粗剪到包装」的闭环效率极高。</p><p>但从导演思维看，<strong>一键成片和模板是双刃剑</strong>：它替你做了结构、节奏、转场和配乐的决定，恰好是作品最该由人把关的部分。专业用法是把 AI 当「苦力」：自动字幕、降噪、初版配音照用，<strong>结构、剪辑点、节奏曲线、调色风格坚持手动定</strong>。PC 专业版还支持更细的关键帧、曲线变速、调色轮与代理工作流，能撑起较复杂的片子。</p>"
    },
    {
     "type": "code",
-    "title": "两条红线速查",
-    "html": "<h4>政治与口径（没有商量余地）</h4><ul><li>领导姓名、职务、排序以官方文件或老师名单为准，不凭记忆——这是最常见也最严重的事故</li><li>涉及党和国家的表述用规范提法，不确定一律查官方通稿，不自己创作</li><li>地图、国旗、党徽用官方标准素材，不自行绘制或网上随便下载</li><li>不用未经核实的数据与荣誉，「全国第一」「唯一」必须有出处</li><li>涉及敏感事件、争议话题一律上报，不自行判断</li></ul><h4>肖像与隐私</h4><ul><li>公开活动现场照可用，但单人特写、表情不佳或状态不雅的发布前应征得本人同意</li><li>不发布让人尴尬的照片（打瞌睡、玩手机、失态，哪怕「很有新闻性」）</li><li>学号、手机号、身份证、成绩、住址必须打码，截图类尤其易漏</li><li>收到撤图请求，先撤再讨论</li></ul>"
+    "title": "高效又不落模板的用法",
+    "html": "<ol><li><strong>先手动定结构</strong>：按三幕式/情绪曲线把主线排好，别先套模板</li><li><strong>字幕</strong>：识别后逐句改错字、断句，统一字号/安全区/描边</li><li><strong>配音</strong>：AI 朗读出初版后，分段调语速与停顿，关键句可自己录</li><li><strong>音频</strong>：开降噪 + 人声分离，BGM 手动压低或开闪避</li><li><strong>调色</strong>：以「拉齐」为主、少用花哨滤镜，避免一键风格</li><li><strong>导出</strong>：按平台选分辨率/码率，核对响度与封面</li></ol><h4>该关掉的东西</h4><p>默认转场特效、花字模板、李涛式重滤镜——这些是「剪映味」的主要来源。</p>"
    },
    {
     "type": "use",
     "title": "怎么用与避坑",
-    "html": "<p>把这页和《发布前检查清单》一起贴出来，涉及领导、官方表述、敏感内容时<strong>第一时间上报老师</strong>，不要自己拿主意。<strong>避坑</strong>：地图尤其容易出错（边界、标注），务必用官方标准图；截图拼图放大检查有没有漏打码的水印、头像、学号。</p>"
+    "html": "<p>自动字幕会认错专名、断句生硬，务必通读；AI 配音情感偏平，重要片子自己录或细调。一键成片适合快速出初稿找感觉，别直接发。工程文件建议分版本保存，并在项目开头建「素材/音频/导出」文件夹，避免素材丢失后时间线全红。</p>"
    }
-  ]
+  ],
+  "order": 49
+ },
+ {
+  "id": "m_tool_jimeng",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "即梦 AI / Seedance：文生图、图生视频与首尾帧运镜控制",
+  "brief": "字节剪映团队出品的一站式 AIGC 平台，图 + 视频一体，首尾帧和运镜控制对剪辑创作者很友好。",
+  "tags": [
+   "即梦",
+   "Seedance",
+   "文生图",
+   "图生视频",
+   "首尾帧"
+  ],
+  "tldr": [
+   "即梦定位「图像 + 视频一站式生成」，与剪映生态打通，适合内容创作者快速出 AI 素材",
+   "核心能力：文生图、局部重绘/扩图、图生视频、首尾帧约束、运镜控制、对口型",
+   "接入 Seedance 系列视频模型后，首尾帧与镜头控制在精确镜头上表现较好"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>即梦最顺手的地方是「图和视频在一个地方做」：先生成一张满意的图，觉得哪里不对就局部重绘改掉，然后直接拿这张图当首帧让它动起来，还能指定「镜头缓缓推进」、甚至给角色对口型。做出来的片段又能顺畅进剪映接着剪，对做短视频的人是一条很顺的流水线。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：能力组合与适用边界",
+    "html": "<p>即梦是字节跳动旗下、剪映团队推出的一站式 AIGC 创作平台，覆盖<strong>文生图 / 图生图</strong>（局部重绘、智能消除、扩图、抠图换背景、多图融合智能画布）与<strong>文生视频 / 图生视频</strong>（首尾帧约束、运镜控制、对口型），并接入自研 Seedance 视频生成模型及 Seed3D 等能力，采用积分/会员制、高阶模型与时长按积分计费。</p><p>对创作者最有价值的是<strong>首尾帧 + 运镜控制</strong>：它把「图生视频与运镜控制」里的约束落到产品上——给起点（必要时给终点）和一种镜头运动，让生成从「开盲盒」变成「可控镜头」，正好能嵌进前面讲的「分段生成 + 剪辑拼接」工作流。局限与其他视频模型一致：长时长、剧烈动作、手与文字仍易崩，商用与授权条款需按当期规则核对。</p>"
+   },
+   {
+    "type": "code",
+    "title": "用即梦做一条可控 AI 镜头的流程",
+    "html": "<ol><li><strong>定图</strong>：文生图出构图 → 局部重绘修细节 → 定首帧</li><li><strong>定动</strong>：图生视频，只给一种运镜（如「缓慢推近」）+ 一两处微动</li><li><strong>要精确</strong>：用首尾帧锁定起止两张画面，补中间过渡</li><li><strong>要说话</strong>：用对口型功能配台词，再人工校嘴型与音色授权</li><li><strong>进剪映</strong>：导出片段做拼接、配乐、字幕、调色，补声音设计</li></ol><h4>提示词提醒</h4><p>运镜一次只写一种、动态幅度克制，主体描述沿用首帧已有外观，避免「换人」。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别指望一次生成长镜头：拆成数个短镜头、首帧衔接更稳。积分/会员规则与模型开放范围会变，开做前先看当期说明。生成的人物、声音若用于公开或商用，注意肖像与音色授权，新闻/纪实类不要用 AI 冒充真实画面。</p>"
+   }
+  ],
+  "order": 50
+ },
+ {
+  "id": "m_tool_kling",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "可灵 Kling：高画质运镜与长镜头生成怎么控",
+  "brief": "国产视频生成里的画质与运镜口碑款，适合需「镜头感」和较大运动幅度的画面。",
+  "tags": [
+   "可灵",
+   "Kling",
+   "运镜",
+   "长镜头",
+   "图生视频"
+  ],
+  "tldr": [
+   "可灵定位「高画质、强运镜」的视频生成工具，单帧画质与复杂镜头运动表现靠前",
+   "文生视频 / 图生视频、首尾帧、运镜控制、运动笔刷等，适合做有镜头感的素材",
+   "运动幅度大时更易出变形，宜用「分镜拆段 + 首尾帧」换取稳定"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>有些 AI 视频一推镜头画面就糊、人物就变形，可灵比较擅长的是「把镜头拍得像真的」：推拉摇移、环绕、人物运动都更有质感，单帧画质也干净。所以当你需要一段有「摄影机在动」感觉的镜头，而不是一张微微起伏的活照片时，它常是首选之一。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：强项与代价",
+    "html": "<p>可灵（Kling）是快手推出的视频生成模型/平台，支持文生视频、图生视频、首尾帧、多模态参考与运镜/运动控制，在单帧画质、运镜幅度与长镜头表现上处于第一梯队，性价比较受认可。它对「相机运动」的建模较充分，能生成推、拉、摇、移、环绕等带空间纵深的镜头，也提供控制运动轨迹的工具。</p><p>但「运动幅度大」和「时序一致性」天然矛盾：动作越剧烈、镜头越复杂，帧间漂移、肢体变形、背景扭曲的风险越高。工程上仍应回到通用原则——<strong>把复杂镜头拆成短段，用首尾帧对齐衔接，并保留可剪的余量</strong>，再在剪辑软件里补声音与节奏，而不是把一段 AI 长镜当终稿。</p>"
+   },
+   {
+    "type": "code",
+    "title": "把复杂镜头交给可灵的拆法",
+    "html": "<table><tr><th>需求</th><th>更稳的做法</th></tr><tr><td>大幅运镜（环绕/跟拍）</td><td>先定清晰首帧，运镜描述只给一种，时长取短</td></tr><tr><td>人物动作</td><td>降幅度、拆成「起势 / 动作 / 落定」分段生成</td></tr><tr><td>连续长镜头</td><td>拆 4–8s 若干段，首尾帧衔接后剪接</td></tr><tr><td>指定构图</td><td>首尾帧 + 运动控制约束，别全靠文字</td></tr></table><p>提示词模板：<code>[保持首帧人物外观不变] + [单一运镜] + [适度动态] + [光线氛围]</code>。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>画质好不等于可以直接用：生成后逐帧检查手指、面部、文字与背景连贯性，有崩就局部重生成或剪掉。运镜别贪「又推又转又跟」，一次一种最稳。商用前核对当期授权与水印规则，AI 画面不用于冒充真实新闻/纪实。</p>"
+   }
+  ],
+  "order": 51
+ },
+ {
+  "id": "m_tool_runway",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "Runway：专业级图生视频与运动控制",
+  "brief": "偏专业创作工具链的视频模型，强在可控性与工具生态，适合对镜头有精细要求的创作者。",
+  "tags": [
+   "Runway",
+   "Gen-4",
+   "运动笔刷",
+   "可控生成",
+   "专业工作流"
+  ],
+  "tldr": [
+   "Runway 定位「专业级 AI 视频工具链」，强调运镜控制、运动笔刷与多工具组合",
+   "能力覆盖文/图生视频、摄像机运动控制、运动笔刷、局部编辑、擦除与扩帧",
+   "工具更专业但成本与上手门槛偏高，适合需要精细控制、愿意调参的创作者"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>如果说有些工具是「给一句话就出片」，Runway 更像给专业剪辑师的一套「可控旋钮」：镜头往哪推、画面里哪块动、哪块别动，都能单独调。它没那么「傻瓜」，但当你不满意「AI 自己乱动」、想把运动精确握在手里时，这类工具就显出价值了。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：工具链思维与可控性",
+    "html": "<p>Runway 是海外主流的生成式视频平台（Gen 系列模型），区别于「单prompt 出片」的轻量工具，它把生成拆成一组可组合的能力：<strong>文/图生视频、摄像机运镜预设（推拉摇移等）、Motion Brush 运动笔刷（框选画面局部指定其运动方向与幅度）、画面擦除/替换、扩帧与慢放</strong>。这种「局部可控 + 分步编辑」的思路，更贴近专业后期流程——不追求一次到位，而是逐块把画面修到可用。</p><p>代价是成本与学习曲线都更高，且和所有视频模型一样存在时序一致性的天花板。适合的定位是：当你需要「<strong>指定某样东西动、其余保持不动</strong>」这类精细控制时，用它的运动控制/tool 链；日常快速出素材，即梦、可灵往往更省事。</p>"
+   },
+   {
+    "type": "code",
+    "title": "Runway 式精细控制的思路",
+    "html": "<ol><li><strong>定静帧</strong>：用高质量首帧锁定构图与外观</li><li><strong>圈运动</strong>：用运动笔刷只让「该动的部分」动（如只让旗帜飘、人不动）</li><li><strong>定机位</strong>：选单一运镜预设，别叠多种相机运动</li><li><strong>局部修</strong>：崩坏区域用擦除/局部重生成，不要整段重抽</li><li><strong>导出进剪辑</strong>：补声音、卡点、调色、统一色调</li></ol><h4>选型一句话</h4><p>要「精细指定局部运动」→ Runway 类工具链；要「快速出好看镜头」→ 即梦 / 可灵。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>运动笔刷 Efficient 的关键是「<strong>只刷该动的区域</strong>」，刷太大会带动背景一起变形。别在同一个片段叠加多个运镜预设。付费额度与分辨率/时长限制按当期套餐核对，产出前先低分辨率试运动方向、确认无误再高分辨率出终版，省额度。</p>"
+   }
+  ],
+  "order": 52
+ },
+ {
+  "id": "m_tool_mj_flux",
+  "cat": "mai",
+  "levelText": "基础",
+  "read": 7,
+  "title": "Midjourney / Flux：风格化出图与提示词审美",
+  "brief": "两个生图口碑款：一个以「审美与风格」著称，一个以「写实与文字/可控」见长，懂得分工就少走弯路。",
+  "tags": [
+   "Midjourney",
+   "Flux",
+   "风格化",
+   "写实",
+   "生图选型"
+  ],
+  "tldr": [
+   "Midjourney 强在艺术感、氛围与构图审美，适合概念图、风格化视觉、灵感探索",
+   "Flux 强在写实细节、提示词遵循与画面内文字，且可本地部署、生态开放（ControlNet/LoRA 丰富）",
+   "二者不是谁替代谁：按「要氛围还是要精确」分工，常与 ControlNet / 后期配合"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>做封面、想一张「一眼有味道」的氛围图，很多人第一反应是 Midjourney，它出图自带一种讲究的构图和光影；而要「画面里那行字得写对」「这个人得和参考图一模一样」「我本地跑、不上传」，Flux 这类就更合适。一个偏「审美」，一个偏「听话」，知道各自拿手什么，选起来就不纠结。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：两种取向与生态差异",
+    "html": "<p><strong>Midjourney</strong> 是独立平台（主要通过对话式指令操作，支持 <code>--ar</code> 画幅、<code>--style</code>、<code>--no</code>、风格参考与角色一致参数），以出色的默认审美、色彩与构图著称，适合快速获得「可直接用」的风格化/概念视觉；短板是精细结构控制与本地部署受限。</p><p><strong>Flux（Black Forest Labs）</strong> 是开放权重的扩散/流匹配模型，写实度高、提示词遵循强、画面内文字渲染明显改善，且能本地运行并与 <strong>ControlNet、LoRA、ComfyUI</strong> 等开源生态深度组合，适合需要精确控制、批量产线与数据不出本地的场景。选型本质是「托管审美」与「开放可控」的权衡；无论哪个，一致性仍建议叠参考/LoRA、构图叠 ControlNet，最后统一后期调色。</p>"
+   },
+   {
+    "type": "code",
+    "title": "按需求选生图工具",
+    "html": "<table><tr><th>你的需求</th><th>更合适</th><th>理由</th></tr><tr><td>概念图、氛围、艺术风格</td><td>Midjourney</td><td>默认审美与构图强、出图即用</td></tr><tr><td>写实、画面内文字、精确遵循</td><td>Flux</td><td>提示词遵循与文字渲染好</td></tr><tr><td>精确构图 / 固定角色</td><td>Flux + ControlNet/LoRA</td><td>开源生态可控性高</td></tr><tr><td>数据隐私 / 批量本地产线</td><td>Flux 本地部署</td><td>权重开放、可离线</td></tr></table><p>通用习惯：先锁种子与提示词骨架做 A/B，再局部修，最后统一调色，别逐张碰运气。</p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>工具会迭代、排名会变，别死记「哪个最强」，记住「<strong>氛围找审美型、精确找可控型</strong>」的选型逻辑即可。商用前务必核对各平台当期授权条款（尤其托管平台的内容使用权）。生成图用于新闻/纪实或含真人肖像时守住真实性底线，别以假乱真。</p>"
+   }
+  ],
+  "order": 53
+ },
+ {
+  "id": "m_tool_workflow",
+  "cat": "mai",
+  "levelText": "进阶",
+  "read": 7,
+  "title": "AI 工具怎么搭工作流：按「生图 → 生视频 → 后期」串一条自己的产线",
+  "brief": "别收集一堆工具各自试，把它们按环节接成一条流水线，AI 才真正替你省时间、而不是添乱。",
+  "tags": [
+   "工作流",
+   "工具选型",
+   "产线",
+   ".manual",
+   "人机分工"
+  ],
+  "tldr": [
+   "按「创意/脚本 → 生图定帧 → 图生视频 → 剪辑包装 → 声音与调色 → 发布」串流水线，每环节选最顺手的工具",
+   "核心原则是「锁定上游约束、减少下游返工」：先用图定死外观与构图，再让视频动，最后进剪辑",
+   "AI 管执行与草稿，人管立意、结构、节奏与最终拍板，每步留人工检查点"
+  ],
+  "sections": [
+   {
+    "type": "zero",
+    "title": "把问题说人话",
+    "html": "<p>工具装了一堆，反倒更乱：这张图用 A 生、那段视频用 B 出、字幕又回 C 打，格式来回倒、风格还对不上。真正省事的做法是给自己定一条<strong>固定流水线</strong>：先想清楚讲什么 → 用生图工具把关键画面定下来 → 拿这些图去生成动态镜头 → 全部拖进剪辑软件统一剪、配音、调色 → 发布。每一步用最合适的工具，但风格、节奏和最后拍板始终是你。</p>"
+   },
+   {
+    "type": "deep",
+    "title": "底层：为什么「串起来」比「单点最强」重要",
+    "html": "<p>AI 创作的质量取决于<strong>全链路一致性</strong>，而非某个单点模型有多强。串成产线的关键逻辑是「<strong>上游锁定约束、下游只做增量</strong>」：</p><p>① <strong>立意与脚本</strong>（人主导，AI 可辅助列大纲）：定主题、结构、情绪曲线；② <strong>生图定帧</strong>（Midjourney / Flux / 即梦）：把关键镜头的构图、角色、色调先用静态图定死，配合角色参考/LoRA 保一致；③ <strong>图生视频</strong>（即梦 / 可灵 / Runway）：以定帧为首帧、加单一运镜与微动，分段生成再衔接；④ <strong>剪辑与包装</strong>（剪映 / 专业剪辑软件）：定结构、剪辑点、节奏、字幕；⑤ <strong>声音与调色</strong>：AI 配音/降噪出初版、人把关情感与统一色调；⑥ <strong>发布</strong>：按平台规格导出，做真实性/授权自检。</p><p>每步之间设「<strong>人工检查点</strong>」：定帧不对就别急着生视频，片段崩了就局部重生成而非推倒重来。这样返工被限制在最小环节，效率与一致性同时上来。</p>"
+   },
+   {
+    "type": "code",
+    "title": "一条可落地的最小产线（模板）",
+    "html": "<table><tr><th>环节</th><th>工具位(可替换)</th><th>交付物</th><th>人工检查点</th></tr><tr><td>脚本/分镜</td><td>人 + 大纲助手</td><td>主题句、分镜表</td><td>立意与结构对不对</td></tr><tr><td>生图定帧</td><td>即梦 / MJ / Flux</td><td>关键帧 + 角色参考</td><td>构图、角色、色调统一</td></tr><tr><td>图生视频</td><td>即梦 / 可灵 / Runway</td><td>4–8s 镜头素材</td><td>动作/手指/连贯性</td></tr><tr><td>剪辑包装</td><td>剪映 / 专业 NLE</td><td>粗剪→精剪</td><td>剪辑点、节奏、字幕</td></tr><tr><td>声音调色</td><td>AI 辅助 + 人把关</td><td>成片</td><td>响度、情绪、署名授权</td></tr></table><p>原则：<strong>工具可换，流程与检查点别省。</strong></p>"
+   },
+   {
+    "type": "use",
+    "title": "怎么用与避坑",
+    "html": "<p>别追新工具成瘾：每换一个就重学一遍、风格还断，不如把一条顺手的产线磨熟。也别追求「全 AI 自动」——一键串起来的片子往往千篇一律，<strong>立意、取舍、节奏这三个检查点必须人亲自过</strong>。素材与工程分文件夹、版本化保存，生成片段记下提示词与种子，方便复现和局部返工。</p>"
+   }
+  ],
+  "order": 54
  }
 ];
 
